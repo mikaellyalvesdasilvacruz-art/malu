@@ -74,6 +74,13 @@ button.lendo{outline:5px solid var(--rosa);transform:scale(1.04);background-colo
 .progresso{height:14px;background:#eadcf7;border-radius:9px;margin-top:8px;overflow:hidden}
 .progresso i{display:block;height:100%;width:0;background:var(--verde)}
 .quadro button.certa{box-shadow:inset 0 0 0 3px #2f9e6a}.quadro.pronto button.certa{box-shadow:none}
+#mic{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:70px;height:70px;border-radius:50%;background:var(--lilas);font-size:2rem;z-index:5;padding:0}
+#mic[hidden]{display:none}
+#mic.ouvindo{background:var(--rosa);animation:pulsa .6s infinite alternate}
+@keyframes pulsa{to{transform:scale(1.15)}}
+#balao{position:fixed;left:14px;right:96px;bottom:calc(24px + env(safe-area-inset-bottom));background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;box-shadow:0 4px 14px #0003;z-index:5;display:none}
+#balao.aparece{display:block}
+main{padding-bottom:80px}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -182,7 +189,7 @@ function falar(){
  dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))]);
 }
 function mostrar(fala,html){
- vez++;falaAtual=fala;calar();pararSom();
+ vez++;falaAtual=fala;calar();pararSom();pararDeOuvir();mostrarMic();
  tela.innerHTML=html;
  const v=vez;setTimeout(()=>{if(v===vez)falar()},350);
  $('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;
@@ -844,10 +851,69 @@ function musica(){
  };
 }
 
+// Responder falando: só escuta depois de um toque no microfone
+const Reconhecer=window.SpeechRecognition||window.webkitSpeechRecognition;
+const simples=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const NUMEROS='zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove vinte'.split(' ');
+const emNumero=t=>{let s=' '+simples(t)+' ';
+ s=s.replace(/ uma /g,' um ').replace(/ duas /g,' dois ').replace(/ catorze /g,' quatorze ').replace(/ meia /g,' seis ');
+ s=s.replace(/ (vinte|trinta)( e (um|dois|tres|quatro|cinco|seis|sete|oito|nove))? /g,(_,d,__,u)=>' '+((d==='vinte'?20:30)+(u?NUMEROS.indexOf(u):0))+' ');
+ return s.split(' ').map(p=>NUMEROS.includes(p)?String(NUMEROS.indexOf(p)):p).join(' ').trim()};
+const LETRAS={a:['a','ah'],b:['be'],c:['ce','se'],d:['de'],e:['e','eh'],f:['efe'],g:['ge','je'],j:['jota'],l:['ele'],m:['eme'],p:['pe'],s:['esse'],t:['te'],u:['u','uh'],v:['ve']};
+const singular=p=>p.length>3?p.replace(/s$/,''):p;
+// quanto do que ela disse combina com o texto do botão (0 a 1)
+function nota(dito,nome){
+ const n=simples(nome);if(!n)return 0;
+ const letra=n.match(/^letra ([a-z])$/);
+ if(letra){const l=letra[1],d=dito.replace(/^letra /,'');return d===l||(LETRAS[l]||[]).includes(d)?1:0}
+ if(/^\d+$/.test(n))return emNumero(dito).split(' ').includes(n)?1:0;
+ if(dito===n)return 1;
+ const ouvidas=emNumero(dito).split(' ').map(singular),todas=emNumero(n).split(' ').map(singular);
+ const fortes=todas.filter(p=>p.length>2),alvo=fortes.length?fortes:todas;
+ return alvo.filter(p=>ouvidas.includes(p)).length/alvo.length*.99;
+}
+function opcoesNaTela(){
+ return[...tela.querySelectorAll('.grade button,.grade3 button,[data-o],#segue,#pronto,#limpar,#mais,#voltar,#outro')].filter(b=>!b.disabled&&!b.closest('#teclas,.quadro'));
+}
+function escolherPelaFala(frases){
+ const notas=opcoesNaTela().map(b=>[b,Math.max(...frases.map(f=>nota(simples(f),nomeDoBotao(b))))]).sort((a,b)=>b[1]-a[1]);
+ // só marca se uma opção ganhar sozinha
+ return notas.length&&notas[0][1]>=.45&&(notas.length<2||notas[0][1]>notas[1][1])?notas[0][0]:null;
+}
+let ouvido=null;
+const mic=document.createElement('button'),balao=document.createElement('div');
+mic.id='mic';mic.textContent='🎤';mic.setAttribute('aria-label','Responder falando');balao.id='balao';balao.setAttribute('role','status');
+document.body.append(balao,mic);
+const falarBalao=(t,emVoz=true)=>{balao.textContent=t;balao.classList.add('aparece');clearTimeout(balao.t);balao.t=setTimeout(()=>balao.classList.remove('aparece'),4000);if(emVoz)dizer([[t]])};
+const pararDeOuvir=()=>{const r=ouvido;ouvido=null;mic.classList.remove('ouvindo');try{r?.abort()}catch(e){}};
+function mostrarMic(){mic.hidden=!Reconhecer||!!dados.semMic;balao.classList.remove('aparece')}
+mic.onclick=()=>{
+ if(ouvido)return pararDeOuvir();
+ calar();
+ if(!opcoesNaTela().length)return falarBalao('Aqui é só tocar na tela.');
+ const v=vez,r=ouvido=new Reconhecer();let respondeu=false;
+ r.lang='pt-BR';r.maxAlternatives=5;r.interimResults=false;
+ r.onresult=e=>{
+  respondeu=true;if(v!==vez)return;
+  const frases=[...e.results[0]].map(a=>a.transcript),botao=escolherPelaFala(frases);
+  pararDeOuvir();
+  if(!botao)return falarBalao('Não entendi. Pode falar de novo, ou tocar na resposta.');
+  falarBalao('Você disse: '+frases[0],false);botao.click();
+ };
+ r.onerror=e=>{respondeu=true;pararDeOuvir();if(v!==vez||e.error==='aborted')return;
+  falarBalao(e.error==='not-allowed'||e.error==='service-not-allowed'?'Peça para um adulto liberar o microfone.':e.error==='network'?'Para ouvir você, preciso de internet.':'Não ouvi. Toque no microfone e fale de novo.')};
+ r.onend=()=>{if(ouvido===r)pararDeOuvir();if(!respondeu&&v===vez)falarBalao('Não ouvi. Toque no microfone e fale de novo.')};
+ try{r.start();mic.classList.add('ouvindo');falarBalao('Estou ouvindo…',false)}catch(e){pararDeOuvir()}
+};
+
 function escolherVoz(){
  const l=vozes();
  mostrar('Oi! Eu vou ler as brincadeiras para você.',`<h1>Voz</h1><div class="cartao"><p class="fala">Para o adulto: toque em uma voz para ouvir. A escolhida fica guardada.</p>
-  <div id="lista"></div></div><button class="principal" id="voltar">Pronto</button>`);
+  <div id="lista"></div></div>
+  <div class="cartao"><p class="p">Responder falando: o microfone só escuta depois do toque no 🎤. A fala é enviada ao serviço de voz do navegador (no Chrome, o Google) e precisa de internet.</p>
+  <button id="liga"></button></div><button class="principal" id="voltar">Pronto</button>`);
+ const rotulo=()=>$('#liga').textContent=dados.semMic?'🎤 Microfone desligado':'🎤 Microfone ligado';rotulo();
+ $('#liga').onclick=()=>{dados.semMic=!dados.semMic;salvar();rotulo();mostrarMic()};
  if(!l.length)$('#lista').textContent='Este aparelho não mostrou vozes em português para escolher.';
  l.forEach((v,i)=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:8px';b.textContent=`Voz ${i+1}: ${v.name}`;
   b.classList.toggle('sel',v.name===melhorVoz()?.name);
