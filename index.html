@@ -58,6 +58,7 @@ canvas.folha{touch-action:none;border:3px solid #e3cdf7}
 .teclado.xilo button{align-items:center;padding:0}
 button.toca{filter:brightness(1.35);transform:translateY(4px)}
 button.proxima{outline:5px solid var(--texto);box-shadow:0 0 18px 8px #ffd633}
+button.lendo{outline:5px solid var(--rosa);transform:scale(1.04);background-color:#fff3c4}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -132,24 +133,55 @@ function tom(freqs){
    o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.22)})}catch(e){}
 }
+// Voz: lê a pergunta e depois cada opção, acendendo o botão que está sendo falado
+let turnoVoz=0;
+const vozes=()=>{try{return speechSynthesis.getVoices().filter(v=>/^pt[-_]br/i.test(v.lang))}catch(e){return[]}};
+function melhorVoz(){
+ const l=vozes(),nota=v=>(v.name===dados.voz?100:0)+(/natural|neural|enhanced|premium/i.test(v.name)?8:0)+(/francisca|luciana|maria|female|femin/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0);
+ return l.sort((a,b)=>nota(b)-nota(a))[0];
+}
+try{speechSynthesis.getVoices()}catch(e){}
+const limpo=t=>String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⭐“”]/gu,' ').replace(/\s+/g,' ').trim();
+function calar(){turnoVoz++;try{speechSynthesis.cancel()}catch(e){}tela.querySelectorAll('.lendo').forEach(x=>x.classList.remove('lendo'))}
+function dizer(fila){
+ calar();if(dados.mudo)return;
+ const turno=turnoVoz;
+ const proximo=k=>{
+  if(turno!==turnoVoz||k>=fila.length)return;
+  const [texto,botao]=fila[k];
+  try{const u=new SpeechSynthesisUtterance(limpo(texto)),v=melhorVoz();if(v)u.voice=v;u.lang='pt-BR';u.rate=.92;u.pitch=1.25;
+   u.onstart=()=>botao?.classList.add('lendo');
+   u.onend=()=>{botao?.classList.remove('lendo');setTimeout(()=>proximo(k+1),250)};
+   speechSynthesis.speak(u)}catch(e){}
+ };
+ proximo(0);
+}
+function nomeDoBotao(b){
+ if(b.dataset.fala)return b.dataset.fala;
+ if(b.dataset.s)return b.dataset.s.toLowerCase();
+ const p=b.querySelector('.p'),t=limpo(p?p.textContent:b.textContent)||b.getAttribute('aria-label')||'';
+ return /^[A-Z]$/.test(t)?'letra '+t:t;
+}
 function falar(){
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(falaAtual);u.lang='pt-BR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+ const botoes=[...tela.querySelectorAll('.grade button,.grade3 button,[data-o]')].filter(b=>!b.disabled&&!b.closest('#teclas,.quadro'));
+ dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))]);
 }
 function mostrar(fala,html){
- vez++;falaAtual=fala;try{speechSynthesis.cancel()}catch(e){}
+ vez++;falaAtual=fala;calar();
  tela.innerHTML=html;
+ const v=vez;setTimeout(()=>{if(v===vez)falar()},350);
  $('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;
  $('#som').textContent=dados.mudo?'🔇':'🔊';
  window.scrollTo(0,0);
 }
 function certo(msg,depois){
- tom([523,659,784]);$('.aviso').style.color='var(--verde)';$('.aviso').textContent=msg;
+ tom([523,659,784]);$('.aviso').style.color='var(--verde)';$('.aviso').textContent=msg;dizer([[msg]]);
  tela.querySelectorAll('button').forEach(b=>b.disabled=true);
- const p=pedido;setTimeout(()=>{if(p===pedido)depois()},1100);
+ const p=pedido;setTimeout(()=>{if(p===pedido)depois()},1700);
 }
 function errado(msg){
  pedido.erros++;tom([220,196]);
- const a=$('.aviso'),c=$('.cartao');a.style.color='var(--rosa)';a.textContent=msg;
+ const a=$('.aviso'),c=$('.cartao');a.style.color='var(--rosa)';a.textContent=msg;dizer([[msg]]);
  c.classList.remove('treme');void c.offsetWidth;c.classList.add('treme');
 }
 
@@ -166,10 +198,12 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <div class="grade">${[['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
-  <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>`);
+  <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
+  <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
  const jogos=[confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
+ $('#voz').onclick=escolherVoz;
  $('#trocar').onclick=()=>{dados.nome='';inicio()};
 }
 
@@ -378,7 +412,7 @@ function desenhar(){
 const depois=(ms,fn)=>{const v=vez;setTimeout(()=>{if(v===vez)fn()},ms)};
 const escolhas=(lista,attr)=>`<div class="grade">${lista.map(([e,n],i)=>`<button data-${attr}="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`;
 const ganharEstrela=()=>{dados.estrelas++;salvar();$('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;tom([523,659,784,1047])};
-const aviso=(msg,cor='var(--verde)')=>{const a=$('.aviso');a.style.color=cor;a.textContent=msg};
+const aviso=(msg,cor='var(--verde)')=>{const a=$('.aviso');a.style.color=cor;a.textContent=msg;dizer([[msg]])};
 
 // Meu bichinho
 const BICHOS=[['🐶','Cachorrinho'],['🐱','Gatinha'],['🐰','Coelho'],['🐹','Hamster']];
@@ -489,7 +523,7 @@ const SABIA={
  'Qual o número dos bombeiros?':'Guarde: bombeiros 193. Ambulância é 192. Ligue só em emergência.',
  'Na fumaça, a gente deve…':'A fumaça sobe. Saia abaixada e nunca volte para dentro.'};
 function explicar(texto,depoisDisso){
- falaAtual=texto;
+ falaAtual=texto;dizer([['Você sabia? '+texto]]);
  const d=document.createElement('div');d.className='sabia';
  d.innerHTML='<p><b>💡 Você sabia?</b></p><p class="fala"></p><button class="principal" id="segue">Continuar ➡️</button>';
  d.querySelector('.fala').textContent=texto;tela.querySelector('.cartao').append(d);
@@ -557,7 +591,7 @@ const MATERIAS=[
  ['🔤','Letras',gerar(()=>{
   const [fig,nome,certa,...outras]=mistura([['🐝','ABELHA','A'],['⚽','BOLA','B'],['🏠','CASA','C'],['🎲','DADO','D'],['🐘','ELEFANTE','E'],['🌸','FLOR','F'],['🐱','GATO','G'],['🐊','JACARÉ','J'],['🌙','LUA','L'],['🍎','MAÇÃ','M'],['🦆','PATO','P'],['🐸','SAPO','S'],['🚜','TRATOR','T'],['🍇','UVA','U'],['🐄','VACA','V']])[0];
   const erradas=mistura([...'ABCDEFGJLMPSTUV'].filter(l=>l!==certa)).slice(0,2);
-  return{fig,perg:'Com que letra começa este desenho?',ops:[certa,...erradas],ensina:`${nome} começa com a letra ${certa}.`};
+  return{fig,perg:'Com que letra começa este desenho?',fala:`Com que letra começa ${nome.toLowerCase()}?`,ops:[certa,...erradas],ensina:`${nome} começa com a letra ${certa}.`};
  })],
  ['🔢','Números',gerar(()=>{
   const max=nivel()===1?6:nivel()===2?10:15,tipo=sorte(3),fig=['🐞','🐟','🎈','⭐'][sorte(4)];
@@ -600,7 +634,7 @@ function aula(m,perguntas,k,acertos){
   ganharEstrela();aviso('+1 ⭐');$('#voltar').onclick=escolinha;return;
  }
  const q=perguntas[k];let primeira=true;
- mostrar(q.perg,`<p class="p">${m[1]} · ${k+1} de ${perguntas.length}</p><div class="cartao"><div class="g">${q.fig}</div><h2>${q.perg}</h2>
+ mostrar(q.fala||q.perg,`<p class="p">${m[1]} · ${k+1} de ${perguntas.length}</p><div class="cartao"><div class="g">${q.fig}</div><h2>${q.perg}</h2>
   <div id="area">${mistura([...q.ops.keys()]).map(i=>`<button data-o="${i}" style="display:block;width:100%;margin-bottom:10px">${q.ops[i]}</button>`).join('')}</div>
   <p class="aviso" role="status"></p></div>`);
  tela.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
@@ -682,9 +716,20 @@ function musica(){
  };
 }
 
+function escolherVoz(){
+ const l=vozes();
+ mostrar('Oi! Eu vou ler as brincadeiras para você.',`<h1>Voz</h1><div class="cartao"><p class="fala">Para o adulto: toque em uma voz para ouvir. A escolhida fica guardada.</p>
+  <div id="lista"></div></div><button class="principal" id="voltar">Pronto</button>`);
+ if(!l.length)$('#lista').textContent='Este aparelho não mostrou vozes em português para escolher.';
+ l.forEach((v,i)=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:8px';b.textContent=`Voz ${i+1}: ${v.name}`;
+  b.classList.toggle('sel',v.name===melhorVoz()?.name);
+  b.onclick=()=>{dados.voz=v.name;salvar();$('#lista').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));dizer([['Oi! Vamos brincar juntas?']])};
+  $('#lista').append(b)});
+ $('#voltar').onclick=inicio;
+}
 $('#casa').onclick=inicio;
 $('#ouvir').onclick=falar;
-$('#som').onclick=()=>{dados.mudo=!dados.mudo;salvar();$('#som').textContent=dados.mudo?'🔇':'🔊'};
+$('#som').onclick=()=>{dados.mudo=!dados.mudo;if(dados.mudo)calar();salvar();$('#som').textContent=dados.mudo?'🔇':'🔊'};
 inicio();
 try{if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
 </script>
