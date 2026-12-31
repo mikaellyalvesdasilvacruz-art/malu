@@ -89,6 +89,7 @@ main{padding-bottom:80px}
 @keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}
 .gira{animation:gira .9s ease}
 @keyframes gira{to{transform:rotate(360deg)}}
+#ouvir{background:#fff3c4;outline:3px solid var(--rosa);font-size:1.5rem}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -210,8 +211,8 @@ function melhorVoz(){
 try{speechSynthesis.getVoices()}catch(e){}
 const limpo=t=>String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⭐“”]/gu,' ').replace(/\s+/g,' ').trim();
 function calar(){turnoVoz++;try{speechSynthesis.cancel()}catch(e){}tela.querySelectorAll('.lendo').forEach(x=>x.classList.remove('lendo'))}
-function dizer(fila){
- calar();if(dados.mudo)return;
+function dizer(fila,tocou){
+ calar();if(!tocou||dados.mudo)return;
  const turno=turnoVoz;
  const proximo=k=>{
   if(turno!==turnoVoz||k>=fila.length)return;
@@ -231,12 +232,11 @@ function nomeDoBotao(b){
 }
 function falar(){
  const botoes=[...tela.querySelectorAll('.grade button,.grade3 button,[data-o]')].filter(b=>!b.disabled&&!b.closest('#teclas,.quadro'));
- dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))]);
+ dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))],true);
 }
 function mostrar(fala,html){
  vez++;falaAtual=fala;calar();pararSom();pararDeOuvir();mostrarMic();
  tela.innerHTML=html;
- const v=vez;setTimeout(()=>{if(v===vez)falar()},350);
  $('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;
  $('#som').textContent=dados.mudo?'🔇':'🔊';
  window.scrollTo(0,0);
@@ -949,7 +949,7 @@ mic.onclick=()=>{
   respondeu=true;if(v!==vez)return;
   const frases=[...e.results[0]].map(a=>a.transcript),botao=escolherPelaFala(frases);
   pararDeOuvir();
-  if(!botao)return falarBalao('Não entendi. Pode falar de novo, ou tocar na resposta.');
+  if(!botao)return tom([300,220]),falarBalao('Não entendi. Pode falar de novo, ou tocar na resposta.');
   falarBalao('Você disse: '+frases[0],false);botao.click();
  };
  r.onerror=e=>{respondeu=true;pararDeOuvir();if(v!==vez||e.error==='aborted')return;
@@ -985,7 +985,7 @@ function escolherVoz(){
  if(!l.length)$('#lista').textContent='Este aparelho não mostrou vozes em português para escolher.';
  l.forEach((v,i)=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:8px';b.textContent=`Voz ${i+1}: ${v.name}`;
   b.classList.toggle('sel',v.name===melhorVoz()?.name);
-  b.onclick=()=>{dados.voz=v.name;salvar();$('#lista').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));dizer([['Oi! Vamos brincar juntas?']])};
+  b.onclick=()=>{dados.voz=v.name;salvar();$('#lista').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));dizer([['Oi! Vamos brincar juntas?']],true)};
   $('#lista').append(b)});
  $('#voltar').onclick=inicio;
 }
