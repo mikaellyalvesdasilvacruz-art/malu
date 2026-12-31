@@ -81,6 +81,14 @@ button.lendo{outline:5px solid var(--rosa);transform:scale(1.04);background-colo
 #balao{position:fixed;left:14px;right:96px;bottom:calc(24px + env(safe-area-inset-bottom));background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;box-shadow:0 4px 14px #0003;z-index:5;display:none}
 #balao.aparece{display:block}
 main{padding-bottom:80px}
+.primo{display:block;height:110px;width:54px;margin:0 auto}
+.g .primo{height:1.7em;width:.85em}
+.turma{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;width:100%;margin-bottom:10px;padding:8px}
+.turma .primo{height:84px;width:41px;margin:0 2px}.turma .p{width:100%}
+.danca{animation:danca .8s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}
+.gira{animation:gira .9s ease}
+@keyframes gira{to{transform:rotate(360deg)}}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -140,7 +148,44 @@ const MALU=(()=>{
 const ROSTO='<g style="pointer-events:none" stroke="none"><g fill="#2b1a12"><ellipse cx="128" cy="128" rx="7" ry="9"/><ellipse cx="172" cy="128" rx="7" ry="9"/></g><g fill="#fff"><circle cx="131" cy="125" r="2.5"/><circle cx="175" cy="125" r="2.5"/></g><g fill="none" stroke="#2b1a12" stroke-width="3" stroke-linecap="round"><path d="M116 112q12-8 24-1M160 111q12-7 24 1M146 146q4 4 8 0"/></g><path d="M126 160q24 28 48 0q-24 8-48 0Z" fill="#fff" stroke="#b8456b" stroke-width="3" stroke-linejoin="round"/><g fill="#ff7d9c" opacity=".45"><circle cx="111" cy="150" r="9"/><circle cx="189" cy="150" r="9"/></g></g>';
 const corpoMalu=colorida=>MALU.map(([cor,f])=>`<g${colorida?` fill="${cor}"`:''}>${f}</g>`).join('')+ROSTO;
 const boneca=()=>`<svg class="boneca pula" viewBox="50 10 200 400" role="img" aria-label="Malu">${corpoMalu(true)}</svg>`;
+// A turma: primos desenhados. Os nomes são digitados no aparelho e ficam só nele.
+const PRIMOS=[
+ {quem:'Prima de verde',pele:'#c98d66',cabelo:'#4a2c1c',tipo:'preso',roupa:'vestido',cor:'#1f7a4a',cor2:'#2fa368',sapato:'#f2a0b8'},
+ {quem:'Primo de marrom',pele:'#e3ae88',cabelo:'#6b452c',tipo:'curto',roupa:'calca',cor:'#4a3020',cor2:'#c9a878',calca:'#222',sapato:'#222'},
+ {quem:'Primo de amarelo',pele:'#c6875c',cabelo:'#2e1c14',tipo:'cacheado',roupa:'short',cor:'#f6dc7a',cor2:'#e8c95a',calca:'#f6dc7a',sapato:'#8b5a3c'},
+ {quem:'Primo grande',pele:'#dca47c',cabelo:'#5a3a24',tipo:'curto',roupa:'short',cor:'#c9a878',cor2:'#8a6a48',calca:'#8a6a48',sapato:'#222'},
+ {quem:'Bebê',pele:'#c98d66',cabelo:'#2e1c14',tipo:'bebe',roupa:'vestido',cor:'#ffffff',cor2:'#e7e2f5',sapato:'#c98d66'},
+ {quem:'Prima de lilás',pele:'#f3c9a8',cabelo:'#c9803f',tipo:'longo',roupa:'vestido',cor:'#b9a0e8',cor2:'#a8e6c8',sapato:'#f6d7c3',listras:true}];
+function corpoPrimo(k,colorida=true){
+ const x=PRIMOS[k],g=(cor,f)=>`<g${colorida?` fill="${cor}"`:''}>${f}</g>`;
+ const el=(a,b,rx,ry=rx)=>`<ellipse cx="${a}" cy="${b}" rx="${rx}" ry="${ry}"/>`,d=a=>`<path d="${a}"/>`;
+ let s='';
+ // cabelo de trás
+ if(x.tipo==='longo')s+=g(x.cabelo,d('M50 90Q40 190 62 225L95 180h10l33 45q22-35 12-135Z'));
+ if(x.tipo==='preso')s+=g(x.cabelo,el(52,115,15,30)+el(148,115,15,30));
+ // pernas e braços
+ s+=g(x.pele,d('M76 225h18v68H76zM106 225h18v68h-18z'));
+ s+=g(x.pele,d('M68 160q-24 30-26 62l13 4q6-30 28-50ZM132 160q24 30 26 62l-13 4q-6-30-28-50Z'));
+ s+=g(x.sapato,el(82,296,17,9)+el(118,296,17,9));
+ if(x.roupa==='vestido')s+=g(x.cor,d('M72 150h56l24 90q-52 18-104 0Z'));
+ else s+=g(x.calca,d(x.roupa==='calca'?'M72 205h56l-2 86h-21l-5-60-5 60H74Z':'M70 205h60l2 48h-25l-7-26-7 26H68Z'))+g(x.cor,d('M70 150h60l4 68H66Z')+d('M70 152l-20 28 14 10 14-18ZM130 152l20 28-14 10-14-18Z'));
+ if(x.flores)s+=g(x.cor2,[[85,175],[112,190],[92,215],[125,222],[72,228],[108,165]].map(([a,b])=>el(a,b,9)).join(''))+g('#ffd633',[[85,175],[112,190],[92,215],[125,222],[72,228],[108,165]].map(([a,b])=>el(a,b,3.5)).join(''));
+ else if(x.listras)s+=g(x.cor2,d('M66 175h68l3 14H63ZM57 210h86l3 14H54Z'));
+ else s+=g(x.cor2,x.roupa==='vestido'?el(100,152,26,8):d('M68 172h64l1 13H67Z'));
+ // cabeça
+ s+=g(x.pele,el(100,100,48,52));
+ if(x.tipo==='bebe')s+=g(x.cabelo,d('M62 75q38-30 76 0q-38-12-76 0Z'));
+ else if(x.tipo==='cacheado')s+=g(x.cabelo,[[62,78],[76,64],[94,58],[112,60],[128,68],[140,80]].map(([a,b])=>el(a,b,14)).join(''));
+ else s+=g(x.cabelo,d('M52 100C44 45 156 45 148 100C138 70 112 66 100 66C84 70 62 72 52 100Z'));
+ // gorro de festa
+ s+=g('#e53950',d('M56 70Q70 10 128 18Q158 26 166 66L140 56L144 70Z'))+g('#ffffff',d('M52 62q48-22 96 0v14q-48-20-96 0Z')+el(167,70,11));
+ const rosto=`<g style="pointer-events:none" stroke="none"><g fill="#2b1a12">${el(81,100,6,8)}${el(119,100,6,8)}</g><g fill="#fff">${el(83,97,2)}${el(121,97,2)}</g><path d="${x.tipo==='bebe'?'M92 126q8 8 16 0':'M80 122q20 22 40 0q-20 7-40 0Z'}" fill="#fff" stroke="#b8456b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="#ff7d9c" opacity=".45">${el(69,118,8)}${el(131,118,8)}</g></g>`;
+ return s+rosto;
+}
+const primo=(k,classe='')=>`<svg class="primo ${classe}" style="animation-delay:${k*.15}s" viewBox="30 0 150 310" role="img" aria-label="${PRIMOS[k].quem}">${corpoPrimo(k)}</svg>`;
 const $=s=>document.querySelector(s);
+const semSinais=t=>String(t).replace(/[<>&"'`]/g,'').trim().slice(0,14);
+const nomePrimo=k=>semSinais(dados.primos?.[k]||'')||PRIMOS[k].quem;
 const tela=$('#tela');
 const sorte=n=>Math.floor(Math.random()*n);
 const mistura=a=>{for(let i=a.length-1;i>0;i--){const j=sorte(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -219,6 +264,7 @@ function inicio(){
  }
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
+  <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
   <div class="grade">${[['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
@@ -226,17 +272,19 @@ function inicio(){
  const jogos=[confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
+ $('#turma').onclick=verTurma;
  $('#trocar').onclick=()=>{dados.nome='';inicio()};
 }
 
 function confeitaria(){
  pedido=null;
+ const clientes=[...VISITANTES,...PRIMOS.map((_,k)=>({e:primo(k),n:nomePrimo(k),f:'Faz um bolo para mim?',min:0}))];
  mostrar('Confeitaria. Para quem é o bolo?',`
   <div class="g pula">🧁</div><h1>Confeitaria</h1><h2>Para quem é o bolo?</h2>
-  <div class="grade">${VISITANTES.map((v,i)=>{const ok=dados.estrelas>=v.min;return `<button data-i="${i}" ${ok?'':'disabled'}>
+  <div class="grade">${clientes.map((v,i)=>{const ok=dados.estrelas>=v.min;return `<button data-i="${i}" ${ok?'':'disabled'}>
    <span class="g">${ok?v.e:'🔒'}</span><span class="p">${ok?v.n:'com '+v.min+' ⭐'}</span></button>`}).join('')}</div>`);
  tela.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
-  pedido={v:VISITANTES[b.dataset.i],erros:0,enfeites:[]};tom([659]);contar();
+  pedido={v:clientes[b.dataset.i],erros:0,enfeites:[]};tom([659]);contar();
  });
 }
 
@@ -379,6 +427,7 @@ const DESENHOS=[
  {id:'bolo',e:'🎂',n:'Bolo',s:q(0,0,300,300)+'<ellipse cx="150" cy="260" rx="135" ry="25"/>'+q(50,180,200,75)+q(80,115,140,65)+f('M50 180h200v15q-20 30-40 0t-40 0t-40 0t-40 0t-40 0Z')+f('M80 115h140v12q-17 28-35 0t-35 0t-35 0t-35 0Z')+q(142,65,16,50)+f('M150 30q22 25 0 35q-22-10 0-35Z')+c(90,225,13)+c(150,225,13)+c(210,225,13)+c(115,155,11)+c(185,155,11)},
  {id:'borboleta',e:'🦋',n:'Borboleta',s:q(0,0,300,300)+f('M145 140C100 30 10 40 25 110C35 160 90 165 145 155Z')+f('M155 140C200 30 290 40 275 110C265 160 210 165 155 155Z')+f('M145 160C70 160 40 210 70 245C100 275 140 230 145 180Z')+f('M155 160C230 160 260 210 230 245C200 275 160 230 155 180Z')+c(75,100,22)+c(225,100,22)+c(95,210,17)+c(205,210,17)+'<ellipse cx="150" cy="165" rx="11" ry="65"/>'+c(150,88,20)+c(125,40,9)+c(175,40,9)},
  {id:'coroa',e:'👑',n:'Coroa',s:q(0,0,300,300)+f('M40 210L30 80L95 145L150 55L205 145L270 80L260 210Z')+q(40,210,220,40)+c(30,70,15)+c(150,45,15)+c(270,70,15)+c(150,175,22)+f('M90 165l16 18l-16 18l-16-18Z')+f('M210 165l16 18l-16 18l-16-18Z')+c(80,230,10)+c(150,230,10)+c(220,230,10)}];
+PRIMOS.forEach((x,k)=>DESENHOS.splice(1+k,0,{id:'primo'+k,e:'',miniatura:primo(k),get n(){return nomePrimo(k)},v:'0 0 200 320',s:'<rect width="200" height="320"/>'+corpoPrimo(k,false)}));
 let tinta=TINTAS[0];
 const paleta=()=>`<div class="paleta">${TINTAS.map(t=>`<button data-t="${t}" style="background:${t}" aria-label="cor"></button>`).join('')}</div>`;
 function ligarPaleta(aoEscolher){
@@ -390,7 +439,7 @@ function atelie(){
  pedido=null;
  mostrar('Ateliê de pintura. Escolha um desenho ou uma folha em branco.',`
   <div class="g">🎨</div><h1>Ateliê de Pintura</h1>
-  <div class="grade">${DESENHOS.map((d,i)=>`<button data-d="${i}"><span class="g">${d.e}</span><span class="p">${d.n}</span></button>`).join('')}</div>
+  <div class="grade">${DESENHOS.map((d,i)=>`<button data-d="${i}"><span class="g">${d.miniatura||d.e}</span><span class="p">${d.n}</span></button>`).join('')}</div>
   <button class="principal" id="livre">✏️ Folha em branco</button>`);
  tela.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>colorir(DESENHOS[b.dataset.d]));
  $('#livre').onclick=desenhar;
@@ -513,6 +562,7 @@ function bichinho(){
 
 // Quebra-cabeça: toque em duas peças para trocar
 const SOBRE={
+ 'Turma':'TUR-MA: brincar junto e dividir os brinquedos é muito divertido.',
  'Cachorro':'CA-CHOR-RO: o cachorro abana o rabo quando está feliz.',
  'Gato':'GA-TO: o gato ronrona quando está à vontade.',
  'Panda':'PAN-DA: ele passa muitas horas do dia comendo bambu.',
@@ -526,6 +576,7 @@ const SOBRE={
 const cena=(miolo,ceu)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><rect width="300" height="300" fill="${ceu}"/><circle cx="45" cy="45" r="28" fill="#ffd633"/><ellipse cx="220" cy="55" rx="55" ry="22" fill="#fff"/><path d="M0 215q75-40 150 0t150 0v85H0z" fill="#8fd36f"/><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#7b4bb3" stop-opacity=".55"/></linearGradient><rect width="300" height="300" fill="url(#g)"/>${[['🌈',150,42],['🐦',98,88],['🎈',272,118],['🦋',30,135],['⭐',210,108],['🐝',275,182],['🌸',30,208],['🍄',150,262],['🌷',150,292],['🐞',275,290],['☁️',92,30],['🍀',96,245],['🌻',200,285]].map(([e,x,y])=>`<text x="${x}" y="${y}" font-size="30" text-anchor="middle">${e}</text>`).join('')}${miolo}</svg>`;
 const bicho=(a,b,c)=>`<text x="125" y="220" font-size="150" text-anchor="middle">${a}</text><text x="235" y="270" font-size="75" text-anchor="middle">${b}</text><text x="55" y="285" font-size="60" text-anchor="middle">${c}</text>`;
 const FIGURAS=[
+ ['👨‍👩‍👧‍👦','Turma',()=>cena([0,1,2,3,5,4].map((k,i)=>`<svg x="${[25,115,205,25,115,205][i]}" y="${i<3?45:150}" width="70" height="145" viewBox="30 0 150 310">${corpoPrimo(k)}</svg>`).join(''),'#ffe9a8')],
  ['👧🏽','Malu',()=>cena(`<svg x="60" y="30" width="180" height="270" viewBox="50 10 200 400">${corpoMalu(true)}</svg>`,'#bfe6ff')],
  ['🦁','Leão',()=>cena(bicho('🦁','🐒','🌼'),'#ffe2b0')],
  ['🦄','Unicórnio',()=>cena(bicho('🦄','🦋','🌷'),'#e3d0ff')],
@@ -691,7 +742,8 @@ function profissoes(){
  tela.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>atender(PROFISSOES[b.dataset.r],sorte(PROFISSOES[b.dataset.r].casos.length),0));
 }
 function atender(prof,c,passo){
- const [quem,fala,passos]=prof.casos[c];
+ const [rosto,fala,passos]=prof.casos[c];
+ const k=(c*2+PROFISSOES.indexOf(prof))%PRIMOS.length,quem=/[🧒👧🤒🤕🤧]/u.test(rosto)?primo(k,'danca'):rosto;
  if(passo>=passos.length){
   mostrar('Muito obrigado! Você cuidou muito bem.',`<div class="g pula">${prof.e}</div>
    <div class="cartao"><h2>Atendimento completo!</h2><div class="g">${quem}💖</div><p class="fala">“Muito obrigado!”</p><p class="aviso" role="status"></p></div>
@@ -906,6 +958,22 @@ mic.onclick=()=>{
  try{r.start();mic.classList.add('ouvindo');falarBalao('Estou ouvindo…',false)}catch(e){pararDeOuvir()}
 };
 
+function verTurma(){
+ mostrar('Esta é a nossa turma! Toque em alguém para dizer oi.',`<h1>A turma</h1>
+  <div class="grade">${PRIMOS.map((_,k)=>`<button data-k="${k}">${primo(k,'danca')}<span class="p" data-nome="${k}"></span></button>`).join('')}</div>
+  <p style="margin-top:12px"><button id="nomes">✏️ Colocar os nomes</button></p><div id="campos"></div>`);
+ const escrever=()=>tela.querySelectorAll('[data-nome]').forEach(x=>x.textContent=nomePrimo(+x.dataset.nome));escrever();
+ tela.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  const sv=b.querySelector('svg');sv.classList.add('gira');setTimeout(()=>sv.classList.remove('gira'),900);tom([523,659,784]);dizer([['Oi! '+nomePrimo(+b.dataset.k)]]);
+ });
+ $('#nomes').onclick=()=>{
+  $('#campos').innerHTML=`<div class="cartao"><p class="p">Para o adulto: os nomes ficam guardados só neste aparelho.</p>${PRIMOS.map((x,k)=>`<p class="p" style="margin-top:8px">${x.quem}</p><input data-in="${k}" maxlength="14" autocomplete="off">`).join('')}<button class="principal" id="guarda">Guardar</button></div>`;
+  tela.querySelectorAll('[data-in]').forEach(i=>i.value=dados.primos?.[i.dataset.in]||'');
+  $('#guarda').onclick=()=>{dados.primos={};tela.querySelectorAll('[data-in]').forEach(i=>{if(i.value.trim())dados.primos[i.dataset.in]=i.value.trim()});salvar();verTurma()};
+  $('#campos').scrollIntoView();
+ };
+}
+
 function escolherVoz(){
  const l=vozes();
  mostrar('Oi! Eu vou ler as brincadeiras para você.',`<h1>Voz</h1><div class="cartao"><p class="fala">Para o adulto: toque em uma voz para ouvir. A escolhida fica guardada.</p>
@@ -924,6 +992,14 @@ function escolherVoz(){
 $('#casa').onclick=inicio;
 $('#ouvir').onclick=falar;
 $('#som').onclick=()=>{dados.mudo=!dados.mudo;if(dados.mudo)calar();salvar();$('#som').textContent=dados.mudo?'🔇':'🔊'};
+function lerNomes(){
+ if(!location.hash.startsWith('#nomes='))return;
+ try{const l=decodeURIComponent(location.hash.slice(7)).split(',');dados.primos={};
+  l.slice(0,PRIMOS.length).forEach((n,k)=>{if(semSinais(n))dados.primos[k]=semSinais(n)});salvar()}catch(e){}
+ history.replaceState(null,'',location.pathname);
+}
+lerNomes();
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#nomes=')){lerNomes();inicio()}});
 inicio();
 try{if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
 </script>
