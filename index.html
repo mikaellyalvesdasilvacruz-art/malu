@@ -145,6 +145,11 @@ main{padding-bottom:80px}
 .sinal2{text-align:center;font-weight:800}.alvo2{font-size:4rem;line-height:1.2}
 .tabu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}.tabu button{aspect-ratio:1;font-size:2.8rem;padding:0;border:3px solid #d9c9f0}
 .fim-dupla{margin-top:10px}
+.nokia{background:#3b4252;border-radius:22px;padding:12px;text-align:center}.nokia p{background:#9bbc0f;color:#0f380f;font:700 1rem monospace;border-radius:8px 8px 0 0;padding:4px;white-space:pre-wrap}
+#lcd{display:block;width:100%;max-width:300px;margin:0 auto;image-rendering:pixelated}
+.cruz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto;touch-action:none}
+.cruz button{min-height:68px;font-size:2rem;touch-action:none;-webkit-user-select:none}
+.cruz button:nth-child(1){grid-column:2}.cruz button:nth-child(2){grid-column:1;grid-row:2}.cruz button:nth-child(3){grid-column:2;grid-row:2}.cruz button:nth-child(4){grid-column:3;grid-row:2}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -342,11 +347,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['👫','Brincar juntos'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['👫','Brincar juntos'],['🐍','Cobrinha'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[juntos,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[juntos,cobrinha,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
  $('#turma').onclick=verTurma;
@@ -1646,6 +1651,60 @@ function memoriaDupla(){
  });
 }
 
+// Cobrinha, como nos celulares antigos
+// passo: milissegundos entre os movimentos; muro: bater na borda ou no corpo encerra a rodada
+const NIVEIS=[{e:'🐢',n:'Devagar',passo:520,meta:5,muro:false},{e:'🐇',n:'Rápida',passo:340,meta:8,muro:false}];
+function cobrinha(){
+ mostrar('Cobrinha. Escolha a velocidade.',`<h1>Cobrinha</h1><div class="g">🐍</div><h2>Como vai ser?</h2>
+  <div class="grade3">${NIVEIS.map((n,i)=>`<button data-n2="${i}"><span class="g">${n.e}</span><span class="p">${n.n}</span></button>`).join('')}</div>`);
+ tela.querySelectorAll('[data-n2]').forEach(b=>b.onclick=()=>jogarCobra(NIVEIS[b.dataset.n2]));
+}
+function jogarCobra(nivel){
+ const COL=15,LIN=15,T=20;
+ mostrar('Use as setas para a cobrinha comer as frutinhas.',`<div class="nokia"><p id="pontos2"></p><canvas id="lcd" width="${COL*T}" height="${LIN*T}"></canvas></div>
+  <div class="cruz"><button data-v="0,-1" aria-label="cima">⬆️</button><button data-v="-1,0" aria-label="esquerda">⬅️</button><button data-v="0,1" aria-label="baixo">⬇️</button><button data-v="1,0" aria-label="direita">➡️</button></div>`);
+ const g=$('#lcd').getContext('2d'),v=vez;
+ let cobra=[[4,7],[3,7],[2,7]],dir=[1,0],fila=[],comida,pontos=0,fim=false;
+ const ocupada=(x,y)=>cobra.some(([a,b])=>a===x&&b===y);
+ const nova=()=>{do comida=[sorte(COL),sorte(LIN)];while(ocupada(...comida))};
+ const placar=()=>$('#pontos2').textContent=`FRUTAS: ${pontos}   META: ${nivel.meta}`;
+ const quadro=(x,y,folga=1)=>g.fillRect(x*T+folga,y*T+folga,T-folga*2,T-folga*2);
+ const desenhar=()=>{
+  g.fillStyle='#9bbc0f';g.fillRect(0,0,COL*T,LIN*T);
+  g.fillStyle='#0f380f';cobra.forEach(([x,y])=>quadro(x,y));
+  quadro(comida[0],comida[1],5);g.fillRect(comida[0]*T+9,comida[1]*T+1,3,5);
+  const [x,y]=cobra[0];g.fillStyle='#9bbc0f';g.fillRect(x*T+5,y*T+5,3,3);g.fillRect(x*T+12,y*T+5,3,3);
+  if(nivel.muro){g.strokeStyle='#0f380f';g.lineWidth=4;g.strokeRect(2,2,COL*T-4,LIN*T-4)}
+ };
+ const terminar=(titulo)=>{
+  fim=true;dados.cobra=Math.max(dados.cobra||0,pontos);salvar();
+  const d=document.createElement('div');d.className='cartao';
+  d.innerHTML=`<h2></h2><p class="p">Você comeu ${pontos} ${pontos===1?'fruta':'frutas'}. Seu recorde é ${dados.cobra}.</p><button class="principal" id="outra">Jogar de novo 🔁</button>`;
+  d.querySelector('h2').textContent=titulo;tela.append(d);$('#outra').onclick=()=>jogarCobra(nivel);d.scrollIntoView({block:'nearest'});
+ };
+ const virar=([x,y])=>{const u=fila.length?fila[fila.length-1]:dir;if(fila.length<3&&!(x===-u[0]&&y===-u[1])&&!(x===u[0]&&y===u[1]))fila.push([x,y])};
+ tela.querySelectorAll('[data-v]').forEach(b=>b.onpointerdown=()=>virar(b.dataset.v.split(',').map(Number)));
+ function passo(){
+  if(v!==vez||fim)return;
+  if(fila.length)dir=fila.shift();
+  let x=cobra[0][0]+dir[0],y=cobra[0][1]+dir[1];
+  if(nivel.muro){if(x<0||y<0||x>=COL||y>=LIN){tom([220,150]);return terminar('Bateu na parede!')}}
+  else{x=(x+COL)%COL;y=(y+LIN)%LIN}
+  const comeu=x===comida[0]&&y===comida[1];
+  if(!comeu)cobra.pop();
+  if(nivel.muro&&ocupada(x,y)){tom([220,150]);return terminar('Mordeu o rabinho!')}
+  cobra.unshift([x,y]);
+  if(comeu){
+   pontos++;tom([700,1000]);placar();
+   if(pontos===nivel.meta){ganharEstrela();desenhar();return terminar('Você chegou na meta! +1 ⭐')}
+   nova();
+  }
+  desenhar();depois(nivel.passo,passo);
+ }
+ window.cobra2={virar,estado:()=>({cabeca:cobra[0],dir,comida,pontos})};
+ nova();placar();desenhar();depois(1200,passo);
+}
+
 // Estúdio de música: os sons são criados na hora, sem arquivos
 const NOTAS=[['Dó',261.6,'#e53950'],['Ré',293.7,'#ff8a3d'],['Mi',329.6,'#ffd633'],['Fá',349.2,'#4cbb5f'],['Sol',392,'#3fbfd8'],['Lá',440,'#3d6fe0'],['Si',493.9,'#8e55c9'],['Dó²',523.3,'#ff8fbd']];
 const TAMBORES=[['🥁','Bumbo'],['🪘','Tambor'],['🔔','Sino'],['👏','Palma']];
@@ -1753,7 +1812,7 @@ mic.id='mic';mic.textContent='🎤';mic.setAttribute('aria-label','Responder fal
 document.body.append(balao,mic);
 const falarBalao=(t,emVoz=true)=>{balao.textContent=t;balao.classList.add('aparece');clearTimeout(balao.t);balao.t=setTimeout(()=>balao.classList.remove('aparece'),4000);if(emVoz)dizer([[t]])};
 const pararDeOuvir=()=>{const r=ouvido;ouvido=null;mic.classList.remove('ouvindo');try{r?.abort()}catch(e){}};
-function mostrarMic(){mic.hidden=!Reconhecer||!!dados.semMic;setTimeout(()=>{if(tela.querySelector('#mundo,.duelo'))mic.hidden=true});balao.classList.remove('aparece')}
+function mostrarMic(){mic.hidden=!Reconhecer||!!dados.semMic;setTimeout(()=>{if(tela.querySelector('#mundo,.duelo,#lcd'))mic.hidden=true});balao.classList.remove('aparece')}
 mic.onclick=()=>{
  if(ouvido)return pararDeOuvir();
  calar();
