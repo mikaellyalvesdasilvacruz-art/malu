@@ -44,6 +44,16 @@ input{font:inherit;font-size:1.3rem;text-align:center;width:100%;border:3px soli
 #bolo svg{width:100%;height:100%}
 #bolo span{position:absolute;font-size:2rem;transform:translate(-50%,-50%);pointer-events:none}
 .boneca{display:block;width:170px;height:auto;margin:0 auto}
+.humorada{transform-origin:50% 100%;animation:mexe 2.4s ease-in-out infinite;cursor:pointer}
+.humorada[data-humor=feliz]{animation:salta .6s ease-in-out infinite alternate}
+.humorada[data-humor=bravo]{animation:treme .18s linear infinite}
+.humorada[data-humor=triste]{animation:murcha 2.4s ease-in-out infinite}
+.humorada[data-humor=serio]{animation:respira 2.4s ease-in-out infinite}
+@keyframes mexe{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes salta{to{transform:translateY(-16px) scale(1.03)}}
+@keyframes treme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes murcha{50%{transform:translateY(5px) scaleY(.96)}}
+@keyframes respira{50%{transform:scaleY(1.02)}}
 .folha{display:block;width:100%;height:auto;background:#fff;border-radius:14px}
 canvas.folha{touch-action:none;border:3px solid #e3cdf7}
  .quadro{display:grid;gap:3px}
@@ -318,6 +328,18 @@ function figura(i,o={}){
   leve:aberta('M85 135Q101 140 118 132Q111 146 100 146Q91 145 85 135Z')+dentes('M88 137Q101 141 114 135L111 139Q100 143 91 140Z'),
   charme:p('M89 136Q98 132 103 134Q110 132 115 129Q110 144 100 143Q93 142 89 136Z',`fill="${o.batom||'#d46d7c'}" stroke="none"`)+linha('M88 136Q101 140 116 128','#8f3344',2),
   nene:p('M92 132Q96 127 100 130Q104 127 108 132Q100 143 92 132Z','fill="#c96a70" stroke="none"')+linha('M92 132Q100 134 108 132','#8f3344',1.4)}[c.boca];
+ // humor: 'feliz', 'serio', 'bravo' ou 'triste' (sem humor, o sorriso de sempre)
+ if(o.humor){
+  const traco=(d,l=3.4)=>linha(d,cs,l,.9);
+  const olhosRindo=[78,122].map(x=>linha(`M${x-11} 107Q${x} 91 ${x+11} 107`,'#2a130a',4)).join('');
+  const olhos=o.humor==='feliz'?olhosRindo:`<g class="pisca" style="transform-box:fill-box;transform-origin:center">${olho(78,-1)}${olho(122,1)}</g>`;
+  const sob={feliz:['M65 83Q77 74 89 81','M111 81Q123 74 135 83'],serio:['M65 88H89','M111 88H135'],bravo:['M64 79Q78 83 90 95','M110 95Q122 83 136 79'],triste:['M65 92Q78 88 90 80','M110 80Q122 88 135 92']}[o.humor];
+  const boca={feliz:aberta('M76 128Q100 134 124 128Q119 158 100 158Q81 158 76 128Z')+dentes('M80 131Q100 137 120 131L117 139Q100 143 83 139Z')+el(100,151,11,5,'fill="#ef7d86" stroke="none"'),
+   serio:linha('M87 139H113',labio,4.5),bravo:linha('M84 146Q100 128 116 146',labio,5),triste:linha('M85 146Q100 132 115 146',labio,4)}[o.humor];
+  face2=olhos+traco(sob[0],o.humor==='bravo'?4.6:3.4)+traco(sob[1],o.humor==='bravo'?4.6:3.4)+linha('M96 119Q100 124 105 119','#8a4a2a',2.4,.65)
+   +el(70,124,10,7,`fill="${o.humor==='bravo'?'#e0303a':'#ff6f8a'}" stroke="none" opacity="${o.humor==='bravo'?.6:.28}"`)+el(130,124,10,7,`fill="${o.humor==='bravo'?'#e0303a':'#ff6f8a'}" stroke="none" opacity="${o.humor==='bravo'?.6:.28}"`)+boca
+   +(o.humor==='triste'?p('M72 116Q64 128 67 133Q73 138 77 132Q79 127 72 116Z','fill="#6ec6f5" stroke="none"'):'');
+ }
  // maquiagem, óculos e enfeites
  if(o.sombra)face2+=el(78,93,11,4,`fill="${o.sombra}" opacity=".7" stroke="none"`)+el(122,93,11,4,`fill="${o.sombra}" opacity=".7" stroke="none"`);
  if(o.blush)face2+=el(70,124,11,8,`fill="${o.blush}" opacity=".55" stroke="none"`)+el(130,124,11,8,`fill="${o.blush}" opacity=".55" stroke="none"`);
@@ -547,18 +569,25 @@ function errado(msg){
  c.classList.remove('treme');void c.offsetWidth;c.classList.add('treme');
 }
 
+// o personagem da tela inicial: roupa original, se mexe e muda de humor
+const HUMORES=['sorriso','feliz','serio','bravo','triste'];
+const carinha=h=>`<g transform="translate(50 10)">${FIG.figura(EU,{colorida:true,humor:h==='sorriso'?'':h})}</g>`;
+const viva=()=>`<svg class="boneca humorada" data-h="0" viewBox="50 10 200 400" role="img" aria-label="Malu">${carinha('sorriso')}</svg>`;
+function mudaHumor(s){const n=(+s.dataset.h+1)%HUMORES.length;s.dataset.h=n;s.dataset.humor=HUMORES[n];s.innerHTML=carinha(HUMORES[n])}
+setInterval(()=>document.querySelectorAll('.humorada').forEach(mudaHumor),2400);
+document.addEventListener('click',e=>{const s=e.target.closest?.('.humorada');if(s)mudaHumor(s)});
 function inicio(){
  pedido=null;
  if(!dados.nome){
   mostrar('Olá! Qual é o seu nome, princesa confeiteira?',`
-   ${boneca()}<h1>Malu</h1><p class="p">Confeitaria e Ateliê do Reino</p>
+   ${viva()}<h1>Malu</h1><p class="p">Confeitaria e Ateliê do Reino</p>
    <div class="cartao"><h2>Qual é o seu nome?</h2><input id="nome" value="Malu" maxlength="14" autocomplete="off">
    <button class="principal" id="ok">Entrar no castelo</button></div>`);
   $('#ok').onclick=()=>{dados.nome=$('#nome').value.trim()||'Malu';salvar();tom([523,784]);inicio()};
   return;
  }
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
-  ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
+  ${viva()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${JEITOS.map((_,i)=>crianca(i)).join('')}<span class="p">A turma</span></button>
   <div class="grade menu">${[['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
