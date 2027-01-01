@@ -308,7 +308,7 @@ function figura(i,o={}){
  face2+=el(100-30,124,10,7,`fill="#ff6f8a" stroke="none" opacity="${c.blush*.7}"`)+el(100+30,124,10,7,`fill="#ff6f8a" stroke="none" opacity="${c.blush*.7}"`);
  const labio=o.batom||'#b9525f';
  const dentes=(d)=>p(d,'fill="#fff" stroke="none"');
- const aberta=(d)=>p(d,`fill="#6d1f2a" stroke="${labio}" stroke-width="2.6" stroke-linejoin="round"`);
+ const aberta=(d)=>p(d,`fill="#6d1f2a" stroke="${labio}" stroke-width="${o.batom?5:2.6}" stroke-linejoin="round"`);
  face2+={
   dentes:aberta('M78 130Q100 134 122 130Q118 150 100 150Q82 150 78 130Z')+dentes('M81 132Q100 136 119 132L116 139Q100 142 84 139Z')+linha('M91 135v6M100 136v6M109 135v6','#d9c9c0',.9)+el(100,146,9,3,'fill="#ef7d86" stroke="none"'),
   sapeca:aberta('M80 129Q101 136 122 127Q119 153 101 152Q84 151 80 129Z')+dentes('M83 132Q101 138 119 130L117 137Q101 142 86 138Z')+el(103,147,11,4,'fill="#f0737f" stroke="none"'),
@@ -337,6 +337,7 @@ function figura(i,o={}){
   s+=membro('M80 356Q52 370 40 378',pele,23)+membro('M120 356Q148 370 160 378',pele,23)+g(pele,el(34,380,13,9)+el(166,380,13,9));
   s+=g(est===3||est===4||est===2?'#3f6db5':'#33497a',p('M68 340h64l6 30q-38 20-76 0Z'));
   s+=g(body,p('M76 290Q100 280 124 290L138 352Q100 372 62 352Z'));
+  if(est===1||est===7)s+=g(body,p('M68 322L50 366q50 18 100 0L132 322Z'))+luz(linha('M84 330l-8 38M100 332v42M116 330l8 38','#000',1.6,.18));
   if(est===6)s+=g('#ffd633',p('M100 308l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2Z'));
   else if(!tinta&&est!==1){
    const coala=(x,y,r)=>luz(el(x-r*.8,y-r*.6,r*.55,r*.55,'fill="#bdb9c4" stroke="none"')+el(x+r*.8,y-r*.6,r*.55,r*.55,'fill="#bdb9c4" stroke="none"')+el(x,y,r,r*.85,'fill="#c9c5cf" stroke="none"')+el(x,y+2,r*.28,r*.4,'fill="#4a4550" stroke="none"')+linha(`M${x-r*.6} ${y-2}h4M${x+r*.6-4} ${y-2}h4`,'#4a4550',1.4));
@@ -374,8 +375,13 @@ function figura(i,o={}){
   s+=g(i===0?'#f6a8bc':'#f4e4dc',p(`M${x-16+d*4} 389h32q3 6-4 7h-24q-7-1-4-7Z`));
   s+=i===0?linha(`M${x-9} 377L${x+d*5} 387L${x+12} 377`,'#ef8aa6',3):linha(`M${x-10+d*3} 380h20M${x-11+d*4} 385h22`,'#f4e4dc',4)+luz(linha(`M${x-9+d*3} 380h18`,'#c9a15a',1.4,.9));
  });
+ // saia
+ if(est===7){
+  const saia=o.baixo||'#3b5f94';
+  s+=g(saia,p('M70 240h60l20 62q-50 16-100 0Z'))+sombra('M116 242h13l21 60q-8 3-17 5Z')+luz(linha('M84 250l-12 52M100 250v58M116 250l12 52','#000',1.8,.22));
+ }
  // short ou calça
- if(!vestido){
+ else if(!vestido){
   const larga=i===2&&est===0?6:0;
   const calca=longo?`M68 240h64L${137+abre+larga} ${370+larga}h-${25+larga}L100 282L${88+larga-larga} ${370+larga}h-${25+larga}Z`:`M68 240h64L${137+abre*.6} 297h-31L100 272L94 297h-31Z`;
   s+=g(baixo,p(calca))+sombra(longo?`M112 246h20L${137+abre} 370h-11Z`:`M114 246h18l5 51h-11Z`);
@@ -2464,15 +2470,25 @@ const JEITOS=[
  {pele:'#c6875c',fio:'#2e1c14',cabelo:'enrolado',humor:'⚡',rapido:true,r:[1,6,2],jeito:'o mais agitado da turma',brinca:['🧸','Arrumar a bagunça']},
  {pele:'#dca47c',fio:'#5a3a24',cabelo:'curto',humor:'🎮',r:[1,2,5],jeito:'fã de jogos e aventuras',brinca:['🦁','Aventura na selva']},
  {pele:'#c98d66',fio:'#2e1c14',cabelo:'bebe',humor:'🍼',bebe:true,r:[0,7,3],jeito:'o bebê que todo mundo ama mimar',brinca:['🍼','Engatinhar']}];
-const CORES_T=['#f06ba8','#b08ae8','#3f7fe0','#35a865','#f4c52c','#e5484d','#ff8c2f','#ffffff'];
-const ESTILOS=['Da foto','Vestido','Short','Calça','Macacão','Pijama','Herói'];
-const ENFEITES_T=['Nada','Coroa','Boné','Laço','Óculos','Chapéu'];
 const nomeDa=i=>i<3?['Malu','Davi','Ana'][i]:nomePrimo(CRIANCAS[i][0]);
-// roupa escolhida: [estilo, cor, enfeite]
-const roupaDe=i=>dados.roupa?.[i]||[0,-1,0];
+// O guarda-roupa: meninas e meninos têm roupas, cores e acessórios diferentes; maquiagem só para as meninas
+const MENINA=i=>i===0||i===2||i===3||i===6;
+const ROUPAS={menina:[[0,'Da foto'],[1,'👗 Vestido'],[7,'Saia'],[2,'Short'],[3,'Calça'],[4,'Macacão'],[5,'Pijama'],[6,'Heroína']],
+ menino:[[0,'Da foto'],[2,'Short'],[3,'Calça'],[4,'Macacão'],[5,'Pijama'],[6,'🦸 Herói']]};
+const CORES_R={menina:['#f06ba8','#b08ae8','#3f7fe0','#35a865','#f4c52c','#e5484d','#ff8c2f','#ffffff'],
+ menino:['#3f7fe0','#35a865','#e5484d','#ff8c2f','#f4c52c','#24305e','#222222','#ffffff']};
+const ACESSORIOS={menina:[['','Nada'],['👑','👑 Coroa'],['🎀','🎀 Laço'],['🌸','🌸 Flor'],['🦋','🦋 Borboleta'],['coracao','💗 Óculos'],['👒','👒 Chapéu']],
+ menino:[['','Nada'],['🧢','🧢 Boné'],['oculos','👓 Óculos'],['escuro','🕶️ Escuro'],['🎧','🎧 Fone'],['🎩','🎩 Cartola']]};
+const MAQUIAGEM=[['batom','💄 Batom',[['','Nada'],['#e8508f','Rosa'],['#d6263f','Vermelho'],['#8e2f57','Vinho'],['#f08a5d','Coral']]],
+ ['sombra','Sombra',[['','Nada'],['#b48cf0','Lilás'],['#5fc8e8','Azul'],['#ff9ecb','Rosa'],['#7fd68a','Verde']]],
+ ['blush','Blush',[['','Nada'],['#ff5f7e','Rosa'],['#ffa36c','Pêssego']]],
+ ['pintura','Pintura',[['','Nada'],['🦋','🦋'],['⭐','⭐'],['🌈','🌈'],['💖','💖'],['🌸','🌸']]]];
+const tipoDe=i=>MENINA(i)?'menina':'menino';
+const roupaDe=i=>({est:0,cor:'',enf:'',batom:'',sombra:'',blush:'',pintura:'',...dados.guarda?.[i]});
 function crianca(i,classe=''){
- const x=JEITOS[i],[est,cor,enf]=roupaDe(i),alto=i===6?190:390-350*FIG.D[i].alt+24;
- const op={estilo:est,cor:cor<0?null:CORES_T[cor],enfeite:['','👑','🧢','🎀','','🎩'][enf],oculos:enf===4?1:0};
+ const x=JEITOS[i],r=roupaDe(i),alto=i===6?190:390-350*FIG.D[i].alt+24;
+ const op={estilo:r.est,cor:r.cor||null,enfeite:['coracao','oculos','escuro'].includes(r.enf)?'':r.enf,oculos:r.enf==='oculos'?1:r.enf==='coracao'||r.enf==='escuro'?2:0,escuro:r.enf==='escuro',
+  batom:r.batom||null,sombra:r.sombra||null,blush:r.blush||null,pintura:r.pintura};
  return `<svg class="primo viva ${x.rapido?'rapida':''} ${classe}" viewBox="0 0 200 400" role="img" aria-label="${nomeDa(i)}"><g class="corpo-v">${FIG.emPe(i,op)}</g><text class="flutua" x="176" y="${alto}" font-size="34" text-anchor="middle">${x.humor}</text></svg>`;
 }
 function verTurma(){
@@ -2496,17 +2512,17 @@ function amigo(i){
  $('[data-am="brinca"]').onclick=()=>BRINCAS[i](i);
 }
 function guardaRoupa(i){
- const r=[...roupaDe(i)];
- mostrar('Escolha a roupa, a cor e o enfeite.',`<h1>Roupas</h1><div class="cartao amigo">${crianca(i,'grande')}</div>
-  <div class="opcoes">${ESTILOS.map((n,k)=>`<button data-est="${k}" class="${r[0]===k?'f':''}">${n}</button>`).join('')}</div>
-  <div class="opcoes">${CORES_T.map((c,k)=>`<button data-cor="${k}" class="bolinha ${r[1]===k?'f':''}" style="background:${c}" aria-label="cor ${k+1}"></button>`).join('')}</div>
-  <div class="opcoes">${ENFEITES_T.map((n,k)=>`<button data-enf="${k}" class="${r[2]===k?'f':''}">${n}</button>`).join('')}</div><button class="principal" id="pronto">Pronto! ✨</button>`);
- const muda=(pos,attr)=>tela.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
-  r[pos]=+b.dataset[attr];if(attr==='est'&&!r[0])r[1]=-1;(dados.roupa||={})[i]=[...r];salvar();tom([660,880]);
+ const r=roupaDe(i),tipo=tipoDe(i),make=MENINA(i)&&i!==6;
+ const grupo=(titulo,chave,itens,bolinha)=>`<p class="p">${titulo}</p><div class="opcoes">${itens.map(([v,n])=>`<button data-k2="${chave}" data-v="${v}" class="${bolinha?'bolinha ':''}${String(r[chave])===String(v)?'f':''}" ${bolinha?`style="background:${v}" aria-label="${n}"`:''}>${bolinha?'':n}</button>`).join('')}</div>`;
+ mostrar(make?'Escolha a roupa, o acessório e a maquiagem.':'Escolha a roupa e o acessório.',`<h1>Guarda-roupa</h1><div class="cartao amigo">${crianca(i,'grande')}</div>
+  ${grupo('Roupa','est',ROUPAS[tipo])}${grupo('Cor','cor',CORES_R[tipo].map((c,k)=>[c,'cor '+(k+1)]),true)}${grupo('Acessórios','enf',ACESSORIOS[tipo])}${make?MAQUIAGEM.map(([k,n,l])=>grupo(n,k,l)).join(''):''}<button class="principal" id="pronto">Pronto! ✨</button>`);
+ tela.querySelectorAll('[data-k2]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k2;r[k]=k==='est'?+b.dataset.v:b.dataset.v;if(k==='est'&&!r.est)r.cor='';
+  (dados.guarda||={})[i]={...r};salvar();tom([660,880]);
   tela.querySelector('.amigo').innerHTML=crianca(i,'grande');
-  tela.querySelectorAll(`[data-${attr}]`).forEach(y=>y.classList.toggle('f',y===b));
+  tela.querySelectorAll(`[data-k2="${k}"]`).forEach(y=>y.classList.toggle('f',y===b));
+  if(k==='est')tela.querySelectorAll('[data-k2="cor"]').forEach(y=>y.classList.toggle('f',y.dataset.v===r.cor));
  });
- muda(0,'est');muda(1,'cor');muda(2,'enf');
  $('#pronto').onclick=()=>amigo(i);
 }
 function venceuT(i,frase){
