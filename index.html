@@ -207,6 +207,8 @@ body.noite .grade button{background:#2c2c5e;color:#fff}body.noite .grade button 
  <span><button id="ouvir" aria-label="Ouvir">🗣️</button> <button id="som" aria-label="Som">🔊</button></span>
 </header>
 <main id="tela"></main>
+<script src="personagens.js"></script>
+<script src="cantinho.js"></script>
 <script>
 const CHAVE='jogo-malu';
 let dados={nome:'',estrelas:0,bolos:0,mudo:false};
@@ -592,7 +594,8 @@ function inicio(){
  }
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${viva()}<h1>Malu</h1><h2 id="ola"></h2>
-  <button id="turma" class="turma">${JEITOS.map((_,i)=>crianca(i)).join('')}<span class="p">A turma</span></button>
+  ${botaoCantinho()}
+   <button id="turma" class="turma">${JEITOS.map((_,i)=>crianca(i)).join('')}<span class="p">A turma</span></button>
   <div class="grade menu">${[['📸','Fotos divertidas'],['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
