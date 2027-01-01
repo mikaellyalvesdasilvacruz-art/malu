@@ -133,6 +133,18 @@ main{padding-bottom:80px}
 .cela.vazia{width:66px;height:90px;opacity:.4}
 .braille-linha{display:flex;justify-content:center;align-items:center;gap:26px}.braille-linha .p{display:block}
 .nome-braille{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;zoom:.65}.nome-braille b{display:block;font-size:1.6rem}.nome-braille .agora b{color:#e8508f}
+.versus{display:flex;justify-content:center;align-items:flex-end;gap:16px}.versus div{text-align:center}.versus b{display:block}.versus .primo{height:80px;width:40px;margin:0 auto}
+.duelo{display:flex;flex-direction:column;gap:8px;touch-action:none;-webkit-user-select:none;user-select:none}
+.duelo .toque{min-height:170px;font-size:1.6rem;font-weight:800;display:flex;flex-direction:column;justify-content:center;align-items:center;touch-action:none}
+.duelo .toque.lado1{transform:rotate(180deg);background:#d5e9ff}.duelo .toque.lado0{background:#ffe0ee}
+.duelo.parado .toque{pointer-events:none;opacity:.6}
+.pistas2{position:relative;background:#fff6e5;border-radius:16px;padding:4px 8px}
+.raia{position:relative;height:74px;border-bottom:3px dashed #d9c9f0}.raia>span{position:absolute;right:0;top:20px;font-size:1.8rem}
+.corredor{position:absolute;left:0;top:2px;transition:left .1s}.corredor .primo{height:68px;width:34px;margin:0}
+.sinal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.6rem;font-weight:900;color:#e8508f;pointer-events:none}
+.sinal2{text-align:center;font-weight:800}.alvo2{font-size:4rem;line-height:1.2}
+.tabu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}.tabu button{aspect-ratio:1;font-size:2.8rem;padding:0;border:3px solid #d9c9f0}
+.fim-dupla{margin-top:10px}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -330,11 +342,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['👫','Brincar juntos'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[juntos,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
  $('#turma').onclick=verTurma;
@@ -1535,6 +1547,105 @@ function braille(){
  letra();
 }
 
+// Brincar juntos: duas crianças no mesmo celular
+const jogadores=()=>['eu',...PRIMOS.map((_,k)=>k)];
+const quemNome=q=>q==='eu'?semSinais(dados.nome):nomePrimo(q);
+const quemCara=q=>q==='eu'?`<svg class="primo" viewBox="50 10 200 400">${corpoMalu(true)}</svg>`:primo(q);
+let dupla=null;
+function juntos(){
+ const opcoes=jogadores(),escolhidos=[];
+ mostrar('Brincar juntos. Escolham quem vai jogar.',`<h1>Brincar juntos 👫</h1><h2 id="vez2">Quem é o primeiro?</h2>
+  <div class="grade3">${opcoes.map((q,i)=>`<button data-q2="${i}">${quemCara(q)}<span class="p">${quemNome(q)}</span></button>`).join('')}</div>`);
+ tela.querySelectorAll('[data-q2]').forEach(b=>b.onclick=()=>{
+  escolhidos.push(opcoes[b.dataset.q2]);b.disabled=true;tom([600,800]);
+  if(escolhidos.length<2){$('#vez2').textContent='E quem é o segundo?';return}
+  dupla=escolhidos;jogosDeDois();
+ });
+}
+const placaDupla=()=>`<div class="versus">${dupla.map((q,i)=>`<div class="lado${i}">${quemCara(q)}<b>${quemNome(q)}</b></div>`).join('<span>e</span>')}</div>`;
+function jogosDeDois(){
+ mostrar('Do que vocês vão brincar?',`<h1>Do que vamos brincar?</h1><div class="cartao">${placaDupla()}</div>
+  <div class="grade"><button data-g="corrida"><span class="g">🏁</span><span class="p">Corrida dos dois</span></button><button data-g="estrela"><span class="g">🌟</span><span class="p">Pega a estrela</span></button>
+  <button data-g="velha"><span class="g">⭕</span><span class="p">Jogo da velha</span></button><button data-g="mem"><span class="g">🃏</span><span class="p">Memória em dupla</span></button></div>
+  <button id="trocadupla">🔁 Trocar jogadores</button>`);
+ const ir={corrida:corridaDupla,estrela:pegaEstrela,velha:velha,mem:memoriaDupla};
+ tela.querySelectorAll('[data-g]').forEach(b=>b.onclick=ir[b.dataset.g]);
+ $('#trocadupla').onclick=juntos;
+}
+function fimDupla(texto,denovo){
+ tom([523,659,784,1047]);ganharEstrela();
+ const d=document.createElement('div');d.className='cartao fim-dupla';
+ d.innerHTML=`<h2></h2><p class="p">Brincar junto é o melhor prêmio! 🤝</p><button class="principal" id="denovo">Jogar de novo 🔁</button> <button id="outrojogo">Outra brincadeira</button>`;
+ d.querySelector('h2').textContent=texto;tela.append(d);
+ $('#denovo').onclick=denovo;$('#outrojogo').onclick=jogosDeDois;d.scrollIntoView({block:'nearest'});
+}
+// celular deitado na mesa: cada um de um lado, o de cima vê de cabeça para cima
+const metade=(i,miolo)=>`<button class="toque lado${i}" data-lado="${i}">${miolo}</button>`;
+function corridaDupla(){
+ const META=25,passos=[0,0];let acabou=false,vale=false;
+ mostrar('Coloquem o celular na mesa, um de cada lado. Quando aparecer JÁ, toquem bem rápido no seu botão.',`<div class="duelo">
+  ${metade(1,`<span>TOQUE! 👆<br>${quemNome(dupla[1])}</span>`)}
+  <div class="pistas2">${[1,0].map(i=>`<div class="raia"><div class="corredor" id="c${i}">${quemCara(dupla[i])}</div><span>🏁</span></div>`).join('')}<div class="sinal" id="sinal">3</div></div>
+  ${metade(0,`<span>TOQUE! 👆<br>${quemNome(dupla[0])}</span>`)}</div>`);
+ [[800,'2'],[1600,'1'],[2400,'JÁ!']].forEach(([t,x])=>depois(t,()=>{$('#sinal').textContent=x;tom([x==='JÁ!'?900:440]);if(x==='JÁ!'){vale=true;depois(700,()=>$('#sinal').textContent='')}}));
+ tela.querySelectorAll('[data-lado]').forEach(b=>b.onpointerdown=()=>{
+  if(!vale||acabou)return;const i=+b.dataset.lado;passos[i]++;tom([300+i*150]);
+  $('#c'+i).style.left=(passos[i]/META*76)+'%';
+  if(passos[i]>=META){acabou=true;$('.duelo').classList.add('parado');fimDupla(`${quemNome(dupla[i])} chegou primeiro! E ${quemNome(dupla[1-i])} correu muito bem!`,corridaDupla)}
+ });
+}
+function pegaEstrela(){
+ const pontos=[0,0];let acesa=false,acabou=false,rodada=0;
+ mostrar('Quando a estrela aparecer, toque no seu lado primeiro. Se tocar na nuvem, espere a próxima.',`<div class="duelo">
+  ${metade(1,`<span class="alvo2"></span><small>${quemNome(dupla[1])}: <b id="p1">0</b></small>`)}
+  <div class="sinal2">Quem pegar 5 estrelas ⭐</div>
+  ${metade(0,`<span class="alvo2"></span><small>${quemNome(dupla[0])}: <b id="p0">0</b></small>`)}</div>`);
+ const alvos=()=>tela.querySelectorAll('.alvo2');
+ const proxima=()=>{
+  acesa=false;alvos().forEach(a=>a.textContent='…');const r=++rodada;
+  depois(900+sorte(1800),()=>{
+   if(r!==rodada||acabou)return;const nuvem=Math.random()<.25;acesa=!nuvem;alvos().forEach(a=>a.textContent=nuvem?'☁️':'⭐');
+   if(nuvem)depois(1100,()=>{if(r===rodada)proxima()});else tom([880]);
+  });
+ };
+ tela.querySelectorAll('[data-lado]').forEach(b=>b.onpointerdown=()=>{
+  if(acabou||!acesa)return;const i=+b.dataset.lado;acesa=false;$('#p'+i).textContent=++pontos[i];tom([660,990]);
+  alvos().forEach((a,k)=>a.textContent=k===(i?0:1)?'🎉':'👏');
+  if(pontos[i]>=5){acabou=true;$('.duelo').classList.add('parado');return fimDupla(`${quemNome(dupla[i])} juntou 5 estrelas! ${quemNome(dupla[1-i])} juntou ${pontos[1-i]}.`,pegaEstrela)}
+  depois(900,proxima);
+ });
+ proxima();
+}
+function velha(){
+ const casas=Array(9).fill(null),marca=['⭐','❤️'];let vez3=0,acabou=false;
+ mostrar('Jogo da velha. Um de cada vez. Ganha quem fizer três em linha.',`<h1>Jogo da velha</h1><div class="cartao">${placaDupla()}<h2 id="vez3"></h2><div class="tabu">${casas.map((_,i)=>`<button data-c3="${i}" aria-label="casa ${i+1}"></button>`).join('')}</div></div>`);
+ const dizVez=()=>$('#vez3').textContent=`${marca[vez3]} Vez de ${quemNome(dupla[vez3])}`;dizVez();
+ tela.querySelectorAll('[data-c3]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.c3;if(acabou||casas[i]!==null)return;
+  casas[i]=vez3;b.textContent=marca[vez3];tom([500+vez3*200]);
+  const ganhou=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(k=>casas[k]===vez3));
+  if(ganhou){acabou=true;return fimDupla(`${quemNome(dupla[vez3])} fez três em linha!`,velha)}
+  if(casas.every(c=>c!==null)){acabou=true;return fimDupla('Deu empate! Os dois jogaram muito bem.',velha)}
+  vez3=1-vez3;dizVez();
+ });
+}
+function memoriaDupla(){
+ const figs=mistura(['🐶','🐱','🦁','🐸','🦄','⚽','🚀','🎂','🌈','🍓']).slice(0,8),cartas=mistura([...figs,...figs]),pares=[0,0];
+ let aberta=null,travado=false,vez3=0;
+ mostrar('Memória em dupla. Um de cada vez. Quem acha um par joga de novo.',`<h1>Memória em dupla</h1><div class="cartao">${placaDupla()}<h2 id="vez3"></h2><div class="mesa">${cartas.map((_,i)=>`<button data-m2="${i}">❔</button>`).join('')}</div></div>`);
+ const dizVez=()=>$('#vez3').textContent=`Vez de ${quemNome(dupla[vez3])} · pares ${pares[0]} a ${pares[1]}`;dizVez();
+ tela.querySelectorAll('[data-m2]').forEach(b=>b.onclick=()=>{
+  if(travado||b===aberta||b.classList.contains('achada'))return;
+  b.textContent=cartas[b.dataset.m2];tom([600]);
+  if(!aberta){aberta=b;return}
+  const outra=aberta;aberta=null;
+  if(outra.textContent===b.textContent){
+   b.classList.add('achada');outra.classList.add('achada');pares[vez3]++;tom([784,1047]);dizVez();
+   if(pares[0]+pares[1]===8)fimDupla(`Vocês acharam todos! ${quemNome(dupla[0])}: ${pares[0]}. ${quemNome(dupla[1])}: ${pares[1]}.`,memoriaDupla);
+  }else{travado=true;depois(1100,()=>{b.textContent=outra.textContent='❔';travado=false;vez3=1-vez3;dizVez()})}
+ });
+}
+
 // Estúdio de música: os sons são criados na hora, sem arquivos
 const NOTAS=[['Dó',261.6,'#e53950'],['Ré',293.7,'#ff8a3d'],['Mi',329.6,'#ffd633'],['Fá',349.2,'#4cbb5f'],['Sol',392,'#3fbfd8'],['Lá',440,'#3d6fe0'],['Si',493.9,'#8e55c9'],['Dó²',523.3,'#ff8fbd']];
 const TAMBORES=[['🥁','Bumbo'],['🪘','Tambor'],['🔔','Sino'],['👏','Palma']];
@@ -1642,7 +1753,7 @@ mic.id='mic';mic.textContent='🎤';mic.setAttribute('aria-label','Responder fal
 document.body.append(balao,mic);
 const falarBalao=(t,emVoz=true)=>{balao.textContent=t;balao.classList.add('aparece');clearTimeout(balao.t);balao.t=setTimeout(()=>balao.classList.remove('aparece'),4000);if(emVoz)dizer([[t]])};
 const pararDeOuvir=()=>{const r=ouvido;ouvido=null;mic.classList.remove('ouvindo');try{r?.abort()}catch(e){}};
-function mostrarMic(){mic.hidden=!Reconhecer||!!dados.semMic;setTimeout(()=>{if(tela.querySelector('#mundo'))mic.hidden=true});balao.classList.remove('aparece')}
+function mostrarMic(){mic.hidden=!Reconhecer||!!dados.semMic;setTimeout(()=>{if(tela.querySelector('#mundo,.duelo'))mic.hidden=true});balao.classList.remove('aparece')}
 mic.onclick=()=>{
  if(ouvido)return pararDeOuvir();
  calar();
