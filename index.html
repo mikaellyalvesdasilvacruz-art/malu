@@ -163,6 +163,8 @@ main{padding-bottom:80px}
 .filme .cena{font-size:3.6rem;min-height:6rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.filme .cena span{display:inline-block;animation:boia 2s ease-in-out infinite}
 @keyframes boia{50%{transform:translateY(-12px) scale(1.12)}}.barra-filme{display:flex;gap:4px}.barra-filme i{flex:1;height:8px;border-radius:4px;background:#ddd}.barra-filme i.f{background:#e8508f}
 .dicas ul{list-style:none;padding:0;text-align:left}.dicas li{padding:8px 0;border-bottom:1px solid #0001}
+body.noite{background:#141433!important}body.noite h1,body.noite>main>h2,body.noite .sono{color:#ffe9a8}body.noite .cartao{background:#23234d;color:#fff}body.noite .cartao h2,body.noite .cartao .p{color:#fff}body.noite #tela h2{color:#ffe9a8}
+body.noite .grade button{background:#2c2c5e;color:#fff}body.noite .grade button .p{color:#fff}.grade button.f,.sono button.f{outline:4px solid #ffd54a}.sono{text-align:center}.sono button{padding:6px 10px;margin:3px;color:#2c2c5e}.livro h2{font-size:1.45rem;line-height:1.5}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -332,6 +334,7 @@ function falar(){
  dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))],true);
 }
 function mostrar(fala,html){
+ if(!manterNoite)sairNoite();
  vez++;falaAtual=fala;calar();pararMinhaVoz();if(gravador)gravador.stop();queueMicrotask(()=>mostrarBarra());pararSom();pararDeOuvir();mostrarMic();
  tela.innerHTML=html;
  $('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;
@@ -362,11 +365,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['🎬','Vídeos'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[videos,juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[videos,dormir,juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=telaVoz;
  $('#turma').onclick=verTurma;
@@ -1973,27 +1976,48 @@ function mercadinho(k=0){
  $('#tira').onclick=()=>{if(!fechado){pago.pop();ver()}};
 }
 
-// Vídeos: só canais escolhidos para a idade, historinhas próprias, vídeos do celular e dicas de filmes e séries
-const VIDEOS={"canais": [["🔬", "O Show da Luna!", "UC-adUJnjdrRnRlOJGoDtTqw", "A Luna investiga perguntas de ciências."], ["🎵", "Mundo Bita", "UC0cGVh96osM7yqMu0ENSKKQ", "Músicas que ensinam sobre o corpo, os bichos e o dia a dia."], ["🎶", "Palavra Cantada", "UCGs6qb1ohFhDzeHbYeJlsAA", "Músicas e brincadeiras com palavras."], ["📚", "Turma da Mônica", "UCV4XcEqBswMCryorV_gNENw", "Histórias sobre amizade."]], "historias": [["🤝", "Cada um do seu jeito", [["👧🏻👦🏾👧🏽", "As pessoas têm cores, cabelos e jeitos diferentes."], ["👓🦽🦻", "Algumas usam óculos, cadeira de rodas ou aparelho de ouvido."], ["👩‍👩‍👧👨‍👩‍👦👵👦", "As famílias também são diferentes."], ["💖🏠", "Família é quem cuida e ama."], ["🤝🌈", "Respeitar é bonito!"]]], ["🌱", "Da semente à flor", [["🤎🌰", "A semente dorme na terra."], ["💧🌧️", "Ela bebe água."], ["☀️🌱", "O sol esquenta e nasce um brotinho."], ["🌿🌿", "Crescem as folhas."], ["🌸🐝", "Chega a flor, e a abelha vem visitar."]]], ["🦷", "Por que escovar os dentes", [["😁🦷", "Nossos dentes ajudam a mastigar."], ["🍬🍭", "Restinho de doce fica no dente."], ["🦠🦷", "Bichinhos bem pequenos adoram esse restinho."], ["🪥✨", "A escova manda eles embora!"], ["🌞🌙", "Escove de manhã e antes de dormir."]]], ["💧", "A viagem da água", [["🌊☀️", "O sol esquenta o mar, o rio e o lago."], ["💨⬆️", "A água vira vapor e sobe."], ["☁️☁️", "Lá em cima o vapor esfria e forma nuvens."], ["🌧️⛰️", "A água cai como chuva."], ["🏞️🌊", "Ela corre pelos rios e volta para o mar."], ["🚰💙", "Feche a torneira: água é preciosa!"]]], ["🌙", "O dia e a noite", [["🌍", "A Terra é redonda e está sempre girando."], ["☀️🌍", "Do lado virado para o Sol, é dia."], ["🌍🌙", "Do outro lado, é noite."], ["🔄🌍", "Uma volta inteira leva um dia."], ["😴⭐", "De noite o corpo descansa e cresce."]]]], "series": [["🔬", "O Show da Luna!", "YouTube"], ["🐶", "Bluey", "Disney+. Livre"], ["🤴", "O Pequeno Príncipe e Seus Amigos", "Globoplay"], ["🐑", "Shaun, o Carneiro", "Netflix ou Prime Video"], ["📺", "Esse é o Bicho", "TV Brasil Play, grátis. Animais."]], "filmes": [["🌕", "A Caminho da Lua", "Netflix"], ["🎺", "A Jornada de Vivo", "Netflix"], ["🧠", "Divertida Mente 2", "Disney+. Bom para falar de sentimentos"]]};
+// Vídeos: canais e vídeos longos escolhidos para a idade, historinhas próprias e vídeos do celular
+const VIDEOS={"canais": [["🔬", "O Show da Luna!", "UC-adUJnjdrRnRlOJGoDtTqw", "A Luna investiga perguntas de ciências."], ["🎵", "Mundo Bita", "UC0cGVh96osM7yqMu0ENSKKQ", "Músicas sobre o corpo, os bichos e o dia a dia."], ["📚", "Turma da Mônica", "UCV4XcEqBswMCryorV_gNENw", "Histórias sobre amizade."], ["🧺", "Varal de Histórias", "UCzPvR5EslYq2S-BTmxZl_iQ", "Contação de histórias."], ["🐟", "Peixonauta", "UCaxT_rQp11qQlHbnRIB--tw", "Mistérios sobre a natureza."], ["🔢", "Numberblocks", "UCkup3lAYe6aCRyIIHQbIZWg", "Aprender a contar com os bloquinhos."], ["🎶", "Palavra Cantada", "UCGs6qb1ohFhDzeHbYeJlsAA", "Músicas e brincadeiras com palavras."], ["🟡", "Vila Sésamo", "UCg3F7JVu-hZ0uYh2E-qaQxA", "Letras, números e convivência."]], "filmes": [["❤️", "Luna: melhores episódios", "FXdKwbOQce4"], ["🐝", "Luna: maratona dos animais", "aUo2Pta7ij4"], ["🐟", "Peixonauta: 1 hora de mistérios", "_J8GbpwjQ_8"], ["☀️", "Luna: maratona de verão", "F0TaUpZZLc4"], ["🟡", "Vila Sésamo: super maratona", "progh_FLEpA"], ["🌎", "Luna: continentes do mundo", "xylUHdTIG3w"], ["🌍", "Luna: maratona", "hyoFXCLlUPA"], ["🐰", "O coelho grandão (curta)", "aqz-KE-bpKQ"], ["🦙", "A lhama Caminandes (curta)", "SkVqJ1SGeL0"]], "historias": [["🤝", "Cada um do seu jeito", [["👧🏻👦🏾👧🏽", "As pessoas têm cores, cabelos e jeitos diferentes."], ["👓🦽🦻", "Algumas usam óculos, cadeira de rodas ou aparelho de ouvido."], ["👩‍👩‍👧👨‍👩‍👦👵👦", "As famílias também são diferentes."], ["💖🏠", "Família é quem cuida e ama."], ["🤝🌈", "Respeitar é bonito!"]]], ["🦋", "Como nasce a borboleta", [["🥚🍃", "Tudo começa num ovinho na folha."], ["🐛", "Sai uma lagarta comilona."], ["🐛🍃", "Ela come e cresce, cresce."], ["🛌🤎", "Depois se fecha numa casinha chamada casulo."], ["🦋✨", "E sai uma borboleta!"]]], ["🌱", "Da semente à flor", [["🤎🌰", "A semente dorme na terra."], ["💧🌧️", "Ela bebe água."], ["☀️🌱", "O sol esquenta e nasce um brotinho."], ["🌿🌿", "Crescem as folhas."], ["🌸🐝", "Chega a flor, e a abelha vem visitar."]]], ["🦷", "Por que escovar os dentes", [["😁🦷", "Nossos dentes ajudam a mastigar."], ["🍬🍭", "Restinho de doce fica no dente."], ["🦠🦷", "Bichinhos bem pequenos adoram esse restinho."], ["🪥✨", "A escova manda eles embora!"], ["🌞🌙", "Escove de manhã e antes de dormir."]]], ["🐝", "As abelhas e o mel", [["🌼🐝", "A abelha visita as flores."], ["👅🍯", "Ela pega o néctar, um suco doce."], ["🌸➡️🌸", "Leva o pólen de uma flor para outra."], ["🍎🍓", "Assim nascem muitas frutas."], ["🐝🏠", "Na colmeia, o néctar vira mel."]]], ["💧", "A viagem da água", [["🌊☀️", "O sol esquenta o mar, o rio e o lago."], ["💨⬆️", "A água vira vapor e sobe."], ["☁️☁️", "Lá em cima o vapor esfria e forma nuvens."], ["🌧️⛰️", "A água cai como chuva."], ["🏞️🌊", "Ela corre pelos rios e volta para o mar."], ["🚰💙", "Feche a torneira: água é preciosa!"]]], ["🌙", "O dia e a noite", [["🌍", "A Terra é redonda e está sempre girando."], ["☀️🌍", "Do lado virado para o Sol, é dia."], ["🌍🌙", "Do outro lado, é noite."], ["🔄🌍", "Uma volta inteira leva um dia."], ["😴⭐", "De noite o corpo descansa e cresce."]]], ["🎨", "Misturando cores", [["🔴🔵🟡", "Vermelho, azul e amarelo."], ["🔴➕🟡", "Vermelho com amarelo faz laranja."], ["🔵➕🟡", "Azul com amarelo faz verde."], ["🔴➕🔵", "Vermelho com azul faz roxo."], ["🎨🖌️", "Agora é sua vez de pintar!"]]], ["🧼", "Lavar as mãos", [["🖐️🦠", "As mãos pegam em tudo."], ["💧", "Molhe as mãos."], ["🧼🫧", "Passe sabão na palma, nas costas e entre os dedos."], ["🎵⏱️", "Esfregue enquanto canta uma música."], ["✨🙌", "Enxágue, seque e pronto!"]]], ["🍎", "Comida que dá energia", [["🍎🍌", "As frutas têm vitaminas."], ["🥕🥦", "As verduras cuidam do corpo."], ["🍚🫘", "Arroz e feijão dão força."], ["💧", "Beba bastante água."], ["🌈🍽️", "Um prato colorido é um prato esperto."]]], ["🍂", "As quatro estações", [["🌞🏖️", "No verão faz calor."], ["🍂🍁", "No outono as folhas caem."], ["❄️🧣", "No inverno faz frio."], ["🌷🦋", "Na primavera as flores abrem."], ["🔄📅", "E tudo começa outra vez, todo ano."]]], ["🐮", "Os sons da fazenda", [["🐮", "A vaca faz muuu."], ["🐷", "O porco faz oinc, oinc."], ["🐔", "A galinha faz có, có."], ["🐑", "A ovelha faz mééé."], ["🐓🌅", "E o galo acorda todo mundo!"]]], ["🚦", "Atravessar a rua", [["🚦🔴", "Vermelho: o carro para."], ["🚦🟢", "Verde: o carro anda."], ["🚶🦓", "Atravesse na faixa."], ["👀⬅️➡️", "Olhe para os dois lados."], ["🤝", "Sempre de mãos dadas com um adulto."]]], ["🦕", "Os dinossauros", [["🦕🌋", "Os dinossauros viveram há muito, muito tempo."], ["🦖🍖", "Alguns comiam carne."], ["🦕🌿", "Outros comiam só plantas."], ["🥚", "Eles nasciam de ovos."], ["🦴🔍", "Hoje cientistas estudam os ossos que ficaram."], ["🐦", "E as aves são parentes deles!"]]], ["♻️", "Cuidar do planeta", [["🗑️🌍", "O lixo precisa ir para o lugar certo."], ["🔵📄", "Azul é papel. Vermelho é plástico."], ["🟢🍾", "Verde é vidro. Amarelo é metal."], ["🍌🌱", "Casca de fruta pode virar adubo."], ["♻️💚", "Reciclar ajuda a natureza."]]]]};
 function videos(){
  mostrar('Vídeos. Escolha o que você quer assistir.',`<h1>Vídeos 🎬</h1><div class="grade">
-  <button data-vd="canais"><span class="g">🌐</span><span class="p">Com internet</span></button>
+  <button data-vd="canais"><span class="g">📺</span><span class="p">Canais (com internet)</span></button>
+  <button data-vd="cinema"><span class="g">🍿</span><span class="p">Cinema (com internet)</span></button>
   <button data-vd="historias"><span class="g">📖</span><span class="p">Historinhas (sem internet)</span></button>
-  <button data-vd="meus"><span class="g">📱</span><span class="p">Meus vídeos (sem internet)</span></button>
-  <button data-vd="filmes"><span class="g">🍿</span><span class="p">Filmes e séries</span></button></div>`);
- const ir={canais,historias,meus:meusVideos,filmes};
+  <button data-vd="meus"><span class="g">📱</span><span class="p">Meus vídeos (sem internet)</span></button></div>`);
+ const ir={canais,cinema,historias,meus:meusVideos};
  tela.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>ir[b.dataset.vd]());
 }
 const voltarVideos=()=>{$('#voltav').onclick=videos};
+function semRede(){
+ if(navigator.onLine)return false;
+ mostrar('Sem internet agora. Veja as historinhas.',`<div class="cartao"><div class="g">📴</div><h2>Sem internet agora</h2><p class="p">Veja as historinhas ou os seus vídeos.</p></div><button id="voltav">⬅️ Vídeos</button>`);voltarVideos();return true;
+}
+const botoesDe=(lista,tipo)=>lista.map((c,i)=>`<button data-${tipo}="${i}"><span class="g">${c[0]}</span><span class="p">${c[1]}</span></button>`).join('');
+// sandbox sem allow-popups: tocar no vídeo não abre o YouTube fora do jogo
+const tocador=(nome,src)=>`<iframe class="player" title="${nome}" src="${src}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const vistos=new Set();
 function canais(){
- if(!navigator.onLine){mostrar('Sem internet agora. Veja as historinhas.',`<div class="cartao"><div class="g">📴</div><h2>Sem internet agora</h2><p class="p">Veja as historinhas ou os seus vídeos.</p></div><button id="voltav">⬅️ Vídeos</button>`);voltarVideos();return}
- mostrar('Escolha um canal.',`<h1>Canais 🌐</h1><div class="grade">${VIDEOS.canais.map((c,i)=>`<button data-canal="${i}"><span class="g">${c[0]}</span><span class="p">${c[1]}</span></button>`).join('')}</div><p class="p">Os vídeos são do YouTube e podem ter anúncios. Veja com um adulto.</p><button id="voltav">⬅️ Vídeos</button>`);
+ if(semRede())return;
+ mostrar('Escolha um canal.',`<h1>Canais 📺</h1><button class="principal" id="surpresa">🎁 Surpresa!</button><div class="grade">${botoesDe(VIDEOS.canais,'canal')}</div><p class="p">Os vídeos são do YouTube e podem ter anúncios. Veja com um adulto.</p><button id="voltav">⬅️ Vídeos</button>`);
  voltarVideos();
- tela.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{
-  const [e,nome,id,sobre]=VIDEOS.canais[b.dataset.canal];pararSom();
-  // sandbox sem allow-popups: tocar no vídeo não abre o YouTube fora do jogo
-  mostrar(nome,`<h1>${nome}</h1><div class="cartao"><iframe class="player" title="${nome}" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU${id.slice(2)}&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="p">${sobre}</p></div><button id="voltac">⬅️ Canais</button>`);
-  $('#voltac').onclick=canais;
+ $('#surpresa').onclick=()=>verCanal(Math.floor(Math.random()*VIDEOS.canais.length));
+ tela.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>verCanal(+b.dataset.canal));
+}
+// começa cada vez num ponto diferente da lista do canal, para não repetir
+function verCanal(i){
+ const [e,nome,id,sobre]=VIDEOS.canais[i];let n,t=0;pararSom();
+ do{n=Math.floor(Math.random()*60);t++}while(vistos.has(id+n)&&t<80);vistos.add(id+n);
+ mostrar(nome,`<h1>${nome}</h1><div class="cartao">${tocador(nome,`https://www.youtube-nocookie.com/embed/videoseries?list=UU${id.slice(2)}&index=${n}&rel=0&playsinline=1`)}<p class="p">${sobre}</p></div><p><button class="principal" id="outro">🔀 Outro vídeo</button></p><button id="voltac">⬅️ Canais</button>`);
+ $('#outro').onclick=()=>verCanal(i);$('#voltac').onclick=canais;
+}
+function cinema(){
+ if(semRede())return;
+ mostrar('Sessão cinema. Escolha um.',`<h1>Cinema 🍿</h1><div class="grade">${botoesDe(VIDEOS.filmes,'filme')}</div><p class="p">Os vídeos são do YouTube e podem ter anúncios. Veja com um adulto.</p><button id="voltav">⬅️ Vídeos</button>`);
+ voltarVideos();
+ tela.querySelectorAll('[data-filme]').forEach(b=>b.onclick=()=>{
+  const [e,nome,id]=VIDEOS.filmes[b.dataset.filme];pararSom();
+  mostrar(nome,`<h1>${nome}</h1><div class="cartao">${tocador(nome,`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`)}</div><button id="voltac">⬅️ Cinema</button>`);
+  $('#voltac').onclick=cinema;
  });
 }
 function historias(){
@@ -2004,7 +2028,7 @@ function historias(){
 // historinha animada: passa sozinha, e os botões param ou voltam
 function passar(i,k,andando){
  const [,titulo,cenas]=VIDEOS.historias[i],[desenho,frase]=cenas[k],ultima=k===cenas.length-1;
- mostrar(frase,`<h1>${titulo}</h1><div class="cartao filme"><div class="cena">${[...new Intl.Segmenter().segment(desenho)].map(({segment:d},j)=>`<span style="animation-delay:${j*.35}s">${d}</span>`).join('')}</div><h2>${frase}</h2><div class="barra-filme">${cenas.map((_,j)=>`<i class="${j<=k?'f':''}"></i>`).join('')}</div></div>
+ mostrar(frase,`<h1>${titulo}</h1><div class="cartao filme"><div class="cena">${[...desenho].map((d,j)=>`<span style="animation-delay:${j*.35}s">${d}</span>`).join('')}</div><h2>${frase}</h2><div class="barra-filme">${cenas.map((_,j)=>`<i class="${j<=k?'f':''}"></i>`).join('')}</div></div>
   <p><button id="antes" ${k?'':'disabled'}>⏮️</button> <button id="pausa">${andando&&!ultima?'⏸️':'▶️'}</button> <button id="depois" ${ultima?'disabled':''}>⏭️</button></p><button id="voltah">⬅️ Historinhas</button>`);
  $('#voltah').onclick=historias;
  $('#antes').onclick=()=>passar(i,k-1,false);
@@ -2043,10 +2067,75 @@ async function meusVideos(aviso2){
   $('#tirar-v').onclick=async()=>{if(!certeza){certeza=true;$('#tirar-v').textContent='🗑️ Toque de novo para tirar';return}await bancoVideos('readwrite',s=>s.delete(x.id)).catch(()=>{});meusVideos()};
  });
 }
-function filmes(){
- const lista=t=>t.map(([e,nome,onde])=>`<li>${e} <b>${nome}</b><br><small>${onde}</small></li>`).join('');
- mostrar('Dicas de filmes e séries.',`<h1>Filmes e séries 🍿</h1><div class="cartao dicas"><h2>Séries</h2><ul>${lista(VIDEOS.series)}</ul><h2>Filmes</h2><ul>${lista(VIDEOS.filmes)}</ul><p class="p">Para o adulto: confira a classificação no aplicativo antes, porque os catálogos mudam. Netflix, Disney+ e Globoplay são pagos, e neles dá para baixar para ver sem internet, dependendo do plano.</p></div><button id="voltav">⬅️ Vídeos</button>`);
- voltarVideos();
+// Hora de dormir: livros lidos em voz alta, sons calmos e desligar sozinho
+const NOITE=[["👭", "A casa das duas mamães", [["🏠", "Numa casa cheia de cor morava uma menina com suas duas mamães."], ["🥞", "Uma fazia panquecas."], ["📖", "A outra lia histórias."], ["🎨", "As três pintavam juntas."], ["💗", "Naquela casa, o que mais tinha era amor."], ["🌙", "Dois beijos de boa noite, e a menina dormiu."]]], ["⭐", "A estrelinha corajosa", [["🌌", "Uma estrelinha tinha medo do escuro."], ["🌙", "A Lua explicou: é no escuro que você brilha."], ["✨", "A estrelinha acendeu um pouquinho."], ["👧", "Lá embaixo, uma criança sorriu."], ["⭐", "A estrelinha brilhou sem medo."], ["😴", "E a criança dormiu em paz."]]], ["🌙", "A Lua e o vaga-lume", [["🌙", "A Lua olhou lá de cima e viu que já era hora de dormir."], ["✨", "Um vaga-lume pequenino ainda piscava no jardim."], ["🌷", "Boa noite, flor, disse ele, bem baixinho."], ["🐸", "Boa noite, sapo. Boa noite, grilo."], ["🍃", "Então ele achou uma folha macia e se deitou."], ["😴", "A luzinha foi piscando devagar, devagar, até sonhar."]]], ["🦢", "O patinho diferente", [["🥚", "Num ninho, nasceu um patinho que não parecia com os outros."], ["😢", "Alguns riam dele, e ele ficava triste."], ["❄️", "Ele passou um inverno inteiro procurando um lugar."], ["🌸", "Na primavera, viu seu reflexo na água."], ["🦢", "Era um lindo cisne!"], ["💖", "Ser diferente nunca foi defeito. Boa noite."]]], ["🐰", "O coelhinho sem sono", [["🐰", "O coelhinho não queria dormir."], ["🥕", "Comeu uma cenoura, mas o sono não veio."], ["🦉", "A coruja disse: feche os olhos e escute o vento."], ["🌬️", "O vento soprava suave, indo e voltando."], ["💤", "O coelhinho respirou fundo uma vez, duas, três."], ["🛌", "E dormiu quentinho ao lado de quem ele ama."]]], ["🐷", "Os três porquinhos", [["🐷🐷🐷", "Três porquinhos foram construir suas casas."], ["🌾", "O primeiro fez de palha, bem depressa."], ["🪵", "O segundo fez de madeira."], ["🧱", "O terceiro fez de tijolos, com calma."], ["🌬️🐺", "O lobo soprou e derrubou a palha e a madeira."], ["🏠", "Na casa de tijolos ele não conseguiu. Os três dormiram juntos e seguros."]]], ["🧸", "O abraço do urso", [["🧸", "O ursinho queria saber quanto abraço cabia num dia."], ["🌅", "De manhã, ganhou um abraço de bom dia."], ["🍎", "No lanche, ganhou outro."], ["🤕", "Quando caiu, ganhou um bem apertado."], ["🌙", "De noite, descobriu: sempre cabe mais um."], ["🤗", "Um abraço bem grande para você. Durma bem."]]], ["🐢", "A lebre e a tartaruga", [["🐇", "A lebre vivia dizendo que era a mais rápida."], ["🐢", "A tartaruga aceitou uma corrida."], ["😴", "A lebre saiu na frente e resolveu tirar uma soneca."], ["🐢", "A tartaruga foi andando, sem parar."], ["🏁", "Quando a lebre acordou, a tartaruga já tinha chegado."], ["⭐", "Devagar e sempre também se chega. Boa noite."]]]];
+let manterNoite=false,somNoite=null,qualSom='',fimNoite=0,minutos=0,lendo=0,audioLivro=null;
+function telaNoite(fala,html){
+ manterNoite=true;mostrar(fala,html);manterNoite=false;
+ document.body.classList.add('noite');
+}
+function pararLeitura(){lendo++;try{speechSynthesis.cancel()}catch(e){}if(audioLivro){audioLivro.pause();audioLivro=null}}
+function pararSomNoite(){if(somNoite){somNoite();somNoite=null}qualSom=''}
+function sairNoite(){pararLeitura();pararSomNoite();clearTimeout(fimNoite);minutos=0;document.body.classList.remove('noite')}
+function desligaEm(m){
+ clearTimeout(fimNoite);minutos=m;
+ if(m)fimNoite=setTimeout(()=>{sairNoite();telaNoite('Boa noite.','<div class="cartao"><div class="g">😴</div><h2>Boa noite</h2></div><button id="voltan">🌙 Hora de dormir</button>');$('#voltan').onclick=dormir},m*60000);
+}
+const barraSono=()=>`<p class="sono">⏲️ Desligar em: ${[0,10,20,30].map(m=>`<button data-min="${m}" class="${m===minutos?'f':''}">${m?m+' min':'não'}</button>`).join('')}</p>`;
+function ligaSono(){tela.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{desligaEm(+b.dataset.min);tela.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('f',x===b))})}
+function dormir(){
+ pararLeitura();
+ telaNoite('Hora de dormir. Escolha um livro ou um som.',`<h1>Hora de dormir 🌙</h1><h2>Livros</h2><div class="grade">${NOITE.map((l,i)=>`<button data-livro="${i}"><span class="g">${l[0]}</span><span class="p">${l[1]}</span></button>`).join('')}</div>
+  <h2>Sons calmos</h2><div class="grade">${Object.entries(SONS).map(([k,[e,nome]])=>`<button data-som="${k}" class="${k===qualSom?'f':''}"><span class="g">${e}</span><span class="p">${nome}</span></button>`).join('')}</div>${barraSono()}`);
+ ligaSono();
+ tela.querySelectorAll('[data-livro]').forEach(b=>b.onclick=()=>pagina(+b.dataset.livro,0,false));
+ tela.querySelectorAll('[data-som]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.som,ja=k===qualSom;pararSomNoite();
+  if(!ja)tocaSom(k);
+  tela.querySelectorAll('[data-som]').forEach(x=>x.classList.toggle('f',x.dataset.som===qualSom));
+ });
+}
+function pagina(i,k,ler){
+ pararLeitura();
+ const [,titulo,pags]=NOITE[i],[desenho,frase]=pags[k],ultima=k===pags.length-1;
+ telaNoite(frase,`<h1>${titulo}</h1><div class="cartao livro"><div class="g">${desenho}</div><h2>${frase}</h2><p class="p">${k+1} de ${pags.length}</p></div>
+  <p><button id="antes" ${k?'':'disabled'}>⬅️</button> <button class="principal" id="ler">${ler?'⏸️ Parar':'🔊 Ouvir o livro'}</button> <button id="prox" ${ultima?'disabled':''}>➡️</button></p>${barraSono()}<button id="voltan">🌙 Voltar</button>`);
+ ligaSono();
+ $('#voltan').onclick=dormir;$('#antes').onclick=()=>pagina(i,k-1,ler);$('#prox').onclick=()=>pagina(i,k+1,ler);
+ $('#ler').onclick=()=>pagina(i,k,!ler);
+ if(ler&&!dados.mudo)lerAlto(frase,()=>{if(!ultima)pagina(i,k+1,true);else $('#ler').textContent='🔊 Ouvir o livro'});
+ else if(ler)aviso2('O som está desligado.');
+}
+const aviso2=t=>tela.querySelector('.livro .p').textContent=t;
+// usa a gravação do adulto, se houver; senão, a voz do aparelho
+function lerAlto(frase,depoisDe){
+ const turno=++lendo,fim=()=>setTimeout(()=>{if(turno===lendo)depoisDe()},1800);
+ if(MINHAS.has(frase)){audioLivro=new Audio(URL.createObjectURL(MINHAS.get(frase)));audioLivro.onended=fim;audioLivro.play().catch(()=>{});return}
+ try{const u=new SpeechSynthesisUtterance(frase),v=melhorVoz();if(v)u.voice=v;u.lang='pt-BR';u.rate=.8;u.pitch=1.05;u.onend=fim;speechSynthesis.speak(u)}catch(e){}
+}
+const SONS={chuva:['🌧️','Chuva'],mar:['🌊','Mar'],vento:['🍃','Vento'],grilos:['🦗','Grilos'],ninar:['🎶','Canção de ninar'],estrelinha:['⭐','Brilha estrelinha']};
+const MELODIAS={
+ ninar:[[330,1],[330,1],[392,3],[330,1],[330,1],[392,3],[330,1],[392,1],[523,2],[494,2],[440,2],[440,2],[392,3]],
+ estrelinha:[[262,1],[262,1],[392,1],[392,1],[440,1],[440,1],[392,2],[349,1],[349,1],[330,1],[330,1],[294,1],[294,1],[262,2]]};
+function tocaSom(k){
+ if(dados.mudo)return;
+ audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.();
+ const ctx=audio,saida=ctx.createGain();saida.gain.value=.5;saida.connect(ctx.destination);
+ const partes=[];let relogio=0;
+ const nota=(f,quando,dur,vol)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,quando);g.gain.linearRampToValueAtTime(vol,quando+.04);g.gain.exponentialRampToValueAtTime(.001,quando+dur);o.connect(g);g.connect(saida);o.start(quando);o.stop(quando+dur+.05)};
+ if(MELODIAS[k]){
+  const toca=()=>{let t=ctx.currentTime+.1;for(const [f,d] of MELODIAS[k]){nota(f,t,d*.55,.25);t+=d*.5}relogio=setTimeout(toca,(t-ctx.currentTime+2)*1000)};toca();
+ }else if(k==='grilos'){
+  const toca=()=>{const t=ctx.currentTime+.05;for(let i=0;i<4;i++)nota(4200+Math.random()*200,t+i*.07,.05,.06);relogio=setTimeout(toca,500+Math.random()*700)};toca();
+ }else{
+  const buf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),d=buf.getChannelData(0);let y=0;
+  for(let i=0;i<d.length;i++){const x=Math.random()*2-1;y=(y+.02*x)/1.02;d[i]=k==='chuva'?x*.25+y:y*3}
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=buf;s.loop=true;f.type='lowpass';f.frequency.value=k==='chuva'?2600:k==='mar'?700:450;g.gain.value=.5;
+  s.connect(f);f.connect(g);g.connect(saida);s.start();partes.push(s);
+  if(k!=='chuva'){const l=ctx.createOscillator(),a=ctx.createGain();l.frequency.value=k==='mar'?.12:.07;a.gain.value=.35;l.connect(a);a.connect(g.gain);l.start();partes.push(l)}
+ }
+ qualSom=k;
+ somNoite=()=>{clearTimeout(relogio);partes.forEach(x=>{try{x.stop()}catch(e){}});saida.disconnect()};
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
