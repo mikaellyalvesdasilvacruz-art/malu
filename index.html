@@ -125,6 +125,14 @@ main{padding-bottom:80px}
 .botao-foto{display:block;border-radius:18px;padding:14px;font-weight:700;cursor:pointer}
 .mesa img{width:100%;height:100%;border-radius:12px;display:block}
 .retrato-desenho{display:block;width:100%;max-width:280px;margin:0 auto}
+.palavrona{font-size:2rem;letter-spacing:2px}
+.respostas{display:grid;gap:12px}.respostas button{font-size:1.15rem;padding:16px;min-height:72px}
+.cela{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px;border:3px solid #d9c9f0;border-radius:14px;background:#fff}
+.cela i,.cela button{display:block;width:18px;height:18px;border-radius:50%;border:2px solid #b9a8cc;padding:0;box-shadow:none;background:#fff}
+.cela button{width:56px;height:56px;min-height:0}.cela .cheio{background:#3a2352;border-color:#3a2352}
+.cela.vazia{width:66px;height:90px;opacity:.4}
+.braille-linha{display:flex;justify-content:center;align-items:center;gap:26px}.braille-linha .p{display:block}
+.nome-braille{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;zoom:.65}.nome-braille b{display:block;font-size:1.6rem}.nome-braille .agora b{color:#e8508f}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -322,11 +330,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['👨‍👩‍👧','Minha família'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[familia,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
  $('#turma').onclick=verTurma;
@@ -470,6 +478,7 @@ const TINTAS=['#e53950','#ff8a3d','#ffd633','#4cbb5f','#3fbfd8','#3d6fe0','#8e55
 // cada forma é uma parte que dá para pintar
 const c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,q=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`,f=d=>`<path d="${d}"/>`;
 const DESENHOS=[
+ {id:'familias',e:'🌈',n:'Somos diferentes',v:'0 0 300 300',get s(){return q(0,0,300,300)+grupo([{cadeira:true,crianca:true},{malu:true,crianca:true},{tipo:'black',oculos:true,crianca:true,saia:true}],false)}},
  {id:'familia',e:'👨‍👩‍👧',n:'Minha família',v:'0 0 300 300',get s(){return q(0,0,300,300)+nossaFamilia(false)}},
  {id:'malu',e:'👧🏽',n:'Malu',v:'0 0 300 420',s:q(0,0,300,420)+corpoMalu(false)},
  {id:'flor',e:'🌼',n:'Margaridas',s:q(0,0,300,300)+[[90,95,1],[215,120,.85],[140,220,1.05]].map(([x,y,t])=>f(`M${x-5} ${y}h10V300h-10Z`)+[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-36*t}" rx="${17*t}" ry="${26*t}" transform="rotate(${a} ${x} ${y})"/>`).join('')+c(x,y,19*t)).join('')},
@@ -627,6 +636,7 @@ function bichinho(){
 
 // Quebra-cabeça: toque em duas peças para trocar
 const SOBRE={
+ 'Amigos':'Cada amigo é de um jeito, e todos podem brincar juntos.',
  'Nossa família':'Família é quem cuida, brinca e ama junto. Conte: quantas pessoas aparecem?',
  'Coruja':'CO-RU-JA: consegue virar a cabeça muito mais do que a gente.',
  'Pavão':'PA-VÃO: o macho tem a cauda colorida; a fêmea se chama pavoa.',
@@ -648,6 +658,7 @@ const SOBRE={
 const cena=(miolo,ceu)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><rect width="300" height="300" fill="${ceu}"/><circle cx="45" cy="45" r="28" fill="#ffd633"/><ellipse cx="220" cy="55" rx="55" ry="22" fill="#fff"/><path d="M0 215q75-40 150 0t150 0v85H0z" fill="#8fd36f"/><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#7b4bb3" stop-opacity=".55"/></linearGradient><rect width="300" height="300" fill="url(#g)"/>${[['🌈',150,42],['🐦',98,88],['🎈',272,118],['🦋',30,135],['⭐',210,108],['🐝',275,182],['🌸',30,208],['🍄',150,262],['🌷',150,292],['🐞',275,290],['☁️',92,30],['🍀',96,245],['🌻',200,285]].map(([e,x,y])=>`<text x="${x}" y="${y}" font-size="30" text-anchor="middle">${e}</text>`).join('')}${miolo}</svg>`;
 const bicho=(a,b,c)=>`<text x="125" y="220" font-size="150" text-anchor="middle">${a}</text><text x="235" y="270" font-size="75" text-anchor="middle">${b}</text><text x="55" y="285" font-size="60" text-anchor="middle">${c}</text>`;
 const FIGURAS=[
+ ['🌈','Amigos',()=>cena(grupo([{cadeira:true,crianca:true,roupa:'#3d6fe0'},{malu:true,crianca:true},{tipo:'black',pele:'#6f4630',oculos:true,crianca:true,roupa:'#ff8c3a'}]),'#e0f4ff')],
  ['💖','Nossa família',()=>cena(nossaFamilia(),'#ffe4ef')],
  ['🦉','Coruja',()=>cena(bicho('🦉','🌙','🌲'),'#3f4a80')],
  ['🦚','Pavão',()=>cena(bicho('🦚','🌺','🐛'),'#d8f5e0')],
@@ -1282,7 +1293,7 @@ async function familia(){
  if(v!==vez)return;
  const nomes=new Set(fotos.map(f=>f.nome).filter(Boolean));
  mostrar('Minha família. Escolha uma brincadeira ou toque em uma foto.',`<h1>Minha família 💖</h1>
-  <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Malu e a família">${nossaFamilia()}</svg><p class="p">Malu e a família</p>
+  <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Mamãe, Malu e Mamãe">${nossaFamilia()}</svg><p class="p">Mamãe, Malu e Mamãe 💖</p>
   <div class="grade"><button data-d2="montar"><span class="g">🧩</span><span class="p">Montar</span></button><button data-d2="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button></div></div>
   ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||'✏️ nome'}</span></button>`).join('')}</div>
   <div class="grade" style="margin-top:12px"><button data-b="quebra"><span class="g">🧩</span><span class="p">Quebra-cabeça</span></button><button data-b="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button>
@@ -1421,6 +1432,107 @@ function nossaFamilia(colorida=true){
  return `<svg x="20" y="34" width="106" height="264" viewBox="0 0 100 260">${corpoAdulto('a',colorida)}</svg>
   <svg x="174" y="36" width="104" height="260" viewBox="0 0 100 260">${corpoAdulto('b',colorida)}</svg>
   <svg x="95" y="105" width="110" height="193" viewBox="50 10 200 400">${corpoMalu(colorida)}</svg>`;
+}
+
+// Somos diferentes: famílias e amigos de todo jeito
+// cada pessoa é desenhada num quadro de 100 x 260
+function gente(o,colorida=true){
+ const g=(cor,f)=>`<g${colorida?` fill="${cor}"`:''}>${f}</g>`,d=a=>`<path d="${a}"/>`;
+ const el=(x,y,rx,ry=rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+ const pele=o.pele||'#d9a07a',cabelo=o.cabelo||'#2e1c14',roupa=o.roupa||'#8e55c9',baixo=o.baixo||'#2f5f9e';
+ let t='';
+ if(o.tipo==='longo')t+=g(cabelo,d('M22 45Q18 8 50 8T78 45L84 112H62L50 60 38 112H16Z'));
+ if(o.cadeira)t+=g('#556',el(50,190,40,40))+g('#eef',el(50,190,30,30))+g('#556',el(50,190,6,6)+d('M18 96h7v82h-7ZM75 96h7v82h-7Z'));
+ t+=g(pele,d('M30 80Q14 110 16 152h9q2-34 15-56ZM70 80q16 30 14 72h-9q-2-34-15-56Z'));
+ if(o.cadeira)t+=g(baixo,d('M30 140h40l8 44H64l-6-22H42l-6 22H22Z'))+g(pele,d('M24 184h12v40H24ZM64 184h12v40H64Z'))+g('#3a2a22',el(28,228,10,5)+el(72,228,10,5));
+ else t+=g(pele,d('M34 170h13v76H34ZM53 170h13v76H53Z'))+g(baixo,o.saia?d('M34 138h32l12 58H22Z'):d('M33 138h34l3 96H53l-3-62-3 62H30Z'))+g('#3a2a22',el(40,249,11,5)+el(60,249,11,5));
+ t+=g(roupa,d('M34 72h32l10 14-9 10v50H33V96l-9-10Z'));
+ t+=g(pele,d('M44 62h12v16H44Z')+el(50,40,23,27));
+ if(o.tipo==='cacho')t+=g(cabelo,[[28,30,9],[33,18,10],[44,12,10],[57,12,10],[68,19,10],[73,31,9]].map(([x,y,r])=>el(x,y,r)).join(''));
+ else if(o.tipo==='black')t+=g(cabelo,[[24,38,13],[28,20,14],[42,9,15],[60,9,15],[73,21,14],[76,39,13]].map(([x,y,r])=>el(x,y,r)).join(''));
+ else if(o.tipo==='coque')t+=g(cabelo,el(50,8,12)+d('M27 38Q25 12 50 12T73 38Q62 24 50 24T27 38Z'));
+ else if(o.tipo!=='careca')t+=g(cabelo,d('M27 40Q22 10 52 11Q79 13 74 40Q66 22 48 20Q40 32 27 40Z'));
+ t+=`<g style="pointer-events:none" stroke="none"><g fill="#2b1a12">${el(41,40,3,3.5)}${el(59,40,3,3.5)}</g><path d="M40 52q10 10 20 0" fill="none" stroke="#7a2f3a" stroke-width="3" stroke-linecap="round"/>
+  ${o.oculos?'<g fill="none" stroke="#3d6fe0" stroke-width="2"><circle cx="40" cy="40" r="8"/><circle cx="60" cy="40" r="8"/><path d="M48 40h4"/></g>':''}
+  ${o.aparelho?'<path d="M73 34q9 2 6 13l-5 3" fill="none" stroke="#e53950" stroke-width="4" stroke-linecap="round"/>':''}
+  ${o.barba?`<path d="M36 55q14 18 28 0q-6 7-14 6t-14-6Z" fill="${cabelo}"/>`:''}</g>`;
+ return t;
+}
+// várias pessoas lado a lado; as crianças ficam menores e com os pés no chão
+function grupo(lista,colorida=true,fundo=''){
+ const n=lista.length,l=Math.min(100,300/n),x0=(300-l*n)/2;
+ return fundo+lista.map((o,i)=>{const h=o.crianca?170:250;return `<svg x="${x0+i*l}" y="${280-h}" width="${l}" height="${h}" viewBox="0 0 100 260" preserveAspectRatio="xMidYMax meet">${o.malu?'':gente(o,colorida)}</svg>`+
+  (o.malu?`<svg x="${x0+i*l}" y="${280-h}" width="${l}" height="${h}" viewBox="50 10 200 400" preserveAspectRatio="xMidYMax meet">${corpoMalu(colorida)}</svg>`:'')}).join('');
+}
+const desenho=(miolo,cor)=>`<svg class="retrato-desenho" viewBox="0 0 300 290" role="img" aria-hidden="true"><rect width="300" height="290" rx="18" fill="${cor}"/>${miolo}</svg>`;
+const MAE_A={pele:'#b5764e',tipo:'cacho',roupa:'#26262b',baixo:'#1c1c20'},MAE_B={pele:'#e0ab88',tipo:'longo',cabelo:'#2e1d17',oculos:true,roupa:'#5f7f3f',baixo:'#5f7f3f',saia:true};
+const FAMILIAS=[
+ ['DUAS MAMÃES','A Malu tem duas mamães. As duas amam a Malu, cuidam dela e brincam com ela.',[MAE_A,{malu:true,crianca:true},MAE_B],'#ffe4ef'],
+ ['MAMÃE E PAPAI','Este menino mora com a mamãe e o papai.',[{tipo:'coque',saia:true,roupa:'#e8508f'},{crianca:true,roupa:'#ffd633'},{barba:true,roupa:'#4cbb5f'}],'#e0f4ff'],
+ ['DOIS PAPAIS','Esta menina tem dois papais. Eles fazem o café e contam histórias para ela.',[{barba:true,pele:'#8a5a3a',roupa:'#3d6fe0'},{crianca:true,tipo:'black',pele:'#8a5a3a',saia:true,roupa:'#ff8c3a',baixo:'#ff8c3a'},{oculos:true,pele:'#f3c9a8',cabelo:'#c98a45',roupa:'#16a36a'}],'#fff3cc'],
+ ['SÓ A MAMÃE','Algumas famílias são uma mamãe e o filho. É uma família inteira!',[{tipo:'black',pele:'#6f4630',roupa:'#ffd633',saia:true,baixo:'#8e55c9'},{crianca:true,tipo:'cacho',pele:'#6f4630',roupa:'#4cbb5f'}],'#e9e2ff'],
+ ['SÓ O PAPAI','Outras são um papai e a filha. Também é uma família inteira!',[{barba:true,pele:'#e0ab88',cabelo:'#5a3a24',roupa:'#e53950'},{crianca:true,tipo:'longo',pele:'#e0ab88',cabelo:'#5a3a24',saia:true,roupa:'#5fc8e8',baixo:'#5fc8e8'}],'#e2f7e6'],
+ ['COM A VOVÓ','Tem criança que mora com a vovó e o vovô.',[{tipo:'coque',cabelo:'#cfcfd6',oculos:true,saia:true,roupa:'#b9a0e8',baixo:'#8e55c9'},{crianca:true,roupa:'#ff8c3a'},{tipo:'careca',oculos:true,barba:true,cabelo:'#cfcfd6',roupa:'#8a6a48'}],'#ffeeda'],
+ ['DO CORAÇÃO','Algumas crianças chegam pela adoção. Nascem no coração da família.',[{pele:'#f3c9a8',tipo:'longo',cabelo:'#e0b45c',saia:true,roupa:'#5fd0b0'},{crianca:true,tipo:'black',pele:'#6f4630',roupa:'#e53950'},{pele:'#f3c9a8',cabelo:'#6b452c',roupa:'#3d6fe0'}],'#ffe4ef']];
+const AMIGOS=[
+ ['CADEIRA DE RODAS','O Téo anda de cadeira de rodas. Ele joga bola com as mãos e é muito rápido!',[{cadeira:true,roupa:'#3d6fe0'},{malu:true,crianca:false}],'#e0f4ff'],
+ ['ÓCULOS','A Bia usa óculos. Eles ajudam a enxergar direitinho.',[{oculos:true,tipo:'coque',saia:true,roupa:'#ff8c3a'},{malu:true}],'#fff3cc'],
+ ['APARELHO NO OUVIDO','O Caio usa um aparelho no ouvido. Fale olhando para ele!',[{aparelho:true,pele:'#f3c9a8',cabelo:'#c98a45',roupa:'#4cbb5f'},{malu:true}],'#e2f7e6'],
+ ['CORES DE PELE','Cada pessoa tem uma cor de pele. Todas são bonitas.',[{pele:'#f6d3b8',cabelo:'#e0b45c',tipo:'longo'},{pele:'#c98d66',roupa:'#ffd633'},{pele:'#6f4630',tipo:'black',roupa:'#e53950'}],'#ffe4ef'],
+ ['CABELOS','Liso, cacheado, crespo, curtinho ou sem cabelo: todo cabelo é legal.',[{tipo:'longo',roupa:'#5fc8e8'},{tipo:'black',pele:'#8a5a3a',roupa:'#4cbb5f'},{tipo:'careca',roupa:'#ff8c3a'}],'#e9e2ff']];
+function diferentes(){
+ mostrar('Somos diferentes. O que vamos ver?',`<h1>Somos diferentes 🌈</h1><div class="cartao">${desenho(grupo(FAMILIAS[0][2]),'#ffe4ef')}<h2>Cada um é de um jeito</h2></div>
+  <div class="grade"><button data-d3="fam"><span class="g">🏡</span><span class="p">Famílias</span></button><button data-d3="ami"><span class="g">🤝</span><span class="p">Amigos</span></button>
+  <button data-d3="diz"><span class="g">💬</span><span class="p">O que eu digo?</span></button><button data-d3="bra"><span class="g">⠿</span><span class="p">Braille</span></button></div><p class="aviso" role="status"></p>`);
+ const ir={fam:()=>livro(FAMILIAS,0,'Famílias'),ami:()=>livro(AMIGOS,0,'Amigos'),diz:()=>oQueDigo(0),bra:braille};
+ tela.querySelectorAll('[data-d3]').forEach(b=>b.onclick=ir[b.dataset.d3]);
+}
+function livro(paginas,k,titulo){
+ const [nome,texto,lista,cor]=paginas[k],fim=k===paginas.length-1;
+ mostrar(nome.toLowerCase()+'. '+texto,`<h1>${titulo}</h1><div class="cartao">${desenho(grupo(lista),cor)}<h2 class="palavrona">${nome}</h2><p class="fala">${texto}</p><p class="p">${k+1} de ${paginas.length}</p></div>
+  <button id="voltar">⬅️ Voltar</button> <button class="principal" id="prox">${fim?'Terminei 🌟':'Próxima ➡️'}</button>`);
+ $('#voltar').onclick=()=>k?livro(paginas,k-1,titulo):diferentes();
+ $('#prox').onclick=()=>{if(!fim)return livro(paginas,k+1,titulo);tom([523,659,784]);ganharEstrela();diferentes();aviso('+1 ⭐')};
+}
+const SITUACOES=[
+ ['🧒','Um colega diz: "Você não pode ter duas mães!"',['Posso sim! Na minha família tem duas mamães.','Ficar triste e esconder.'],'Existem famílias de muitos jeitos. O que faz uma família é o amor. Se ficar chateada, conte para as suas mamães.'],
+ ['🎨','É para desenhar a família na escola. Como a Malu desenha?',['Do jeitinho que ela é, com as duas mamães.','Igual ao desenho do colega.'],'A família de cada um é especial. Desenhe a sua com orgulho!'],
+ ['🦽','Um amigo de cadeira de rodas quer brincar.',['Escolher uma brincadeira que os dois consigam.','Brincar sem ele.'],'Brincadeira boa é a que todo mundo consegue participar.'],
+ ['👓','Uma colega chegou de óculos novos.',['Dizer que ela continua linda e chamar para brincar.','Rir dos óculos.'],'Palavras gentis deixam o coração quentinho.'],
+ ['😢','Riram do cabelo de um colega.',['Ficar do lado dele e chamar um adulto.','Rir junto.'],'Defender um amigo é um ato de coragem.']];
+function oQueDigo(k){
+ const [fig,pergunta,resp,licao]=SITUACOES[k],ordem=mistura([0,1]);
+ mostrar(pergunta,`<h1>O que eu digo?</h1><div class="cartao"><div class="g">${fig}</div><h2>${pergunta}</h2><div class="respostas">${ordem.map(i=>`<button data-o="${i}">${resp[i]}</button>`).join('')}</div><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Voltar</button>`);
+ $('#voltar').onclick=diferentes;
+ tela.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.o!=='0'){b.disabled=true;tom([220]);return aviso('Pense no coração… tente a outra.','var(--rosa)')}
+  tela.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);tom([523,659,784]);aviso('Muito bem! 💖');
+  explicar(licao,()=>{if(k+1<SITUACOES.length)return oQueDigo(k+1);ganharEstrela();diferentes();aviso('+1 ⭐')});
+ });
+}
+// Braille: os pontos são numerados 1-2-3 na coluna da esquerda e 4-5-6 na direita
+const BRAILLE={A:'1',B:'12',C:'14',D:'145',E:'15',F:'124',G:'1245',H:'125',I:'24',J:'245',K:'13',L:'123',M:'134',N:'1345',O:'135',P:'1234',Q:'12345',R:'1235',S:'234',T:'2345',U:'136',V:'1236',W:'2456',X:'1346',Y:'13456',Z:'1356'};
+const cela=(letra,botoes)=>`<div class="cela">${[1,4,2,5,3,6].map(n=>botoes?`<button data-pt="${n}" aria-label="ponto ${n}"></button>`:`<i class="${BRAILLE[letra].includes(n)?'cheio':''}"></i>`).join('')}</div>`;
+function braille(){
+ const nome=(dados.nome||'MALU').normalize('NFD').toUpperCase().replace(/[^A-Z]/g,'').slice(0,8)||'MALU';
+ let k=0;
+ const letra=()=>{
+  const l=nome[k],marcados=new Set();
+  mostrar('Braille é a escrita que as pessoas cegas leem com os dedos. Toque nos pontinhos iguais aos do modelo.',`<h1>Braille</h1><div class="cartao"><p class="fala">Quem não enxerga lê com os dedos!</p>
+   <div class="nome-braille">${[...nome].map((x,i)=>`<div class="${i===k?'agora':''}">${i<k?cela(x):'<div class="cela vazia"></div>'}<b>${x}</b></div>`).join('')}</div>
+   <h2>Faça a letra ${l}</h2><div class="braille-linha"><div>${cela(l)}<span class="p">modelo</span></div><div>${cela(l,true)}<span class="p">sua vez</span></div></div><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Voltar</button>`);
+  $('#voltar').onclick=diferentes;
+  tela.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{
+   const n=b.dataset.pt;
+   if(!BRAILLE[l].includes(n)){tom([220]);return aviso('Esse ponto fica vazio. Olhe o modelo!','var(--rosa)')}
+   marcados.add(n);b.classList.add('cheio');tom([500+n*80]);
+   if(marcados.size<BRAILLE[l].length)return;
+   tela.querySelectorAll('[data-pt]').forEach(x=>x.disabled=true);tom([523,659,784]);k++;
+   if(k<nome.length)return depois(700,letra);
+   ganharEstrela();aviso(`Você escreveu ${nome} em braille! +1 ⭐`);
+  });
+ };
+ letra();
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
