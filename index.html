@@ -159,6 +159,10 @@ main{padding-bottom:80px}
 .moedas{display:flex;justify-content:center;gap:10px}.moedas button{padding:8px}.pago{min-height:50px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .moeda{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#f2c94c;border:3px solid #b8860b;font-weight:900;font-size:1.2rem;color:#4a3500}.moeda.m2{background:#d9dde3;border-color:#8a94a6}.moeda.m5{background:#c9a6f0;border-color:#7b4bb3}.moeda.m10{background:#ff9f9f;border-color:#c0392b}
 .bolinhas{font-size:1.4rem;letter-spacing:4px;color:#b9a8cc}
+.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
+.filme .cena{font-size:3.6rem;min-height:6rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.filme .cena span{display:inline-block;animation:boia 2s ease-in-out infinite}
+@keyframes boia{50%{transform:translateY(-12px) scale(1.12)}}.barra-filme{display:flex;gap:4px}.barra-filme i{flex:1;height:8px;border-radius:4px;background:#ddd}.barra-filme i.f{background:#e8508f}
+.dicas ul{list-style:none;padding:0;text-align:left}.dicas li{padding:8px 0;border-bottom:1px solid #0001}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -358,11 +362,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['🎬','Vídeos'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[videos,juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=telaVoz;
  $('#turma').onclick=verTurma;
@@ -1967,6 +1971,82 @@ function mercadinho(k=0){
   if(total()===preco){fechado=true;tom([523,659,784]);aviso('Conta certa! 🎉');proximo()}
  });
  $('#tira').onclick=()=>{if(!fechado){pago.pop();ver()}};
+}
+
+// Vídeos: só canais escolhidos para a idade, historinhas próprias, vídeos do celular e dicas de filmes e séries
+const VIDEOS={"canais": [["🔬", "O Show da Luna!", "UC-adUJnjdrRnRlOJGoDtTqw", "A Luna investiga perguntas de ciências."], ["🎵", "Mundo Bita", "UC0cGVh96osM7yqMu0ENSKKQ", "Músicas que ensinam sobre o corpo, os bichos e o dia a dia."], ["🎶", "Palavra Cantada", "UCGs6qb1ohFhDzeHbYeJlsAA", "Músicas e brincadeiras com palavras."], ["📚", "Turma da Mônica", "UCV4XcEqBswMCryorV_gNENw", "Histórias sobre amizade."]], "historias": [["🤝", "Cada um do seu jeito", [["👧🏻👦🏾👧🏽", "As pessoas têm cores, cabelos e jeitos diferentes."], ["👓🦽🦻", "Algumas usam óculos, cadeira de rodas ou aparelho de ouvido."], ["👩‍👩‍👧👨‍👩‍👦👵👦", "As famílias também são diferentes."], ["💖🏠", "Família é quem cuida e ama."], ["🤝🌈", "Respeitar é bonito!"]]], ["🌱", "Da semente à flor", [["🤎🌰", "A semente dorme na terra."], ["💧🌧️", "Ela bebe água."], ["☀️🌱", "O sol esquenta e nasce um brotinho."], ["🌿🌿", "Crescem as folhas."], ["🌸🐝", "Chega a flor, e a abelha vem visitar."]]], ["🦷", "Por que escovar os dentes", [["😁🦷", "Nossos dentes ajudam a mastigar."], ["🍬🍭", "Restinho de doce fica no dente."], ["🦠🦷", "Bichinhos bem pequenos adoram esse restinho."], ["🪥✨", "A escova manda eles embora!"], ["🌞🌙", "Escove de manhã e antes de dormir."]]], ["💧", "A viagem da água", [["🌊☀️", "O sol esquenta o mar, o rio e o lago."], ["💨⬆️", "A água vira vapor e sobe."], ["☁️☁️", "Lá em cima o vapor esfria e forma nuvens."], ["🌧️⛰️", "A água cai como chuva."], ["🏞️🌊", "Ela corre pelos rios e volta para o mar."], ["🚰💙", "Feche a torneira: água é preciosa!"]]], ["🌙", "O dia e a noite", [["🌍", "A Terra é redonda e está sempre girando."], ["☀️🌍", "Do lado virado para o Sol, é dia."], ["🌍🌙", "Do outro lado, é noite."], ["🔄🌍", "Uma volta inteira leva um dia."], ["😴⭐", "De noite o corpo descansa e cresce."]]]], "series": [["🔬", "O Show da Luna!", "YouTube"], ["🐶", "Bluey", "Disney+. Livre"], ["🤴", "O Pequeno Príncipe e Seus Amigos", "Globoplay"], ["🐑", "Shaun, o Carneiro", "Netflix ou Prime Video"], ["📺", "Esse é o Bicho", "TV Brasil Play, grátis. Animais."]], "filmes": [["🌕", "A Caminho da Lua", "Netflix"], ["🎺", "A Jornada de Vivo", "Netflix"], ["🧠", "Divertida Mente 2", "Disney+. Bom para falar de sentimentos"]]};
+function videos(){
+ mostrar('Vídeos. Escolha o que você quer assistir.',`<h1>Vídeos 🎬</h1><div class="grade">
+  <button data-vd="canais"><span class="g">🌐</span><span class="p">Com internet</span></button>
+  <button data-vd="historias"><span class="g">📖</span><span class="p">Historinhas (sem internet)</span></button>
+  <button data-vd="meus"><span class="g">📱</span><span class="p">Meus vídeos (sem internet)</span></button>
+  <button data-vd="filmes"><span class="g">🍿</span><span class="p">Filmes e séries</span></button></div>`);
+ const ir={canais,historias,meus:meusVideos,filmes};
+ tela.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>ir[b.dataset.vd]());
+}
+const voltarVideos=()=>{$('#voltav').onclick=videos};
+function canais(){
+ if(!navigator.onLine){mostrar('Sem internet agora. Veja as historinhas.',`<div class="cartao"><div class="g">📴</div><h2>Sem internet agora</h2><p class="p">Veja as historinhas ou os seus vídeos.</p></div><button id="voltav">⬅️ Vídeos</button>`);voltarVideos();return}
+ mostrar('Escolha um canal.',`<h1>Canais 🌐</h1><div class="grade">${VIDEOS.canais.map((c,i)=>`<button data-canal="${i}"><span class="g">${c[0]}</span><span class="p">${c[1]}</span></button>`).join('')}</div><p class="p">Os vídeos são do YouTube e podem ter anúncios. Veja com um adulto.</p><button id="voltav">⬅️ Vídeos</button>`);
+ voltarVideos();
+ tela.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{
+  const [e,nome,id,sobre]=VIDEOS.canais[b.dataset.canal];pararSom();
+  // sandbox sem allow-popups: tocar no vídeo não abre o YouTube fora do jogo
+  mostrar(nome,`<h1>${nome}</h1><div class="cartao"><iframe class="player" title="${nome}" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU${id.slice(2)}&rel=0&playsinline=1" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="p">${sobre}</p></div><button id="voltac">⬅️ Canais</button>`);
+  $('#voltac').onclick=canais;
+ });
+}
+function historias(){
+ mostrar('Escolha uma historinha.',`<h1>Historinhas 📖</h1><div class="grade">${VIDEOS.historias.map((h,i)=>`<button data-hist="${i}"><span class="g">${h[0]}</span><span class="p">${h[1]}</span></button>`).join('')}</div><button id="voltav">⬅️ Vídeos</button>`);
+ voltarVideos();
+ tela.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>passar(+b.dataset.hist,0,true));
+}
+// historinha animada: passa sozinha, e os botões param ou voltam
+function passar(i,k,andando){
+ const [,titulo,cenas]=VIDEOS.historias[i],[desenho,frase]=cenas[k],ultima=k===cenas.length-1;
+ mostrar(frase,`<h1>${titulo}</h1><div class="cartao filme"><div class="cena">${[...new Intl.Segmenter().segment(desenho)].map(({segment:d},j)=>`<span style="animation-delay:${j*.35}s">${d}</span>`).join('')}</div><h2>${frase}</h2><div class="barra-filme">${cenas.map((_,j)=>`<i class="${j<=k?'f':''}"></i>`).join('')}</div></div>
+  <p><button id="antes" ${k?'':'disabled'}>⏮️</button> <button id="pausa">${andando&&!ultima?'⏸️':'▶️'}</button> <button id="depois" ${ultima?'disabled':''}>⏭️</button></p><button id="voltah">⬅️ Historinhas</button>`);
+ $('#voltah').onclick=historias;
+ $('#antes').onclick=()=>passar(i,k-1,false);
+ $('#depois').onclick=()=>passar(i,k+1,false);
+ $('#pausa').onclick=()=>ultima?passar(i,0,true):passar(i,k,!andando);
+ if(andando&&!ultima)depois(6000,()=>passar(i,k+1,true));
+}
+function bancoVideos(modo,acao){
+ return new Promise((ok,erro)=>{
+  const p=indexedDB.open('videos-'+CHAVE,1);
+  p.onupgradeneeded=()=>p.result.createObjectStore('v',{keyPath:'id',autoIncrement:true});
+  p.onerror=()=>erro(p.error);
+  p.onsuccess=()=>{const db=p.result,t=db.transaction('v',modo),r=acao(t.objectStore('v'));
+   t.oncomplete=()=>{db.close();ok(r.result)};t.onabort=t.onerror=()=>{db.close();erro(t.error)}};
+ });
+}
+let urlVideo=null;
+async function meusVideos(aviso2){
+ mostrar('Seus vídeos.',`<h1>Meus vídeos 📱</h1><div id="lista-v" class="grade"></div><div class="cartao"><p class="p">Para o adulto: escolha vídeos que já estão salvos no celular. Eles tocam sem internet e ficam só neste aparelho.</p><button class="principal" id="add-v">➕ Adicionar vídeo</button><input type="file" accept="video/*" multiple id="arq-v" hidden><p class="aviso" role="status"></p></div><button id="voltav">⬅️ Vídeos</button>`);
+ voltarVideos();const v=vez;if(typeof aviso2==='string')aviso(aviso2,'var(--rosa)');
+ $('#add-v').onclick=()=>$('#arq-v').click();
+ $('#arq-v').onchange=async e=>{
+  let erro='';
+  for(const f of e.target.files)await bancoVideos('readwrite',s=>s.add({nome:f.name.replace(/\.[^.]*$/,''),video:f})).catch(()=>erro='Não coube no aparelho. Tente um vídeo menor.');
+  meusVideos(erro);
+ };
+ const lista=await bancoVideos('readonly',s=>s.getAll()).catch(()=>[]);
+ if(v!==vez)return;
+ $('#lista-v').innerHTML=lista.map((x,i)=>`<button data-mv="${i}"><span class="g">🎞️</span><span class="p">${semHtml(x.nome)||'Vídeo '+(i+1)}</span></button>`).join('');
+ tela.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{
+  const x=lista[b.dataset.mv];pararSom();
+  if(urlVideo)URL.revokeObjectURL(urlVideo);urlVideo=URL.createObjectURL(x.video);
+  mostrar('Olha o vídeo!',`<div class="cartao"><video class="player" src="${urlVideo}" controls playsinline></video></div><button id="voltam">⬅️ Meus vídeos</button> <button id="tirar-v">🗑️ Tirar</button>`);
+  $('#voltam').onclick=()=>meusVideos();
+  let certeza=false;
+  $('#tirar-v').onclick=async()=>{if(!certeza){certeza=true;$('#tirar-v').textContent='🗑️ Toque de novo para tirar';return}await bancoVideos('readwrite',s=>s.delete(x.id)).catch(()=>{});meusVideos()};
+ });
+}
+function filmes(){
+ const lista=t=>t.map(([e,nome,onde])=>`<li>${e} <b>${nome}</b><br><small>${onde}</small></li>`).join('');
+ mostrar('Dicas de filmes e séries.',`<h1>Filmes e séries 🍿</h1><div class="cartao dicas"><h2>Séries</h2><ul>${lista(VIDEOS.series)}</ul><h2>Filmes</h2><ul>${lista(VIDEOS.filmes)}</ul><p class="p">Para o adulto: confira a classificação no aplicativo antes, porque os catálogos mudam. Netflix, Disney+ e Globoplay são pagos, e neles dá para baixar para ver sem internet, dependendo do plano.</p></div><button id="voltav">⬅️ Vídeos</button>`);
+ voltarVideos();
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
