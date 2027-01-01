@@ -1850,6 +1850,7 @@ function mostrarBarra(aviso2){
  barra.querySelector('#fim').onclick=()=>{if(gravador)gravador.stop();dados.gravando=false;salvar();mostrarBarra()};
 }
 async function gravar(){
+ pararLeitura();pararSomNoite();
  const texto=falaAtual;pararDeOuvir();calar();pararMinhaVoz();
  let som;
  try{som=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return mostrarBarra('Não consegui usar o microfone. Permita o microfone para este site.')}
@@ -2101,7 +2102,8 @@ function pagina(i,k,ler){
  pararLeitura();
  const [,titulo,pags]=NOITE[i],[desenho,frase]=pags[k],ultima=k===pags.length-1;
  telaNoite(frase,`<h1>${titulo}</h1><div class="cartao livro"><div class="g">${desenho}</div><h2>${frase}</h2><p class="p">${k+1} de ${pags.length}</p></div>
-  <p><button id="antes" ${k?'':'disabled'}>⬅️</button> <button class="principal" id="ler">${ler?'⏸️ Parar':'🔊 Ouvir o livro'}</button> <button id="prox" ${ultima?'disabled':''}>➡️</button></p>${barraSono()}<button id="voltan">🌙 Voltar</button>`);
+  <p><button id="antes" ${k?'':'disabled'}>⬅️</button> <button class="principal" id="ler">${ler?'⏸️ Parar':'🔊 Ouvir o livro'}</button> <button id="prox" ${ultima?'disabled':''}>➡️</button></p>${barraSono()}<button id="voltan">🌙 Voltar</button> <button id="gravar-livro">🎙️ Gravar com a minha voz</button>`);
+ $('#gravar-livro').onclick=()=>{pararLeitura();pararSomNoite();dados.gravando=true;salvar();mostrarBarra()};
  ligaSono();
  $('#voltan').onclick=dormir;$('#antes').onclick=()=>pagina(i,k-1,ler);$('#prox').onclick=()=>pagina(i,k+1,ler);
  $('#ler').onclick=()=>pagina(i,k,!ler);
