@@ -58,14 +58,14 @@ const NASVISITAS=()=>`<p class="p">Quem veio visitar o vovô?</p><div class="vis
 function cantinho(){
  pedido=null;if(visitante===null)visitante=EU;
  mostrar('Cantinho do Vovô João. Escolha uma brincadeira!',`<h1>🏡 Cantinho do Vovô João</h1>
-  <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="O vovô João no quintal">${quintal()}${sofa(24,226,168)}<g transform="translate(40 135) scale(.25)">${VOVO.sentado()}</g><g id="visita"></g></svg></div>
+  <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="O vovô João no quintal">${quintal()}${vovoPe(112,418,.25)}<g id="visita"></g></svg></div>
   ${NASVISITAS()}
-  <div class="grade"><button id="abraco"><span class="g">🤗</span><span class="p">Abraço do Vovô</span></button><button id="montanha"><span class="g">⛰️</span><span class="p">Montanha do Vovô</span></button></div>`);
+  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
  const poeVisita=()=>{$('#visita').innerHTML=`<g transform="translate(232 ${visitante===6?428:424})"><g>${crianca_em(visitante,visitante===6?160:190,'')}</g></g>`};
  poeVisita();falaDoVovo(FALAS_VOVO.chegada);
  tela.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visitante=+b.dataset.v;tela.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('marcado',x===b));poeVisita();tom([659,784]);falaDoVovo(visitante===6?FALAS_VOVO.paraLiz:FALAS_VOVO.chegada)});
  $('#abraco').onclick=abraco;
- $('#montanha').onclick=montanha;
+ $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro;$('#obra').onclick=obra;
 }
 
 // ---------- abraço ----------
@@ -83,23 +83,44 @@ function abraco(){
 }
 
 // ---------- Montanha do Vovô ----------
-// lugares para subir: x e y dos pés, altura, atrás ou na frente do vovô
-const LUGARES=[{n:'ombro',x:104,y:296,h:150,atras:1},{n:'ombro',x:256,y:296,h:150,atras:1},{n:'costas',x:140,y:150,h:135,atras:1},
- {n:'colo',x:134,y:398,h:125},{n:'colo',x:226,y:398,h:125},{n:'ao lado',x:50,y:448,h:165},{n:'ao lado',x:310,y:448,h:165}];
-const COLO_DA_LIZ={x:180,y:378,h:140};
+// criança montada: o tronco é o mesmo desenho dela; as pernas são dobradas para o jeito de sentar. Origem no quadril.
+let nMonta=0;
+function monta(i,h,jeito){
+ const k=h/390,id='mt'+(++nMonta),pele=FIG.D[i].pele,calca={1:'#4a78ac',2:'#1d2f66',4:'#4f7fb4',5:'#b7a27e',6:'#e886c8'}[i],longa=[1,2,4].includes(i),saia=[0,3].includes(i);
+ const pe=i===5?'#e8e8ee':[0,2,3].includes(i)?pele:'#2b2f45';
+ // pernas numa curva suave (sem joelho marcado): quadril, meio e pé
+ const J={pescoco:[[108,168],[122,262],[82,338]],braco:[[15,4],[34,52],[24,108]],perna:[[15,4],[54,34],[30,86]],tronco:[[15,4],[36,48],[30,104]],rolima:[[15,4],[46,4],[40,58]]}[jeito];
+ const perna=s=>{const[a,b,d]=J.map(([x,y])=>[100+s*x,262+y]),meio=[(a[0]+2*b[0]+d[0])/4,(a[1]+2*b[1]+d[1])/4],traco=(caminho,cor,l)=>`<path d="${caminho}" stroke="${cor}" stroke-width="${l}" stroke-linecap="round" fill="none"/>`;
+  return traco(`M${a}Q${b} ${d}`,longa?calca:pele,25)+(calca&&!longa?traco(`M${a}Q${[(a[0]+b[0])/2,(a[1]+b[1])/2]} ${meio}`,calca,25):'')+`<ellipse cx="${d[0]+s*2}" cy="${d[1]+6}" rx="13" ry="10" fill="${pe}"/>`};
+ const g=s=>`<g transform="scale(${k}) translate(-100 -262)">${s}</g>`;
+ const corte=saia?280:266;
+ return{tronco:g(`<clipPath id="${id}"><rect x="-80" y="-120" width="360" height="${corte+120}"/></clipPath><g clip-path="url(#${id})">${FIG.figura(i,{colorida:true,humor:'feliz'})}</g>`),pernas:g(perna(-1)+perna(1))};
+}
+// cada criança tem o seu lugar no vovô em pé (índice em NOMES): x e y do quadril (ou dos pés), altura e jeito de se segurar
+const LUGARES={0:{n:'braço',x:280,y:214,h:120,j:'braco'},2:{n:'ombro',x:126,y:142,h:104,j:'braco'},5:{n:'ombro',x:234,y:142,h:104,j:'braco'},
+ 1:{n:'braço',x:80,y:214,h:120,j:'braco'},3:{n:'perna',x:138,y:458,h:150,j:'agarra',lado:1},4:{n:'perna',x:222,y:458,h:150,j:'agarra',lado:-1}};
+// de pé no chão, abraçando a perna do vovô (lado: para onde está a perna)
+function agarra(i,h,lado){
+ const manga={3:'#f0a3d6',4:'#6fa393'}[i]||FIG.D[i].pele,pele=FIG.D[i].pele,k=h/390;
+ const braco=(de,meio,ate)=>{const X=x=>100+lado*x,c=`M${X(de[0])} ${de[1]}Q${X(meio[0])} ${meio[1]} ${X(ate[0])} ${ate[1]}`,ombro=`M${X(de[0])} ${de[1]}Q${X((de[0]+meio[0])/2)} ${(de[1]+meio[1])/2} ${X((de[0]+2*meio[0]+ate[0])/4)} ${(de[1]+2*meio[1]+ate[1])/4}`;
+  return `<path d="${c}" stroke="${pele}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${ombro}" stroke="${manga}" stroke-width="19" fill="none" stroke-linecap="round"/><circle cx="${X(ate[0])}" cy="${ate[1]}" r="10" fill="${pele}"/>`};
+ return `<g transform="scale(${k}) translate(-100 -390)">${FIG.figura(i,{colorida:true,humor:'feliz',semBracos:1})}${braco([-20,176],[10,262],[78,238])}${braco([22,174],[50,196],[86,196])}</g>`;
+}
+const COLO_DA_LIZ={n:'tronco',x:180,y:296,h:132,j:'chao'};
+// o canguru que segura a Liz no tronco do vovô
+const CANGURU='<path d="M-32 -151Q-20 -70 -30 -20M32 -151Q20 -70 30 -20" stroke="#4f8fa8" stroke-width="9" fill="none" stroke-linecap="round"/>',BOLSA='<path d="M-34 -28Q0 -16 34 -28Q32 8 0 10Q-32 8 -34 -28Z" fill="#4f8fa8"/><path d="M-34 -28Q0 -16 34 -28" stroke="#3f7890" stroke-width="5" fill="none"/>';
 const ALMOFADAS=[[62,470,-24],[300,468,22],[130,488,14],[234,490,-16],[42,420,-70],[322,422,68],[180,492,-4]];
 function montanha(){
  pedido=null;const primeira=visitante??EU;
  mostrar('Toque em uma criança para subir no vovô. Depois toque em cócegas!',`<h1>⛰️ Montanha do Vovô</h1>
-  <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 -40 360 540" role="img" aria-label="As crianças subindo no vovô João">
-   <rect y="-40" width="360" height="540" fill="#fdebd3"/><path d="M0 420H360V500H0Z" fill="#d59a68"/><rect x="246" y="66" width="82" height="66" rx="8" fill="#bfe6fb" stroke="#fff" stroke-width="7"/><circle cx="304" cy="86" r="11" fill="#ffd94a"/>
-   ${sofa(34,222,292).replace('translate(34 222)','translate(34 258) scale(1 1.5)')}
-   <g id="atras"></g><g id="vovo"><g transform="translate(64.7 56) scale(.44)">${VOVO.sentado()}</g></g><g id="frente"></g>
+  <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 -80 360 580" role="img" aria-label="As crianças subindo no vovô João">
+   <rect y="-80" width="360" height="580" fill="#fdebd3"/><path d="M0 420H360V500H0Z" fill="#d59a68"/><rect x="246" y="66" width="82" height="66" rx="8" fill="#bfe6fb" stroke="#fff" stroke-width="7"/><circle cx="304" cy="86" r="11" fill="#ffd94a"/>
+   <ellipse cx="180" cy="470" rx="110" ry="14" fill="#000" opacity=".18"/><g id="atras"></g><g id="vovo"><g transform="translate(85.7 47) scale(.36)">${VOVO.aberto()}</g></g><g id="frente"></g>
    ${[[60,470,'#ff9ab8'],[150,482,'#ffd166'],[240,484,'#8fd3a8'],[312,468,'#b9a2f0']].map(([x,y,c])=>`<rect x="${x-42}" y="${y-18}" width="84" height="38" rx="18" fill="${c}"/>`).join('')}
    <g id="chao"></g>
   </svg></div>
   <div class="visitas" id="quem">${NOMES.map((n,i)=>`<button data-s="${i}">${carinhaDe(i)}<span class="p">${n}</span></button>`).join('')}</div>
-  <button class="principal" id="cocegas" disabled>🤭 Cócegas!</button>
+  <button class="principal" id="cocegas" disabled>🤭 Cócegas!</button>${botaoCesta}
   <div class="grade" style="margin-top:10px"><button id="todos"><span class="g">👧👦</span><span class="p">Todos juntos</span></button><button id="voltar"><span class="g">🏡</span><span class="p">Voltar</span></button></div>`);
  const v=vez,NS='http://www.w3.org/2000/svg',subidos=new Map();let caiu=false,brincando=false;
  const depois=(ms,f)=>setTimeout(()=>{if(v===vez)f()},ms);
@@ -108,16 +129,16 @@ function montanha(){
  function sobe(i){
   if(brincando)return;if(caiu)recomeca();
   if(subidos.has(i)){tom([784,988]);falaDoVovo(carinho(i));return}
-  const usados=new Set([...subidos.values()].map(s=>s.lugar));
-  const lugar=i===6?COLO_DA_LIZ:LUGARES.find(l=>!usados.has(l)),g=document.createElementNS(NS,'g');
-  g.setAttribute('class','escalador');g.innerHTML=`<g>${crianca_em(i,lugar.h,'feliz')}</g>`;
-  $(lugar.atras?'#atras':'#frente').appendChild(g);poe(g,lugar.x,560);g.getBoundingClientRect();poe(g,lugar.x,lugar.y);
-  subidos.set(i,{g,lugar});botao(i).classList.add('subiu');$('#cocegas').disabled=false;
+  const lugar=i===6?COLO_DA_LIZ:LUGARES[i],m=lugar.j==='agarra'?{tronco:agarra(i,lugar.h,lugar.lado),pernas:''}:lugar.j==='chao'?{tronco:i===6?CANGURU+crianca_em(i,lugar.h,'feliz')+BOLSA:crianca_em(i,lugar.h,'feliz'),pernas:''}:monta(i,lugar.h,lugar.j);
+  // no pescoço, o tronco fica atrás da cabeça do vovô e as pernas descem pela frente
+  const peca=(pai,html)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','escalador');g.innerHTML=`<g>${html}</g>`;$(pai).appendChild(g);poe(g,lugar.x,lugar.y+300);g.getBoundingClientRect();poe(g,lugar.x,lugar.y);return g};
+  const noPescoco=lugar.j==='pescoco',g=peca(noPescoco?'#atras':'#frente',noPescoco?m.tronco:m.tronco+m.pernas),extra=noPescoco?peca('#frente',m.pernas):null;
+  subidos.set(i,{g,lugar,extra});botao(i).classList.add('subiu');$('#cocegas').disabled=false;
   tom([523+i*60,784+i*60]);falaDoVovo(carinho(i));
  }
  function recomeca(){
   $('#vovo .vovo').classList.remove('vv-rindo');
-  subidos.forEach(({g})=>g.remove());subidos.clear();caiu=false;
+  subidos.forEach(({g,extra})=>{g.remove();extra?.remove()});subidos.clear();caiu=false;
   tela.querySelectorAll('[data-s]').forEach(b=>b.classList.remove('subiu'));$('#cocegas').disabled=true;$('#cocegas').textContent='🤭 Cócegas!';
  }
  tela.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sobe(+b.dataset.s));
@@ -126,15 +147,15 @@ function montanha(){
   if(caiu){recomeca();falaDoVovo(FALAS_VOVO.chegada);return}
   if(brincando||!subidos.size)return;brincando=true;falaDoVovo('');$('#cocegas').disabled=true;
   const vv=$('#vovo .vovo');vv.classList.add('vv-rindo');$('#vovo').classList.add('sacode');
-  subidos.forEach(({g})=>g.firstChild.classList.add('sacode'));
+  subidos.forEach(({g,extra})=>{g.firstChild.classList.add('sacode');extra?.firstChild.classList.add('sacode')});
   [0,180,360,540,720,900].forEach((t,k)=>depois(t,()=>tom([700+(k%2)*220])));
   depois(1500,()=>{
-   let k=0;subidos.forEach(({g})=>{g.firstChild.classList.remove('sacode');$('#chao').appendChild(g);g.getBoundingClientRect();const[x,y,r]=ALMOFADAS[k++];poe(g,x,y,r)});
+   let k=0;subidos.forEach(({g,lugar,extra},i)=>{extra?.remove();g.firstChild.classList.remove('sacode');g.firstChild.innerHTML=crianca_em(i,lugar.h,'feliz');$('#chao').appendChild(g);g.getBoundingClientRect();const[x,y,r]=ALMOFADAS[k++];poe(g,x,y,r)});
    $('#vovo').classList.remove('sacode');tom([392,330,523,784]);
-   depois(900,()=>{caiu=true;brincando=false;falaDoVovo(FALAS_VOVO.outraVez);const c=$('#cocegas');c.disabled=false;c.textContent='🔁 Mais uma vez!'});
+   depois(900,()=>{caiu=true;brincando=false;falaDoVovo(FALAS_VOVO.outraVez);const c=$('#cocegas');c.disabled=false;c.textContent='🔁 Mais uma vez!';liberaCesta()});
   });
  };
- $('#voltar').onclick=cantinho;
+ $('#voltar').onclick=cantinho;$('#cesta').onclick=cesta;
  falaDoVovo(FALAS_VOVO.chegada);
  depois(500,()=>sobe(primeira));
 }
