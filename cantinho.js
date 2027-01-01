@@ -60,12 +60,13 @@ function cantinho(){
  mostrar('Cantinho do Vovô João. Escolha uma brincadeira!',`<h1>🏡 Cantinho do Vovô João</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="O vovô João no quintal">${quintal()}${vovoPe(112,418,.25)}<g id="visita"></g></svg></div>
   ${NASVISITAS()}
-  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
+  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra'],['casa-arvore','🌳','Casinha na árvore'],['piq','🧺',faltamSabores(visitante)?`Piquenique: faltam ${faltamSabores(visitante)} mimos`:'Piquenique no quintal']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
  const poeVisita=()=>{$('#visita').innerHTML=`<g transform="translate(232 ${visitante===6?428:424})"><g>${crianca_em(visitante,visitante===6?160:190,'')}</g></g>`};
  poeVisita();falaDoVovo(FALAS_VOVO.chegada);
- tela.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visitante=+b.dataset.v;tela.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('marcado',x===b));poeVisita();tom([659,784]);falaDoVovo(visitante===6?FALAS_VOVO.paraLiz:FALAS_VOVO.chegada)});
+ tela.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visitante=+b.dataset.v;tela.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('marcado',x===b));poeVisita();tom([659,784]);falaDoVovo(visitante===6?FALAS_VOVO.paraLiz:FALAS_VOVO.chegada);const f=faltamSabores(visitante);$('#piq .p').textContent=f?`Piquenique: faltam ${f} mimos`:'Piquenique no quintal'});
  $('#abraco').onclick=abraco;
- $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro;$('#obra').onclick=obra;
+ $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro; $('#obra').onclick=obra;$('#casa-arvore').onclick=casaNaArvore;$('#piq').onclick=()=>faltamSabores(visitante)?cesta():piquenique();
+ enfeitaQuintal();
 }
 
 // ---------- abraço ----------
@@ -111,7 +112,7 @@ const COLO_DA_LIZ={n:'tronco',x:180,y:296,h:132,j:'chao'};
 const CANGURU='<path d="M-32 -151Q-20 -70 -30 -20M32 -151Q20 -70 30 -20" stroke="#4f8fa8" stroke-width="9" fill="none" stroke-linecap="round"/>',BOLSA='<path d="M-34 -28Q0 -16 34 -28Q32 8 0 10Q-32 8 -34 -28Z" fill="#4f8fa8"/><path d="M-34 -28Q0 -16 34 -28" stroke="#3f7890" stroke-width="5" fill="none"/>';
 const ALMOFADAS=[[62,470,-24],[300,468,22],[130,488,14],[234,490,-16],[42,420,-70],[322,422,68],[180,492,-4]];
 function montanha(){
- pedido=null;const primeira=visitante??EU;
+ pedido=null;brincadeiraAtual='montanha';const primeira=visitante??EU;
  mostrar('Toque em uma criança para subir no vovô. Depois toque em cócegas!',`<h1>⛰️ Montanha do Vovô</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 -80 360 580" role="img" aria-label="As crianças subindo no vovô João">
    <rect y="-80" width="360" height="580" fill="#fdebd3"/><path d="M0 420H360V500H0Z" fill="#d59a68"/><rect x="246" y="66" width="82" height="66" rx="8" fill="#bfe6fb" stroke="#fff" stroke-width="7"/><circle cx="304" cy="86" r="11" fill="#ffd94a"/>

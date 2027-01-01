@@ -210,6 +210,7 @@ body.noite .grade button{background:#2c2c5e;color:#fff}body.noite .grade button 
 <script src="personagens.js"></script>
 <script src="cantinho.js"></script>
 <script src="brincadeiras.js"></script>
+<script src="casinha.js"></script>
 <script>
 const CHAVE='jogo-malu';
 let dados={nome:'',estrelas:0,bolos:0,mudo:false};
@@ -2408,6 +2409,7 @@ let manterNoite=false,somNoite=null,qualSom='',fimNoite=0,minutos=0,lendo=0,audi
 function telaNoite(fala,html){
  manterNoite=true;mostrar(fala,html);manterNoite=false;
  document.body.classList.add('noite');
+ estrelaDoVovo();
 }
 function pararLeitura(){lendo++;try{speechSynthesis.cancel()}catch(e){}if(audioLivro){audioLivro.pause();audioLivro=null}}
 function pararSomNoite(){if(somNoite){somNoite();somNoite=null}qualSom=''}

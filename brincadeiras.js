@@ -44,7 +44,7 @@ function vovoPe(x,y,s,bracos='normal'){
 const cabecaDe=i=>FIG.figura(i,{soCabeca:true});
 const primosBotoes=(marcados)=>`<div class="visitas">${NOMES.map((n,i)=>`<button data-p="${i}" class="${marcados.has(i)?'marcado':''}">${carinhaDe(i)}<span class="p">${n}</span></button>`).join('')}</div>`;
 const botoesFim=(extra='')=>`<div class="grade" style="margin-top:10px">${extra}<button id="voltar"><span class="g">🏡</span><span class="p">Voltar</span></button></div>`;
-const liberaCesta=()=>{const b=$('#cesta');if(b&&b.hidden){b.hidden=false;tom([523,659,784,1047])}};
+const liberaCesta=()=>{liberaLembranca();const b=$('#cesta');if(b&&b.hidden){b.hidden=false;tom([523,659,784,1047])}};
 const botaoCesta='<button class="principal" id="cesta" hidden>🧺 Escolher um mimo da Cesta</button>';
 
 // ---------- a Cesta do Vovô ----------
@@ -53,20 +53,23 @@ function cesta(){
  mostrar('Olha o que o vovô trouxe! Escolha um mimo.',`<h1>🧺 Cesta do Vovô</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 300" role="img" aria-label="O vovô com a cesta"><rect width="360" height="300" fill="#ffe8d2"/><rect y="250" width="360" height="50" fill="#d59a68"/>${vovoPe(105,282,.22)}
    <g transform="translate(240 225)"><path d="M-70 -10h140l-18 60h-104Z" fill="#b97a45"/><path d="M-50 -8q50-80 100 0" fill="none" stroke="#8a5a33" stroke-width="9"/><path d="M-66 8h132M-60 28h120" stroke="#8a5a33" stroke-width="3"/>${lista.map((k,n)=>`<text x="${-56+(n%4)*36}" y="${-14-(n>3?22:0)}" font-size="30">${MIMOS[k][0]}</text>`).join('')}</g></svg></div>
-  <div class="cesta-grade">${lista.map(k=>`<button data-m="${k}"><span class="g">${MIMOS[k][0]}</span><span class="p">${MIMOS[k][1]}</span><small>${MIMOS[k][2]}</small></button>`).join('')}</div>${botoesFim()}`);
+  <div class="cesta-grade">${lista.map(k=>`<button data-m="${k}"><span class="g">${MIMOS[k][0]}</span><span class="p">${MIMOS[k][1]}</span><small>${MIMOS[k][2]}</small></button>`).join('')}</div><p class="p" id="falta" style="text-align:center"></p>${botoesFim()}`);
  falaDoVovo(FALAS_VOVO.cesta);
  tela.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.m;mochila()[k]=1;dados.mimo=k;salvar();tom([523,784,1047]);
+  const k=b.dataset.m,antes=faltamSabores(i);mochila()[k]=1;dados.mimo=k;salvar();provou(i,k);marca();tom([523,784,1047]);
   tela.querySelectorAll('[data-m]').forEach(x=>x.disabled=true);
   falaDoVovo(carinho(i));avisoCesta(`${MIMOS[k][0]} ${MIMOS[k][1]} foi para a mochila!`);
+  if(antes&&!faltamSabores(i)){tom([523,659,784,1047,1319]);$('#voltar').insertAdjacentHTML('beforebegin','<button id="vai-piquenique"><span class="g">🧺</span><span class="p">Piquenique no quintal!</span></button>');$('#vai-piquenique').onclick=piquenique}
  });
+ function marca(){const f=faltamSabores(i);tela.querySelectorAll('[data-m]').forEach(x=>{if(dados.provados?.[i]?.[x.dataset.m]&&!x.querySelector('.ja'))x.insertAdjacentHTML('beforeend','<small class="ja">✅</small>')});$('#falta').textContent=f?`Faltam ${f} para o piquenique`:'🧺 O piquenique está aberto!'}
+ marca();
  $('#voltar').onclick=cantinho;
 }
 const avisoCesta=t=>{const p=document.createElement('p');p.className='p';p.style.cssText='text-align:center;font-weight:800';p.textContent=t;$('.cesta-grade').after(p)};
 
 // ---------- 1. Pula no colchão ----------
 function colchao(){
- pedido=null;const juntos=new Set([visitante??EU]);let nivel=0,pulos=0,ocupado=false;
+ pedido=null;brincadeiraAtual='colchao';const juntos=new Set([visitante??EU]);let nivel=0,pulos=0,ocupado=false;
  mostrar('Toque em pular! Cada toque faz pular mais alto.',`<h1>🛏️ Pula no colchão</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="Crianças pulando no colchão" data-toque>
    <rect width="360" height="440" fill="#d9ecff"/><rect y="372" width="360" height="68" fill="#d59a68"/><rect x="36" y="40" width="70" height="60" rx="8" fill="#fff"/><circle cx="84" cy="58" r="10" fill="#ffd94a"/>
@@ -95,7 +98,7 @@ function colchao(){
 
 // ---------- 2. Carrinho de rolimã ----------
 function rolima(){
- pedido=null;const dono=visitante??EU;let carona=null,faixa=1,frutas=0,passo=0,coisas=[];const META=8,X=[84,180,276];
+ pedido=null;brincadeiraAtual='rolima';const dono=visitante??EU;let carona=null,faixa=1,frutas=0,passo=0,coisas=[];const META=8,X=[84,180,276];
  mostrar('O vovô puxa o carrinho. Use as setas para desviar das poças e pegar as frutas.',`<h1>🛒 Carrinho de rolimã</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 480" role="img" aria-label="O vovô puxando o carrinho de rolimã">
    <rect width="360" height="480" fill="#9ed47a"/><path d="M36 0h288v480H36Z" fill="#c9c9cf"/><g id="riscos" stroke="#fff" stroke-width="6" stroke-dasharray="26 30"><path d="M132 0v480M228 0v480"/></g>
@@ -129,7 +132,7 @@ function rolima(){
 
 // ---------- 4. Lava-carro ----------
 function lavacarro(){
- pedido=null;const i=visitante??EU;let fase='esfregar',espirrou=false;
+ pedido=null;brincadeiraAtual='lavacarro';const i=visitante??EU;let fase='esfregar',espirrou=false;
  const SUJEIRA=[[74,282],[128,300],[184,286],[236,304],[108,242],[176,236],[268,286]];
  mostrar('Toque nas manchas para esfregar com a esponja.',`<h1>🧽 Lava-carro</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 420" role="img" aria-label="Lavando o carro com o vovô" data-toque>
@@ -167,7 +170,7 @@ const FERRAMENTAS={martelo:['Martelo','<path d="M18 52L40 22" stroke="#b97a45" s
 const desenhoF=k=>`<svg viewBox="0 0 60 66" width="58" height="62">${FERRAMENTAS[k][1]}</svg>`;
 const capacete=(x,y,l)=>`<g transform="translate(${x} ${y}) scale(${l/100})"><path d="M-46 8q0-46 46-46t46 46Z" fill="#ffcf1f"/><rect x="-56" y="4" width="112" height="13" rx="6" fill="#f0b400"/><path d="M-8 -37h16v42H-8Z" fill="#ffe27a"/></g>`;
 function obra(){
- pedido=null;const i=visitante??EU;const pedidos=['colher','pa','martelo','serrote','pincel'].sort(()=>Math.random()-.5).slice(0,3);let k=0,mexidas=0,tijolos=0,pintados=0,fase='ferramenta';
+ pedido=null;brincadeiraAtual='obra';const i=visitante??EU;const pedidos=['colher','pa','martelo','serrote','pincel'].sort(()=>Math.random()-.5).slice(0,3);let k=0,mexidas=0,tijolos=0,pintados=0,fase='ferramenta';
  mostrar('Entregue para o vovô a ferramenta do desenho.',`<h1>👷 Ajudante de obra</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 420" role="img" aria-label="Obra com o vovô">
    <rect width="360" height="420" fill="#cfeaff"/><rect y="352" width="360" height="68" fill="#d5a56f"/>
