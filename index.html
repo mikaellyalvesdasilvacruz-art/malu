@@ -151,6 +151,8 @@ main{padding-bottom:80px}
 .cruz button{min-height:68px;font-size:2rem;touch-action:none;-webkit-user-select:none}
 .cruz button:nth-child(1){grid-column:2}.cruz button:nth-child(2){grid-column:1;grid-row:2}.cruz button:nth-child(3){grid-column:2;grid-row:2}.cruz button:nth-child(4){grid-column:3;grid-row:2}
 .parente{display:block;height:110px;width:64px;margin:0 auto}.cartao>.parente{height:190px;width:110px}.pista-quem .grade3 button{padding:6px 2px}
+#barra-voz{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:3px solid #e8508f;padding:8px;text-align:center;max-height:42vh;overflow:auto}
+#barra-voz[hidden]{display:none}#barra-voz button{min-height:48px;padding:6px 10px}body.gravando{padding-bottom:230px}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -314,11 +316,13 @@ function nomeDoBotao(b){
  return /^[A-Z]$/.test(t)?'letra '+t:t;
 }
 function falar(){
+ if(gravador)return;
+ if(MINHAS.has(falaAtual)&&!dados.mudo){calar();return tocarMinha(falaAtual)}
  const botoes=[...tela.querySelectorAll('.grade button,.grade3 button,[data-o]')].filter(b=>!b.disabled&&!b.closest('#teclas,.quadro'));
  dizer([[falaAtual],...botoes.map(b=>[nomeDoBotao(b),b]).filter(([t])=>limpo(t))],true);
 }
 function mostrar(fala,html){
- vez++;falaAtual=fala;calar();pararSom();pararDeOuvir();mostrarMic();
+ vez++;falaAtual=fala;calar();pararMinhaVoz();if(gravador)gravador.stop();queueMicrotask(()=>mostrarBarra());pararSom();pararDeOuvir();mostrarMic();
  tela.innerHTML=html;
  $('#placar').textContent=`⭐ ${dados.estrelas}  🎂 ${dados.bolos}`;
  $('#som').textContent=dados.mudo?'🔇':'🔊';
@@ -354,7 +358,7 @@ function inicio(){
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
  const jogos=[juntos,cobrinha,parentes,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
- $('#voz').onclick=escolherVoz;
+ $('#voz').onclick=telaVoz;
  $('#turma').onclick=verTurma;
  $('#trocar').onclick=()=>{dados.nome='';inicio()};
 }
@@ -752,7 +756,7 @@ const SABIA={
  'O que usar para desembaraçar?':'Desembarace das pontas para a raiz, com calma, para não doer.',
  'Qual enfeite vai no cabelo?':'Cada pessoa pode enfeitar o cabelo do jeito que gosta.'};
 function explicar(texto,depoisDisso){
- falaAtual=texto;dizer([['Você sabia? '+texto]]);
+ falaAtual=texto;dizer([['Você sabia? '+texto]]);mostrarBarra();
  const d=document.createElement('div');d.className='sabia';
  d.innerHTML='<p><b>💡 Você sabia?</b></p><p class="fala"></p><button class="principal" id="segue">Continuar ➡️</button>';
  d.querySelector('.fala').textContent=texto;tela.querySelector('.cartao').append(d);
@@ -1798,6 +1802,61 @@ function rodada(k,acertos,lista){
    ganharEstrela();parentes();aviso(`Você acertou ${total} de ${lista.length} de primeira! +1 ⭐`);
   });
  });
+}
+
+// Minha voz: um adulto grava a fala de cada tela; fica só neste aparelho
+const MINHAS=new Map();
+let tocando=null,gravador=null;
+function bancoVoz(modo,acao){
+ return new Promise((ok,erro)=>{
+  const p=indexedDB.open('voz-'+CHAVE,1);
+  p.onupgradeneeded=()=>p.result.createObjectStore('falas',{keyPath:'texto'});
+  p.onerror=()=>erro(p.error);
+  p.onsuccess=()=>{const db=p.result,t=db.transaction('falas',modo),r=acao(t.objectStore('falas'));
+   t.oncomplete=()=>{db.close();ok(r.result)};t.onabort=t.onerror=()=>{db.close();erro(t.error)}};
+ });
+}
+bancoVoz('readonly',s=>s.getAll()).then(l=>l.forEach(x=>MINHAS.set(x.texto,x.som))).catch(()=>{});
+function pararMinhaVoz(){if(tocando){tocando.pause();tocando=null}}
+function tocarMinha(texto){
+ pararMinhaVoz();
+ const url=URL.createObjectURL(MINHAS.get(texto));
+ tocando=new Audio(url);tocando.onended=()=>URL.revokeObjectURL(url);tocando.play().catch(()=>{});
+}
+const barra=document.createElement('div');barra.id='barra-voz';barra.hidden=true;document.body.append(barra);
+function mostrarBarra(aviso2){
+ barra.hidden=!dados.gravando;
+ document.body.classList.toggle('gravando',!!dados.gravando);
+ if(barra.hidden)return;
+ const tem=MINHAS.has(falaAtual),rec=!!gravador;
+ barra.innerHTML=`<p class="p"></p><button id="gr">${rec?'⏹️ Parar':tem?'🎙️ Gravar de novo':'🎙️ Gravar'}</button> <button id="ov" ${tem&&!rec?'':'disabled'}>▶️ Ouvir</button> <button id="ap" ${tem&&!rec?'':'disabled'}>🗑️</button> <button id="fim">Sair</button>`;
+ barra.querySelector('.p').textContent=aviso2||(rec?'Gravando… leia em voz alta.':`Leia: “${falaAtual}”`);
+ barra.querySelector('#gr').onclick=()=>gravador?gravador.stop():gravar();
+ barra.querySelector('#ov').onclick=()=>tocarMinha(falaAtual);
+ barra.querySelector('#ap').onclick=async()=>{const t=falaAtual;MINHAS.delete(t);await bancoVoz('readwrite',s=>s.delete(t)).catch(()=>{});mostrarBarra()};
+ barra.querySelector('#fim').onclick=()=>{if(gravador)gravador.stop();dados.gravando=false;salvar();mostrarBarra()};
+}
+async function gravar(){
+ const texto=falaAtual;pararDeOuvir();calar();pararMinhaVoz();
+ let som;
+ try{som=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return mostrarBarra('Não consegui usar o microfone. Permita o microfone para este site.')}
+ const partes=[],g=new MediaRecorder(som);
+ g.ondataavailable=e=>partes.push(e.data);
+ g.onstop=async()=>{
+  som.getTracks().forEach(t=>t.stop());gravador=null;clearTimeout(limite);
+  const blob=new Blob(partes,{type:g.mimeType});MINHAS.set(texto,blob);
+  let erro='';await bancoVoz('readwrite',s=>s.put({texto,som:blob})).catch(()=>erro='Não consegui guardar neste aparelho.');
+  mostrarBarra(erro);
+ };
+ const limite=setTimeout(()=>{if(g.state==='recording')g.stop()},30000);
+ gravador=g;g.start();mostrarBarra();
+}
+function telaVoz(){
+ escolherVoz();
+ const d=document.createElement('div');d.className='cartao';
+ d.innerHTML=`<h2>🎙️ Minha voz</h2><p class="p">Para o adulto: grave a fala de cada tela com a sua voz. Ligue a gravação, entre em um jogo, toque em Gravar e leia. Depois, o botão 🗣️ toca a sua voz. As gravações ficam só neste celular.</p><p class="p">Gravadas: ${MINHAS.size}</p><button class="principal" id="ligagr">Começar a gravar</button>`;
+ tela.append(d);
+ $('#ligagr').onclick=()=>{dados.gravando=true;salvar();inicio()};
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
