@@ -1519,7 +1519,7 @@ async function familia(){
  fotos=[...PRONTAS,...fotos];
  const nomes=new Set(fotos.map(f=>f.nome).filter(Boolean));
  mostrar('Minha família. Escolha uma brincadeira ou toque em uma foto.',`<h1>Minha família 💖</h1>
-  <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Mamãe Sulinha, Malu e Mamãe Mika">${nossaFamilia()}</svg><p class="p">Mamãe Sulinha, Malu e Mamãe Mika 💖</p>
+  <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Mamãe Mika, Malu e Mamãe Sulinha">${nossaFamilia()}</svg><p class="p">Mamãe Mika, Malu e Mamãe Sulinha 💖</p>
   <div class="grade"><button data-d2="montar"><span class="g">🧩</span><span class="p">Montar</span></button><button data-d2="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button></div></div>
   ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||(f.pronta?'💖':'✏️ nome')}</span></button>`).join('')}</div>
   <div class="grade" style="margin-top:12px"><button data-b="quebra"><span class="g">🧩</span><span class="p">Quebra-cabeça</span></button><button data-b="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button>
@@ -1930,8 +1930,8 @@ const ADULTOS={
  jo:['Tia Jô','tele','a',{tipo:'longo',cabelo:'#24150f',roupa:'#d11f3a',baixo:'#d11f3a',saia:true}],
  jociel:['Tio Jociel','motorista','o',{pele:'#c98d66',cabelo:'#1a1210',barba:true,roupa:'#b9bec6'}],
  liliane:['Tia Liliane','financeiro','a',{tipo:'longo',cabelo:'#1d1512',roupa:'#1f3fd0',baixo:'#1c2a52'}],
- sulinha:['Tia Sulinha','financeiro','a',{tipo:'cacho',cabelo:'#17100d',pele:'#b5764e',roupa:'#26262b',baixo:'#1c1c20',lenco:true}],
- mika:['Tia Mika','contab','a',{tipo:'longo',cabelo:'#2e1d17',pele:'#e0ab88',oculos:true,roupa:'#5f7f3f',baixo:'#5f7f3f',saia:true}],
+ sulinha:['Tia Sulinha','financeiro','a',{tipo:'longo',cabelo:'#2e1d17',pele:'#e0ab88',oculos:true,roupa:'#5f7f3f',baixo:'#5f7f3f',saia:true}],
+ mika:['Tia Mika','contab','a',{tipo:'cacho',cabelo:'#17100d',pele:'#b5764e',roupa:'#26262b',baixo:'#1c1c20',lenco:true}],
  joao:['Vovô João','caminhao','o',{pele:'#b5764e',cabelo:'#77777f',bigode:true,roupa:'#3d6fe0'}],
  joana:['Vovó Joana','casa','a',{tipo:'coque',cabelo:'#3a2a20',pele:'#e0ab88',oculos:true,roupa:'#ffb3d9',baixo:'#8e55c9',saia:true}],
  lucas:['Tio Lucas','mecanico','o',{tipo:'cacho',pele:'#a8714a',cabelo:'#1a1210',barba:true,roupa:'#f0596a',baixo:'#6f9fd0'}],
@@ -1941,7 +1941,7 @@ const ADULTOS={
 // para cada criança: quem desenha ('eu' ou o número na turma) e os pais
 const CRIANCAS=[['eu',['sulinha','mika'],'a',['👑','é a princesa sensível e amorosa']],[1,['nemo','jo'],'o',['🧠','é cheio de mimos e muito inteligente']],[5,['jociel','liliane'],'a',['🦉','gosta de coruja']],[0,['lucas','josilene'],'a',['💪','é obstinada e não desiste do que quer']],[2,['lucas','josilene'],'o',['⚡','é o mais agitado da turma, cheio de energia']],[3,['zezim','tati'],'o',['🎮','gosta da Patrulha Canina e de jogos']],[4,['lucas','josilene'],'a',['🍼','é o bebê que todo mundo ama mimar']]];
 // no jogo de cada um, os próprios pais aparecem como mamãe e papai
-const MEUS={sulinha:['Mamãe Sulinha','a'],mika:['Mamãe Mika','b']};
+const MEUS={sulinha:['Mamãe Sulinha','b'],mika:['Mamãe Mika','a']};
 // crianca: 0 Malu, 1 Davi, 2 Ana, 3 Laura, 4 Miguel, 5 Arthur, 6 Liz
 function nomeAdulto(crianca,id){
  const [nome,,g]=ADULTOS[id];
