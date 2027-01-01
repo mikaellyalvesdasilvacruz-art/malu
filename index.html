@@ -124,6 +124,7 @@ main{padding-bottom:80px}
 .grande{width:100%;border-radius:16px}img.modelo{display:block;width:120px;height:120px}
 .botao-foto{display:block;border-radius:18px;padding:14px;font-weight:700;cursor:pointer}
 .mesa img{width:100%;height:100%;border-radius:12px;display:block}
+.retrato-desenho{display:block;width:100%;max-width:280px;margin:0 auto}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -469,6 +470,7 @@ const TINTAS=['#e53950','#ff8a3d','#ffd633','#4cbb5f','#3fbfd8','#3d6fe0','#8e55
 // cada forma é uma parte que dá para pintar
 const c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,q=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`,f=d=>`<path d="${d}"/>`;
 const DESENHOS=[
+ {id:'familia',e:'👨‍👩‍👧',n:'Minha família',v:'0 0 300 300',get s(){return q(0,0,300,300)+nossaFamilia(false)}},
  {id:'malu',e:'👧🏽',n:'Malu',v:'0 0 300 420',s:q(0,0,300,420)+corpoMalu(false)},
  {id:'flor',e:'🌼',n:'Margaridas',s:q(0,0,300,300)+[[90,95,1],[215,120,.85],[140,220,1.05]].map(([x,y,t])=>f(`M${x-5} ${y}h10V300h-10Z`)+[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-36*t}" rx="${17*t}" ry="${26*t}" transform="rotate(${a} ${x} ${y})"/>`).join('')+c(x,y,19*t)).join('')},
  {id:'bola',e:'⚽',n:'Bola no gol',s:q(0,0,300,220)+q(0,220,300,80)+f('M30 220V50H270V220H255V65H45V220Z')+c(150,210,60)+f('M150 185l24 17l-9 28h-30l-9-28Z')+c(45,30,18)},
@@ -625,6 +627,7 @@ function bichinho(){
 
 // Quebra-cabeça: toque em duas peças para trocar
 const SOBRE={
+ 'Nossa família':'Família é quem cuida, brinca e ama junto. Conte: quantas pessoas aparecem?',
  'Coruja':'CO-RU-JA: consegue virar a cabeça muito mais do que a gente.',
  'Pavão':'PA-VÃO: o macho tem a cauda colorida; a fêmea se chama pavoa.',
  'Papagaio':'PA-PA-GAI-O: ave brasileira que imita sons.',
@@ -645,6 +648,7 @@ const SOBRE={
 const cena=(miolo,ceu)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><rect width="300" height="300" fill="${ceu}"/><circle cx="45" cy="45" r="28" fill="#ffd633"/><ellipse cx="220" cy="55" rx="55" ry="22" fill="#fff"/><path d="M0 215q75-40 150 0t150 0v85H0z" fill="#8fd36f"/><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#7b4bb3" stop-opacity=".55"/></linearGradient><rect width="300" height="300" fill="url(#g)"/>${[['🌈',150,42],['🐦',98,88],['🎈',272,118],['🦋',30,135],['⭐',210,108],['🐝',275,182],['🌸',30,208],['🍄',150,262],['🌷',150,292],['🐞',275,290],['☁️',92,30],['🍀',96,245],['🌻',200,285]].map(([e,x,y])=>`<text x="${x}" y="${y}" font-size="30" text-anchor="middle">${e}</text>`).join('')}${miolo}</svg>`;
 const bicho=(a,b,c)=>`<text x="125" y="220" font-size="150" text-anchor="middle">${a}</text><text x="235" y="270" font-size="75" text-anchor="middle">${b}</text><text x="55" y="285" font-size="60" text-anchor="middle">${c}</text>`;
 const FIGURAS=[
+ ['💖','Nossa família',()=>cena(nossaFamilia(),'#ffe4ef')],
  ['🦉','Coruja',()=>cena(bicho('🦉','🌙','🌲'),'#3f4a80')],
  ['🦚','Pavão',()=>cena(bicho('🦚','🌺','🐛'),'#d8f5e0')],
  ['🦜','Papagaio',()=>cena(bicho('🦜','🍉','🌴'),'#cfeaff')],
@@ -1183,6 +1187,7 @@ function jogarFase(n){
   <div class="controles"><button data-k="esq" aria-label="esquerda">⬅️</button><button data-k="dir" aria-label="direita">➡️</button><button data-k="pulo" aria-label="pular">⬆️</button></div>`);
  const cv=$('#mundo'),g=cv.getContext('2d'),v=vez,tecla={};
  const eu=new Image();eu.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 10 200 400" width="200" height="400" preserveAspectRatio="none">${corpoMalu(true)}</svg>`);
+ const pais=['a','b'].map(k=>{const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 260" width="100" height="260">${corpoAdulto(k)}</svg>`);return im});
  const solidos=[...F.chaos.map(([x,w])=>({x,y:200,w,chao:true})),...F.plat.map(([x,y,w])=>({x,y,w}))];
  const estrelas=[...F.plat.map(([x,y,w])=>({x:x+w/2,y:y-22})),...F.chaos.flatMap(([x,w])=>[{x:x+w*.35,y:172},{x:x+w*.7,y:172}])];
  const bolhas=F.bolhas.map(([x,a,b])=>({x,a,b,d:1,viva:true}));
@@ -1232,6 +1237,7 @@ function jogarFase(n){
   }
   // chegada: um arco de balões
   g.font='24px sans-serif';for(let i=0;i<9;i++){const a=Math.PI*i/8;g.fillText('🎈',F.fim+20-Math.cos(a)*36,195-Math.sin(a)*80)}
+  pais.forEach((im,i)=>g.drawImage(im,F.fim+2+i*30,112,34,90));
   g.save();g.translate(j.x,j.y);g.scale(j.olha,1);
   if(j.chao&&(tecla.dir||tecla.esq))g.rotate(Math.sin(Date.now()/70)*.09);
   g.drawImage(eu,-22,-66,44,68);
@@ -1276,6 +1282,8 @@ async function familia(){
  if(v!==vez)return;
  const nomes=new Set(fotos.map(f=>f.nome).filter(Boolean));
  mostrar('Minha família. Escolha uma brincadeira ou toque em uma foto.',`<h1>Minha família 💖</h1>
+  <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Malu e a família">${nossaFamilia()}</svg><p class="p">Malu e a família</p>
+  <div class="grade"><button data-d2="montar"><span class="g">🧩</span><span class="p">Montar</span></button><button data-d2="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button></div></div>
   ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||'✏️ nome'}</span></button>`).join('')}</div>
   <div class="grade" style="margin-top:12px"><button data-b="quebra"><span class="g">🧩</span><span class="p">Quebra-cabeça</span></button><button data-b="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button>
   <button data-b="memoria" ${fotos.length<2?'disabled':''}><span class="g">🃏</span><span class="p">Memória</span></button><button data-b="quem" ${nomes.size<2?'disabled':''}><span class="g">❓</span><span class="p">Quem é?</span></button></div>`:'<div class="g">👨‍👩‍👧‍👦</div><p class="fala">Peça para um adulto colocar as fotos da família.</p>'}
@@ -1295,6 +1303,8 @@ async function familia(){
  };
  const acoes={quebra:()=>umaFoto('Qual foto vamos montar?',montarFoto),pintar:()=>umaFoto('Qual foto vamos pintar?',pintarFoto),memoria:()=>memoriaFamilia(fotos),quem:()=>quemE(fotos)};
  tela.querySelectorAll('[data-b]').forEach(b=>b.onclick=acoes[b.dataset.b]);
+ tela.querySelector('[data-d2="pintar"]').onclick=()=>colorir(DESENHOS.find(d=>d.id==='familia'));
+ tela.querySelector('[data-d2="montar"]').onclick=()=>montarFoto({img:'data:image/svg+xml,'+encodeURIComponent(cena(nossaFamilia(),'#ffe4ef'))});
 }
 function verFoto(f){
  mostrar('Olha a foto!',`<div class="cartao"><img class="grande" src="${f.img}" alt=""><p class="p">Nome (para o adulto escrever)</p><input id="nomef" maxlength="16" autocomplete="off">
@@ -1384,6 +1394,33 @@ function quemE(fotos){
   depois(2200,()=>quemE(fotos));
  });
  $('#voltar').onclick=familia;
+}
+
+// A família da Malu desenhada (cada pessoa num quadro de 100 x 260)
+function corpoAdulto(quem,colorida=true){
+ const g=(cor,f)=>`<g${colorida?` fill="${cor}"`:''}>${f}</g>`,d=a=>`<path d="${a}"/>`;
+ const el=(x,y,rx,ry=rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+ const a=quem==='a',pele=a?'#b5764e':'#e0ab88';
+ let t='';
+ if(!a)t+=g('#2e1d17',d('M22 45Q18 8 50 8T78 45L84 112H62L50 60 38 112H16Z'));
+ // braços e pernas
+ t+=g(pele,d('M30 80Q14 110 16 152h9q2-34 15-56ZM70 80q16 30 14 72h-9q-2-34-15-56Z'));
+ t+=g(pele,d('M33 170h15v76H33ZM52 170h15v76H52Z'));
+ t+=g(a?'#26262b':'#5f7f3f',d('M34 72h32l10 12-9 10v48H33V94l-9-10Z'));
+ t+=g(a?'#1c1c20':'#5f7f3f',a?d('M31 140h38l3 106H53l-3-70-3 70H28Z'):d('M31 140h38l6 48H25Z'));
+ t+=g(a?'#f06ea0':'#6b4a32',el(40,249,11,5)+el(60,249,11,5));
+ t+=g(pele,d('M44 62h12v16H44Z')+el(50,40,24,27));
+ t+=a?g('#17100d',[[28,30,9],[33,18,10],[44,12,10],[57,12,10],[68,19,10],[73,31,9]].map(([x,y,r])=>el(x,y,r)).join(''))+g('#d6263f',d('M29 24q21-12 42 0l-2 8q-19-10-38 0ZM50 14L32 2l4 16ZM50 14L68 2l-4 16Z'))
+     :g('#2e1d17',d('M26 44Q22 10 52 11Q79 13 75 46Q68 22 48 20Q40 34 26 44Z'));
+ t+=`<g style="pointer-events:none" stroke="none"><g fill="#2b1a12">${el(41,40,3,3.5)}${el(59,40,3,3.5)}</g><path d="M40 52q10 10 20 0" fill="none" stroke="${a?'#6b2a22':'#b8325a'}" stroke-width="3" stroke-linecap="round"/>
+  ${a?'':'<g fill="none" stroke="#7a2f3a" stroke-width="2"><rect x="31" y="33" width="17" height="14" rx="6"/><rect x="52" y="33" width="17" height="14" rx="6"/><path d="M48 38h4"/></g><text x="76" y="94" font-size="10" text-anchor="middle">🐦</text>'}</g>`;
+ return t;
+}
+// as três juntas, num quadro de 300 x 300
+function nossaFamilia(colorida=true){
+ return `<svg x="20" y="34" width="106" height="264" viewBox="0 0 100 260">${corpoAdulto('a',colorida)}</svg>
+  <svg x="174" y="36" width="104" height="260" viewBox="0 0 100 260">${corpoAdulto('b',colorida)}</svg>
+  <svg x="95" y="105" width="110" height="193" viewBox="50 10 200 400">${corpoMalu(colorida)}</svg>`;
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
