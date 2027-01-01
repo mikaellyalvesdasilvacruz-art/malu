@@ -1303,23 +1303,26 @@ async function prepararFoto(arquivo){
   return c.toDataURL('image/jpeg',.82);
  }finally{URL.revokeObjectURL(url)}
 }
+// fotos que já vêm no jogo, publicadas a pedido da família
+const PRONTAS=[1,2].map(n=>({id:'pronta'+n,nome:'',img:`fotos/familia${n}.jpg`,pronta:true}));
 async function familia(){
  pedido=null;
  mostrar('Minha família.','<h1>Minha família</h1><p class="aviso" role="status">Abrindo…</p>');
  const v=vez;let fotos=[];
- try{fotos=await banco('readonly',s=>s.getAll())}catch(e){if(v===vez)aviso('Este aparelho não deixou guardar fotos.','var(--rosa)');return}
+ try{fotos=await banco('readonly',s=>s.getAll())}catch(e){}
  if(v!==vez)return;
+ fotos=[...PRONTAS,...fotos];
  const nomes=new Set(fotos.map(f=>f.nome).filter(Boolean));
  mostrar('Minha família. Escolha uma brincadeira ou toque em uma foto.',`<h1>Minha família 💖</h1>
   <div class="cartao"><svg class="retrato-desenho" viewBox="0 0 300 300" role="img" aria-label="Mamãe, Malu e Mamãe">${nossaFamilia()}</svg><p class="p">Mamãe, Malu e Mamãe 💖</p>
   <div class="grade"><button data-d2="montar"><span class="g">🧩</span><span class="p">Montar</span></button><button data-d2="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button></div></div>
-  ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||'✏️ nome'}</span></button>`).join('')}</div>
+  ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||(f.pronta?'💖':'✏️ nome')}</span></button>`).join('')}</div>
   <div class="grade" style="margin-top:12px"><button data-b="quebra"><span class="g">🧩</span><span class="p">Quebra-cabeça</span></button><button data-b="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button>
   <button data-b="memoria" ${fotos.length<2?'disabled':''}><span class="g">🃏</span><span class="p">Memória</span></button><button data-b="quem" ${nomes.size<2?'disabled':''}><span class="g">❓</span><span class="p">Quem é?</span></button></div>`:'<div class="g">👨‍👩‍👧‍👦</div><p class="fala">Peça para um adulto colocar as fotos da família.</p>'}
   <div class="cartao" style="margin-top:12px"><p class="p">Para o adulto: as fotos ficam só neste celular. Coloque um nome em cada uma para liberar o "Quem é?".</p>
   <label class="principal botao-foto">➕ Adicionar fotos<input type="file" id="fotos" accept="image/*" multiple hidden></label><p class="aviso" role="status"></p></div>`);
  $('#fotos').onchange=async e=>{
-  const lista=[...e.target.files].slice(0,Math.max(0,24-fotos.length));
+  const lista=[...e.target.files].slice(0,Math.max(0,24+PRONTAS.length-fotos.length));
   if(!lista.length)return aviso('Já são 24 fotos. Apague uma para pôr outra.','var(--rosa)');
   aviso('Guardando…');let falhou=0,k=0;
   for(const a of lista){try{const img=await prepararFoto(a);await banco('readwrite',s=>s.put({id:Date.now()+'-'+k++,nome:'',img}))}catch(err){falhou++}}
@@ -1336,6 +1339,7 @@ async function familia(){
  tela.querySelector('[data-d2="montar"]').onclick=()=>montarFoto({img:'data:image/svg+xml,'+encodeURIComponent(cena(nossaFamilia(),'#ffe4ef'))});
 }
 function verFoto(f){
+ if(f.pronta){mostrar('Olha a foto!',`<div class="cartao"><img class="grande" src="${f.img}" alt="Foto da família"></div><button id="voltaf">⬅️ Família</button>`);$('#voltaf').onclick=familia;return}
  mostrar('Olha a foto!',`<div class="cartao"><img class="grande" src="${f.img}" alt=""><p class="p">Nome (para o adulto escrever)</p><input id="nomef" maxlength="16" autocomplete="off">
   <button class="principal" id="guardaf">Guardar</button></div><button id="apagaf">🗑️ Apagar esta foto</button>`);
  $('#nomef').value=f.nome||'';
