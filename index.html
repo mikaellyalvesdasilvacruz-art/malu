@@ -150,6 +150,7 @@ main{padding-bottom:80px}
 .cruz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto;touch-action:none}
 .cruz button{min-height:68px;font-size:2rem;touch-action:none;-webkit-user-select:none}
 .cruz button:nth-child(1){grid-column:2}.cruz button:nth-child(2){grid-column:1;grid-row:2}.cruz button:nth-child(3){grid-column:2;grid-row:2}.cruz button:nth-child(4){grid-column:3;grid-row:2}
+.parente{display:block;height:110px;width:64px;margin:0 auto}.cartao>.parente{height:190px;width:110px}.pista-quem .grade3 button{padding:6px 2px}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -347,11 +348,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['👫','Brincar juntos'],['🐍','Cobrinha'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[juntos,cobrinha,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[juntos,cobrinha,parentes,familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
  $('#turma').onclick=verTurma;
@@ -1703,6 +1704,96 @@ function jogarCobra(nivel){
  }
  window.cobra2={virar,estado:()=>({cabeca:cobra[0],dir,comida,pontos})};
  nova();placar();desenhar();depois(1200,passo);
+}
+
+// Quem é da família? Parentes, crianças e o que cada um faz
+const OFICIOS={otica:['👓','trabalha com ótica','Na ótica se fazem óculos para as pessoas enxergarem bem.'],
+ tele:['🎧','trabalha com telemarketing','Quem trabalha com telemarketing conversa com as pessoas pelo telefone.'],
+ motorista:['🚗','é motorista','O motorista leva pessoas e coisas com segurança.'],
+ financeiro:['💰','trabalha no financeiro','O financeiro cuida do dinheiro: o que entra e o que sai.'],
+ contab:['🧮','trabalha com contabilidade','A contabilidade faz as contas certinhas das empresas.'],
+ caminhao:['🚚','é motorista de caminhão','O caminhão leva comida e coisas para muitas cidades.'],
+ casa:['🏠','é dona de casa','Cuidar da casa e da família é um trabalho muito importante.'],
+ mecanico:['🔧','é mecânico','O mecânico conserta carros e motos.'],
+ venda:['🛍️','é vendedora','A vendedora ajuda as pessoas a escolher o que precisam.']};
+const ADULTOS={
+ nemo:['Tio Nemo','otica','o',{pele:'#c98d66',cabelo:'#1a1210',roupa:'#f4f4f4',baixo:'#b98d5c'}],
+ jo:['Tia Jô','tele','a',{tipo:'longo',cabelo:'#24150f',roupa:'#d11f3a',baixo:'#d11f3a',saia:true}],
+ jociel:['Tio Jociel','motorista','o',{pele:'#c98d66',cabelo:'#1a1210',barba:true,roupa:'#b9bec6'}],
+ liliane:['Tia Liliane','financeiro','a',{tipo:'longo',cabelo:'#1d1512',roupa:'#1f3fd0',baixo:'#1c2a52'}],
+ sulinha:['Tia Sulinha','financeiro','a',{tipo:'cacho',cabelo:'#17100d',pele:'#b5764e',roupa:'#26262b',baixo:'#1c1c20',lenco:true}],
+ mika:['Tia Mika','contab','a',{tipo:'longo',cabelo:'#2e1d17',pele:'#e0ab88',oculos:true,roupa:'#5f7f3f',baixo:'#5f7f3f',saia:true}],
+ joao:['Vovô João','caminhao','o',{pele:'#b5764e',cabelo:'#77777f',bigode:true,roupa:'#3d6fe0'}],
+ joana:['Vovó Joana','casa','a',{tipo:'coque',cabelo:'#3a2a20',pele:'#e0ab88',oculos:true,roupa:'#ffb3d9',baixo:'#8e55c9',saia:true}],
+ lucas:['Tio Lucas','mecanico','o',{tipo:'cacho',pele:'#a8714a',cabelo:'#1a1210',barba:true,roupa:'#f0596a',baixo:'#6f9fd0'}],
+ josilene:['Tia Josilene','casa','a',{tipo:'longo',cabelo:'#1d1512',pele:'#e0ab88',roupa:'#24356b',baixo:'#24356b',saia:true}],
+ zezim:['Tio Zezim','motorista','o',{pele:'#c98d66',cabelo:'#1a1210',roupa:'#6f7a72',baixo:'#b07a30'}],
+ tati:['Tia Tati','venda','a',{tipo:'longo',cabelo:'#17100d',pele:'#b5764e',roupa:'#1c1c20',baixo:'#5f7fb0'}]};
+// para cada criança: quem desenha ('eu' ou o número na turma) e os pais
+const CRIANCAS=[['eu',['sulinha','mika'],'a',['👑','é a princesa sensível e amorosa']],[1,['nemo','jo'],'o',['🧠','é cheio de mimos e muito inteligente']],[5,['jociel','liliane'],'a',['🦉','gosta de coruja']],[0,['lucas','josilene'],'a',['💪','é obstinada e não desiste do que quer']],[2,['lucas','josilene'],'o',['⚡','é o mais agitado da turma, cheio de energia']],[3,['zezim','tati'],'o',['🎮','gosta da Patrulha Canina e de jogos']],[4,['lucas','josilene'],'a']];
+// no jogo de cada um, os próprios pais aparecem como mamãe e papai
+const MEUS={sulinha:['Mamãe Sulinha','a'],mika:['Mamãe Mika','b']};
+function pessoas(){
+ const adultos=Object.entries(ADULTOS).map(([id,[nome,of,g,o]])=>{
+  const meu=MEUS[id];
+  return{id,nome:meu?meu[0]:nome,of,g,svg:`<svg class="parente" viewBox="0 0 100 260">${meu&&meu[1]?corpoAdulto(meu[1]):gente(o)+(o.lenco?'<path d="M29 24q21-12 42 0l-2 8q-19-10-38 0ZM50 14L32 2l4 16ZM50 14L68 2l-4 16Z" fill="#d6263f"/>':'')+(o.bigode?`<path d="M38 50q12-7 24 0l-2 4q-10-4-20 0Z" fill="${o.cabelo}"/>`:'')}</svg>`}});
+ const criancas=CRIANCAS.map(([q,pais,g,gosto],i)=>({id:'c'+i,gosto,nome:q==='eu'?semSinais(dados.nome):nomePrimo(q),pais,g,crianca:true,
+  svg:q==='eu'?`<svg class="parente" viewBox="50 10 200 400">${corpoMalu(true)}</svg>`:`<svg class="parente" viewBox="30 0 150 310">${corpoPrimo(q)}</svg>`}));
+ return[...adultos,...criancas];
+}
+const filhosDe=(todos,id)=>todos.filter(p=>p.crianca&&p.pais.includes(id));
+function frase(todos,p){
+ if(p.crianca)return`${p.nome} é ${p.g==='a'?'filha':'filho'} de ${p.pais.map(id=>todos.find(x=>x.id===id).nome).join(' e ')}.${p.gosto?` ${p.nome} ${p.gosto[1]}.`:''}`;
+ const f=filhosDe(todos,p.id).map(x=>x.nome);
+ return`${p.nome} ${OFICIOS[p.of][1]}.${f.length?` É ${p.g==='a'?'mamãe':'papai'} de ${f.join(', ')}.`:''}`;
+}
+function parentes(){
+ mostrar('Quem é da família? O que vamos fazer?',`<h1>Quem é da família? ❓</h1><div class="g">👨‍👩‍👧‍👦</div>
+  <div class="grade"><button data-q3="ver"><span class="g">📖</span><span class="p">Conhecer todos</span></button><button data-q3="jogar"><span class="g">❓</span><span class="p">Descobrir quem é</span></button></div><p class="aviso" role="status"></p>`);
+ const ir={ver:()=>album(0),jogar:()=>rodada(0,0,sortearPerguntas()),misterio:()=>misterio(0)};
+ tela.querySelectorAll('[data-q3]').forEach(b=>b.onclick=ir[b.dataset.q3]);
+}
+function album(k){
+ const todos=pessoas(),p=todos[k];
+ mostrar(frase(todos,p),`<h1>Nossa família</h1><div class="cartao">${p.svg}<h2>${p.nome}</h2>${p.crianca?'':`<div class="g">${OFICIOS[p.of][0]}</div>`}<p class="fala">${frase(todos,p)}</p>${p.crianca?'':`<p class="p">${OFICIOS[p.of][2]}</p>`}<p class="p">${k+1} de ${todos.length}</p></div>
+  <button id="antes">⬅️ Voltar</button> <button class="principal" id="prox">${k+1<todos.length?'Próximo ➡️':'Terminei 🌟'}</button>`);
+ $('#antes').onclick=()=>k?album(k-1):parentes();
+ $('#prox').onclick=()=>{if(k+1<todos.length)return album(k+1);ganharEstrela();parentes();aviso('+1 ⭐')};
+}
+// cada pergunta: texto, figura de pista, respostas possíveis e as erradas
+function sortearPerguntas(){
+ const todos=pessoas(),adultos=todos.filter(p=>!p.crianca),criancas=todos.filter(p=>p.crianca);
+ const umDe=l=>l[sorte(l.length)],lista=[],usados=new Set();
+ const tipos=mistura(['oficio','oficio','oficio','retrato','gosto','gosto','pais','filho']);
+ for(const tipo of tipos){
+  let p,certos,erradas,texto,pista;
+  do{
+   if(tipo==='oficio'){p=umDe(adultos);certos=adultos.filter(x=>x.of===p.of);erradas=adultos.filter(x=>x.of!==p.of);texto=`Quem ${OFICIOS[p.of][1]}?`;pista=`<div class="g">${OFICIOS[p.of][0]}</div>`}
+   else if(tipo==='gosto'){p=umDe(criancas.filter(x=>x.gosto));certos=[p];erradas=criancas.filter(x=>x.id!==p.id);texto=`Quem ${p.gosto[1]}?`;pista=`<div class="g">${p.gosto[0]}</div>`}
+   else if(tipo==='retrato'){p=umDe(todos);certos=[p];erradas=todos.filter(x=>x.id!==p.id&&x.crianca===p.crianca);texto='Quem é esta pessoa?';pista=p.svg}
+   else if(tipo==='pais'){p=umDe(criancas);const ids=p.pais;certos=adultos.filter(x=>ids.includes(x.id));erradas=adultos.filter(x=>!ids.includes(x.id));texto=`Quem é ${certos.every(x=>x.g==='o')?'o papai':'papai ou mamãe'} de ${p.nome}?`;pista=p.svg}
+   else{const pai=umDe(adultos.filter(x=>filhosDe(todos,x.id).length));p=pai;certos=filhosDe(todos,pai.id);erradas=criancas.filter(x=>!certos.includes(x));texto=`Quem é filho ou filha de ${pai.nome}?`;pista=pai.svg}
+  }while(usados.has(tipo+p.id));
+  usados.add(tipo+p.id);
+  const certa=umDe(certos);
+  lista.push({tipo,texto,pista,certa,ops:mistura([certa,...mistura([...erradas]).slice(0,2)]),licao:frase(todos,certa)});
+ }
+ return lista;
+}
+function rodada(k,acertos,lista){
+ const q=lista[k];let errou=false;
+ mostrar(q.texto,`<h1>Quem é? ${k+1} de ${lista.length}</h1><div class="cartao pista-quem">${q.pista}<h2>${q.texto}</h2>
+  <div class="grade3">${q.ops.map((p,i)=>`<button data-o="${i}">${q.tipo==='retrato'?'':p.svg}<span class="p">${p.nome}</span></button>`).join('')}</div><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Sair</button>`);
+ $('#voltar').onclick=parentes;
+ tela.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  if(q.ops[b.dataset.o]!==q.certa){errou=true;b.disabled=true;tom([220]);return aviso('Olhe de novo…','var(--rosa)')}
+  tela.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);tom([523,659,784]);aviso('Isso! 🎉');
+  const total=acertos+(errou?0:1);
+  explicar(q.licao,()=>{
+   if(k+1<lista.length)return rodada(k+1,total,lista);
+   ganharEstrela();parentes();aviso(`Você acertou ${total} de ${lista.length} de primeira! +1 ⭐`);
+  });
+ });
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
