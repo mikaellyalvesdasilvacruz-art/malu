@@ -165,6 +165,21 @@ main{padding-bottom:80px}
 .dicas ul{list-style:none;padding:0;text-align:left}.dicas li{padding:8px 0;border-bottom:1px solid #0001}
 body.noite{background:#141433!important}body.noite h1,body.noite>main>h2,body.noite .sono{color:#ffe9a8}body.noite .cartao{background:#23234d;color:#fff}body.noite .cartao h2,body.noite .cartao .p{color:#fff}body.noite #tela h2{color:#ffe9a8}
 body.noite .grade button{background:#2c2c5e;color:#fff}body.noite .grade button .p{color:#fff}.grade button.f,.sono button.f{outline:4px solid #ffd54a}.sono{text-align:center}.sono button{padding:6px 10px;margin:3px;color:#2c2c5e}.livro h2{font-size:1.45rem;line-height:1.5}
+.viva .corpo-v{animation:respira 2.4s ease-in-out infinite;transform-origin:100px 300px}.viva.rapida .corpo-v{animation:pulinho .55s ease-in-out infinite}
+.viva .braco-d{animation:acena 2.4s ease-in-out infinite;transform-origin:132px 160px}.viva .pisca{animation:pisca 4s infinite;transform-origin:100px 100px}.viva .flutua{animation:flutua 2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,1.03)}}@keyframes pulinho{50%{transform:translateY(-12px)}}@keyframes acena{0%,60%,100%{transform:rotate(0)}72%{transform:rotate(-105deg)}80%{transform:rotate(-80deg)}90%{transform:rotate(-105deg)}}@keyframes pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes flutua{50%{transform:translateY(-14px)}}
+.turma .primo{height:80px;width:42px;margin:0}.turma7 .primo{height:150px;width:100%}.amigo{text-align:center}.amigo .primo.grande{height:250px;width:170px}
+.opcoes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}.opcoes button{min-height:48px;padding:6px 12px}.opcoes .bolinha{width:46px;height:46px;border-radius:50%;border:2px solid #0003}.opcoes button.f{outline:4px solid #ffb300}
+.palco{position:relative;height:370px;border-radius:18px;overflow:hidden;margin-bottom:6px}.palco.agua{background:repeating-linear-gradient(0deg,#5cc3ec 0 24px,#6fd0f2 24px 48px);border:10px solid #f3e1b5}.palco.grama{background:linear-gradient(#bfe6ff 0 25%,#8ed36b 25%)}.palco.quarto{background:linear-gradient(#f6e7ff 0 42%,#d9b58a 42%)}.palco.selva{background:linear-gradient(#9fd9c0,#3f8f4f)}.palco.lab{background:linear-gradient(#e8f0ff 0 70%,#8a93ad 70%)}.palco.loja{background:linear-gradient(#ffe7c2 0 65%,#b9834f 65%)}.palco.tapete{background:linear-gradient(#ffeef5 0 55%,#f0a8c8 55%)}
+.palco .ator{position:absolute;width:24%;transition:left .6s,top .6s;pointer-events:none}.palco .ator .primo{width:100%;height:140px}
+.palco .coisa{position:absolute;font-size:2.4rem;padding:2px;background:none;border:0;box-shadow:none;min-width:56px;min-height:56px;transition:left .45s,top .45s}.coisa.na-mao{outline:4px solid #ffb300;border-radius:12px;transform:scale(1.25)}.coisa:disabled{opacity:1}
+.nadando .primo{clip-path:inset(0 0 34% 0)}.nadando .boia{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:4.4rem;line-height:1}.corre .primo .corpo-v{animation:pulinho .3s infinite}.agita{animation:agita .8s ease-in-out infinite}@keyframes agita{25%{margin-left:-22px}75%{margin-left:22px}}
+.caixas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.caixas .g{font-size:2.4rem}
+.leao{position:absolute;font-size:6rem;line-height:1;transition:left .3s}.leao.treme{animation:treme .15s infinite}@keyframes treme{50%{transform:rotate(14deg)}}.vida{position:absolute;right:8%;top:8%;width:36%;height:14px;background:#fff8;border-radius:8px}.vida i{display:block;width:100%;height:100%;background:#e5484d;border-radius:8px;transition:width .3s}
+.frasco{position:absolute;left:52%;top:28%;width:32%;height:50%;border:5px solid #7b8bb0;border-top:0;border-radius:0 0 50% 50%/0 0 40% 40%;overflow:hidden;background:#fff6;display:flex;align-items:flex-end}.frasco i{display:block;width:100%;height:0;transition:height .5s,background .8s}.bolhas{position:absolute;left:54%;top:10%;font-size:2.4rem}.tubo{border-bottom:8px solid var(--c)!important}
+.cliente{position:absolute;right:8%;top:20%;font-size:4.6rem;line-height:1}.cliente span{position:absolute;left:-46px;top:-34px;font-size:2rem;background:#fff;border-radius:50%;padding:8px}.cofre{position:absolute;right:8px;top:6px;background:#fff;border-radius:10px;padding:4px 10px;font-weight:800}.prateleira{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around}.prateleira button{font-size:2.2rem;padding:4px 6px}.prateleira small{display:block;font-size:.85rem;font-weight:800}
+.nene{width:42%!important}.nene svg{width:100%}.nene .braco-g,.nene .perna{animation:agita 1s infinite}.mamadeira{position:absolute;font-size:4rem}.maos button{min-width:44%;min-height:70px;font-size:1.2rem}
+#pausa-tela{position:fixed;inset:0;z-index:99;background:linear-gradient(#4a3a8c,#8a5bc0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}#pausa-tela h2{color:#fff;font-size:2rem}#pausa-tela .g{font-size:5rem}#pausa-tela button{min-height:52px;padding:8px 18px;color:#2c2c5e}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -364,7 +379,7 @@ function inicio(){
  }
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Malu</h1><h2 id="ola"></h2>
-  <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
+  <button id="turma" class="turma">${JEITOS.map((_,i)=>crianca(i)).join('')}<span class="p">A turma</span></button>
   <div class="grade menu">${[['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
@@ -2273,14 +2288,65 @@ mic.onclick=()=>{
  try{r.start();mic.classList.add('ouvindo');falarBalao('Estou ouvindo…',false)}catch(e){pararDeOuvir()}
 };
 
+// A turma: as 7 crianças animadas, cada uma com o seu jeito, roupas para trocar e uma brincadeira
+const NIVEL_TURMA={"meta": 4, "ritmo": 1300, "bagunca": 9, "leao": 6, "troco": false, "passos": 10};
+const JEITOS=[
+ {pele:'#d9a07a',fio:'#3a2218',cabelo:'cachos',humor:'💖',r:[0,0,1],jeito:'a princesa sensível e amorosa',brinca:['🏊','Na piscina']},
+ {pele:'#e3ae88',fio:'#6b452c',cabelo:'espetado',humor:'💡',r:[2,5,0],jeito:'cheio de mimos e muito inteligente',brinca:['🧪','Experiência']},
+ {pele:'#f3c9a8',fio:'#c9803f',cabelo:'longo',humor:'🦉',r:[3,1,0],jeito:'apaixonada por corujas',brinca:['🏪','Lojinha']},
+ {pele:'#c98d66',fio:'#4a2c1c',cabelo:'rabos',humor:'💪',brava:true,r:[1,3,3],jeito:'obstinada e não desiste',brinca:['🐭','Pegar o ratinho']},
+ {pele:'#c6875c',fio:'#2e1c14',cabelo:'enrolado',humor:'⚡',rapido:true,r:[1,6,2],jeito:'o mais agitado da turma',brinca:['🧸','Arrumar a bagunça']},
+ {pele:'#dca47c',fio:'#5a3a24',cabelo:'curto',humor:'🎮',r:[1,2,5],jeito:'fã de jogos e aventuras',brinca:['🦁','Aventura na selva']},
+ {pele:'#c98d66',fio:'#2e1c14',cabelo:'bebe',humor:'🍼',bebe:true,r:[0,7,3],jeito:'o bebê que todo mundo ama mimar',brinca:['🍼','Engatinhar']}];
+const CORES_T=['#f06ba8','#b08ae8','#3f7fe0','#35a865','#f4c52c','#e5484d','#ff8c2f','#ffffff'];
+const ESTILOS=['Vestido','Short','Calça','Macacão','Pijama','Herói'];
+const ENFEITES_T=['Nada','Coroa','Boné','Laço','Óculos','Chapéu'];
+const nomeDa=i=>i<3?['Malu','Davi','Ana'][i]:nomePrimo(CRIANCAS[i][0]);
+// roupa escolhida: [estilo, cor, enfeite]
+const roupaDe=i=>dados.roupas?.[i]||JEITOS[i].r;
+function crianca(i,classe=''){
+ const x=JEITOS[i],[est,cor,enf]=roupaDe(i),c=CORES_T[cor],g=(f,s)=>`<g fill="${f}">${s}</g>`;
+ const el=(a,b,rx,ry=rx)=>`<ellipse cx="${a}" cy="${b}" rx="${rx}" ry="${ry}"/>`,d=a=>`<path d="${a}"/>`;
+ let atras='',corpo='',frente='';
+ if(x.cabelo==='longo')atras=g(x.fio,d('M50 90Q38 190 60 215l35-35h10l35 35q22-25 10-125Z'));
+ if(x.cabelo==='cachos')atras=g(x.fio,[[50,105],[46,135],[52,165],[64,188],[150,105],[154,135],[148,165],[136,188],[62,80],[138,80]].map(([a,b])=>el(a,b,19)).join(''));
+ if(x.cabelo==='rabos')atras=g(x.fio,el(44,108,18,34)+el(156,108,18,34))+g(c,el(52,80,9)+el(148,80,9));
+ const braco=(lado,cl)=>`<g class="${cl}">${g(x.pele,d(lado<0?'M68 158q-24 30-26 62l13 4q6-30 28-50Z':'M132 158q24 30 26 62l-13 4q-6-30-28-50Z')+el(lado<0?48:152,224,10))}</g>`;
+ corpo+=g(x.pele,d('M76 225h18v66H76zM106 225h18v66h-18z'));
+ if(est===5)corpo+=g(CORES_T[(cor+5)%8],d('M72 152h56l30 112q-58 22-116 0Z'));
+ const sapato=g(cor===7?'#f06ba8':'#444',el(83,295,17,9)+el(117,295,17,9));
+ if(est===0)corpo+=g(c,d('M72 150h56l24 90q-52 18-104 0Z'))+g('#ffffff88',el(100,155,24,7));
+ else{
+  const baixo=est===1?'M70 205h60l2 48h-25l-7-26-7 26H68Z':'M72 205h56l-2 86h-21l-5-60-5 60H74Z';
+  corpo+=g(est===3?c:est===4?c:est===5?c:'#3b4a6b',d(baixo))+g(est===3?'#ffffff':c,d('M70 150h60l4 68H66Z'));
+  if(est===3)corpo+=g(c,d('M78 178h44v44H78zM78 150h8v30h-8zM114 150h8v30h-8z'));
+  if(est===4)corpo+=g('#ffffffaa',d('M68 170h64v7H68zM68 188h64v7H68zM76 240h18v6H76zM106 240h18v6h-18z'));
+  if(est===5)corpo+=g('#ffd633',d('M100 165l7 14 15 2-11 11 3 16-14-8-14 8 3-16-11-11 15-2Z'));
+ }
+ corpo+=sapato+braco(-1,'braco-e')+braco(1,'braco-d');
+ let cab=g(x.pele,el(52,104,9)+el(148,104,9)+el(100,100,48,52));
+ if(x.cabelo==='bebe')cab+=g(x.fio,d('M66 68q34-28 68 0q-34-10-68 0ZM96 50q4-16 18-8q-12 0-10 10Z'));
+ else if(x.cabelo==='enrolado')cab+=g(x.fio,[[58,80],[72,62],[92,52],[112,54],[130,64],[142,82]].map(([a,b])=>el(a,b,17)).join(''));
+ else if(x.cabelo==='espetado')cab+=g(x.fio,d('M52 96L58 60l14 10 4-28 16 20 12-26 8 26 20-18-1 27 17-8-2 33q-20-28-46-26t-48 26Z'));
+ else cab+=g(x.fio,d('M50 100C42 42 158 42 150 100C138 72 112 66 100 66C84 70 62 74 50 100Z'));
+ const boca=x.bebe?'M90 128q10 10 20 0':x.brava?'M82 130q18 12 36-2':'M80 122q20 24 40 0q-20 7-40 0Z';
+ cab+=`<g class="pisca">${g('#2b1a12',el(81,100,6,8)+el(119,100,6,8))}${g('#fff',el(83,97,2)+el(121,97,2))}</g>`;
+ if(x.brava)cab+=`<path d="M68 82l26 8M132 82l-26 8" stroke="${x.fio}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+ cab+=`<path d="${boca}" fill="#fff" stroke="#b8456b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+g('#ff7d9c66',el(69,118,8)+el(131,118,8));
+ if(enf===1)cab+=g('#ffd633',d('M66 58l-6-36 22 20 18-30 18 30 22-20-6 36Z'))+g('#e5484d',el(100,46,6));
+ if(enf===2)cab+=g(c==='#ffffff'?'#3f7fe0':CORES_T[(cor+5)%8],d('M54 68q6-42 46-42t46 42Z')+d('M100 62h66q2 12-14 12h-52Z'));
+ if(enf===3)cab+=g('#e5484d',d('M100 48l-34-18v36ZM100 48l34-18v36Z')+el(100,48,9));
+ if(enf===4)cab+=`<g fill="none" stroke="#333" stroke-width="4"><circle cx="81" cy="100" r="17"/><circle cx="119" cy="100" r="17"/><path d="M98 100h4"/></g>`;
+ if(enf===5)cab+=g('#a9834f',el(100,58,72,13)+d('M62 56q4-40 38-40t38 40Z'))+g('#6b4a2a',d('M63 46h74v9H63z'));
+ frente=`<text class="flutua" x="166" y="60" font-size="40" text-anchor="middle">${x.humor}</text>`;
+ const tudo=x.bebe?`<g transform="translate(40 120) scale(.6)">${corpo}</g><g transform="translate(0 78)">${atras}${cab}</g>`:atras+corpo+cab;
+ return `<svg class="primo viva ${x.rapido?'rapida':''} ${classe}" viewBox="0 0 200 310" role="img" aria-label="${nomeDa(i)}"><g class="corpo-v">${tudo}</g>${frente}</svg>`;
+}
 function verTurma(){
- mostrar('Esta é a nossa turma! Toque em alguém para dizer oi.',`<h1>A turma</h1>
-  <div class="grade">${PRIMOS.map((_,k)=>`<button data-k="${k}">${primo(k,'danca')}<span class="p" data-nome="${k}"></span></button>`).join('')}</div>
+ mostrar('Esta é a nossa turma! Toque em alguém para brincar.',`<h1>A turma</h1>
+  <div class="grade turma7">${JEITOS.map((_,i)=>`<button data-k="${i}">${crianca(i)}<span class="p">${nomeDa(i)}</span></button>`).join('')}</div>
   <p style="margin-top:12px"><button id="nomes">✏️ Colocar os nomes</button></p><div id="campos"></div>`);
- const escrever=()=>tela.querySelectorAll('[data-nome]').forEach(x=>x.textContent=nomePrimo(+x.dataset.nome));escrever();
- tela.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
-  const sv=b.querySelector('svg');sv.classList.add('gira');setTimeout(()=>sv.classList.remove('gira'),900);tom([523,659,784]);dizer([['Oi! '+nomePrimo(+b.dataset.k)]]);
- });
+ tela.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tom([523,659,784]);amigo(+b.dataset.k)});
  $('#nomes').onclick=()=>{
   $('#campos').innerHTML=`<div class="cartao"><p class="p">Para o adulto: os nomes ficam guardados só neste aparelho.</p>${PRIMOS.map((x,k)=>`<p class="p" style="margin-top:8px">${x.quem}</p><input data-in="${k}" maxlength="14" autocomplete="off">`).join('')}<button class="principal" id="guarda">Guardar</button></div>`;
   tela.querySelectorAll('[data-in]').forEach(i=>i.value=dados.primos?.[i.dataset.in]||'');
@@ -2288,6 +2354,200 @@ function verTurma(){
   $('#campos').scrollIntoView();
  };
 }
+function amigo(i){
+ const x=JEITOS[i],[e,nome]=x.brinca;
+ mostrar(`Oi! ${nomeDa(i)} é ${x.jeito}.`,`<h1>${nomeDa(i)}</h1><div class="cartao amigo">${crianca(i,'grande')}<p class="p">${x.humor} É ${x.jeito}.</p></div>
+  <div class="grade"><button data-am="roupa"><span class="g">👕</span><span class="p">Trocar de roupa</span></button><button data-am="brinca"><span class="g">${e}</span><span class="p">${nome}</span></button></div><button id="volta-t">⬅️ A turma</button>`);
+ $('#volta-t').onclick=verTurma;
+ $('[data-am="roupa"]').onclick=()=>guardaRoupa(i);
+ $('[data-am="brinca"]').onclick=()=>BRINCAS[i](i);
+}
+function guardaRoupa(i){
+ const r=[...roupaDe(i)];
+ mostrar('Escolha a roupa, a cor e o enfeite.',`<h1>Roupas</h1><div class="cartao amigo">${crianca(i,'grande')}</div>
+  <div class="opcoes">${ESTILOS.map((n,k)=>`<button data-est="${k}" class="${r[0]===k?'f':''}">${n}</button>`).join('')}</div>
+  <div class="opcoes">${CORES_T.map((c,k)=>`<button data-cor="${k}" class="bolinha ${r[1]===k?'f':''}" style="background:${c}" aria-label="cor ${k+1}"></button>`).join('')}</div>
+  <div class="opcoes">${ENFEITES_T.map((n,k)=>`<button data-enf="${k}" class="${r[2]===k?'f':''}">${n}</button>`).join('')}</div><button class="principal" id="pronto">Pronto! ✨</button>`);
+ const muda=(pos,attr)=>tela.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
+  r[pos]=+b.dataset[attr];(dados.roupas||={})[i]=[...r];salvar();tom([660,880]);
+  tela.querySelector('.amigo').innerHTML=crianca(i,'grande');
+  tela.querySelectorAll(`[data-${attr}]`).forEach(y=>y.classList.toggle('f',y===b));
+ });
+ muda(0,'est');muda(1,'cor');muda(2,'enf');
+ $('#pronto').onclick=()=>amigo(i);
+}
+function venceuT(i,frase){
+ tom([523,659,784,1047]);ganharEstrela();
+ mostrar(frase,`<h1>Muito bem!</h1><div class="cartao amigo">${crianca(i,'grande pula')}<h2>${frase}</h2><p class="aviso" role="status">+1 ⭐</p></div><p><button class="principal" id="denovo">Brincar de novo 🔁</button></p><button id="volta-a">⬅️ ${nomeDa(i)}</button>`);
+ $('#denovo').onclick=()=>BRINCAS[i](i);$('#volta-a').onclick=()=>amigo(i);
+}
+function cenario(i,fala,titulo,classe,html,abaixo=''){
+ mostrar(fala,`<h1>${titulo}</h1><div class="palco ${classe}">${html}</div><p class="aviso" role="status">${fala}</p>${abaixo}<button id="volta-a">⬅️ ${nomeDa(i)}</button>`);
+ $('#volta-a').onclick=()=>amigo(i);
+}
+const posto=(el,x,y)=>{el.style.left=x+'%';el.style.top=y+'%'};
+const diz=t=>{const a=tela.querySelector('.aviso');if(a)a.textContent=t};
+const acaso=(a,b)=>a+Math.random()*(b-a);
+
+// Malu: na piscina
+function piscina(i){
+ const meta=NIVEL_TURMA.meta+3;let n=0;
+ cenario(i,'Toque nas bolas para a Malu nadar até elas.'.replace('a Malu',nomeDa(i)),'Na piscina 🏊','agua',
+  `<div class="ator nadando" id="eu">${crianca(i)}<span class="boia">🛟</span></div><button class="coisa" id="alvo">🏐</button>`);
+ const eu=$('#eu'),alvo=$('#alvo'),muda=()=>{alvo.textContent=['🏐','🦆','🐬','🐠','⭐'][n%5];posto(alvo,acaso(5,75),acaso(10,75))};
+ posto(eu,40,40);muda();
+ let indo=false;
+ alvo.onclick=()=>{if(indo)return;indo=true;eu.style.left=alvo.style.left;eu.style.top=alvo.style.top;tom([440,520]);
+  depois(700,()=>{indo=false;n++;tom([660,880]);diz(`Splash! ${n} de ${meta}`);if(n>=meta)venceuT(i,'Que mergulho gostoso na piscina!');else muda()})};
+}
+// Laura: correndo atrás do ratinho
+function ratinho(i){
+ const meta=NIVEL_TURMA.meta+2;let n=0;
+ cenario(i,`Toque no ratinho para ${nomeDa(i)} correr atrás!`,'Pega o ratinho 🐭','grama',`<div class="ator corre" id="eu">${crianca(i)}</div><button class="coisa foge" id="rato">🐭</button>`);
+ const eu=$('#eu'),rato=$('#rato');let x=70,y=60,parado=false;posto(eu,10,40);posto(rato,x,y);
+ const anda=()=>{if(!parado){x=acaso(4,78);y=acaso(8,78);posto(rato,x,y)}depois(NIVEL_TURMA.ritmo,anda)};depois(NIVEL_TURMA.ritmo,anda);
+ rato.onclick=()=>{if(parado)return;parado=true;const r=rato.getBoundingClientRect(),p=rato.parentElement.getBoundingClientRect();
+  x=(r.left-p.left)/p.width*100;y=(r.top-p.top)/p.height*100;posto(rato,x,y);posto(eu,x-6,y-12);tom([300,400,500]);
+  depois(600,()=>{n++;tom([880]);diz(n<meta?`Quase! ${n} de ${meta}. Não desista!`:'Pegou!');parado=false;
+   if(n>=meta)return venceuT(i,'Não desistiu e pegou o ratinho!');x=x>40?acaso(4,30):acaso(50,78);y=acaso(8,78);posto(rato,x,y)})};
+}
+// Miguel: arrumando a bagunça
+function bagunca(i){
+ const TIPOS=[['🧸','brinquedos',['🧸','🚗','⚽','🪀','🤖','🎲']],['📚','livros',['📕','📗','📘','📙']],['🧺','roupas',['👕','🧦','👖','🧢','👟']]];
+ const total=NIVEL_TURMA.bagunca,coisas=[];
+ for(let k=0;k<total;k++){const t=k%3,l=TIPOS[t][2];coisas.push([l[Math.floor(Math.random()*l.length)],t])}
+ let mao=null,resta=total;
+ cenario(i,'Que bagunça! Toque numa coisa e depois na caixa certa.','Arrumar a bagunça 🧸','quarto',
+  `<div class="ator agita" id="eu">${crianca(i)}</div>${coisas.map(([e],k)=>`<button class="coisa" data-c="${k}">${e}</button>`).join('')}`,
+  `<div class="caixas">${TIPOS.map((t,k)=>`<button data-cx="${k}"><span class="g">${t[0]}</span><span class="p">${t[1]}</span></button>`).join('')}</div>`);
+ posto($('#eu'),38,2);
+ tela.querySelectorAll('[data-c]').forEach((b,k)=>{posto(b,6+(k%4)*22+acaso(-3,3),48+Math.floor(k/4)*17+acaso(-3,3));
+  b.onclick=()=>{mao=k;tom([500]);tela.querySelectorAll('[data-c]').forEach(y=>y.classList.toggle('na-mao',y===b))}});
+ tela.querySelectorAll('[data-cx]').forEach(cx=>cx.onclick=()=>{
+  if(mao===null)return diz('Primeiro toque numa coisa do chão.');
+  if(coisas[mao][1]!==+cx.dataset.cx){tom([220,180]);return diz('Essa caixa é de outra coisa…')}
+  tela.querySelector(`[data-c="${mao}"]`).remove();mao=null;resta--;tom([660,880]);diz(resta?`Boa! Faltam ${resta}.`:'Tudo arrumado!');
+  if(!resta)depois(700,()=>venceuT(i,'O quarto ficou arrumadinho!'));
+ });
+}
+// Arthur: explorando a natureza e enfrentando o leão
+function selva(i){
+ const bichos=[['🦋','uma borboleta'],['🐒','um macaco'],['🦜','um papagaio'],['🐢','uma tartaruga'],['🐸','um sapo'],['🐘','um elefante']].slice(0,NIVEL_TURMA.meta+1);
+ let achou=0;
+ cenario(i,'Explore a selva: toque nas moitas para achar os bichos.','Aventura na selva 🌴','selva',
+  `<div class="ator" id="eu">${crianca(i)}</div>${bichos.map((_,k)=>`<button class="coisa moita" data-m="${k}">🌿</button>`).join('')}`);
+ const eu=$('#eu');posto(eu,38,55);
+ tela.querySelectorAll('[data-m]').forEach((b,k)=>{posto(b,4+(k%3)*33+acaso(-3,5),6+Math.floor(k/3)*28+acaso(-3,3));
+  b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.textContent=bichos[k][0];b.classList.remove('moita');eu.style.left=b.style.left;tom([523,784]);diz(`Achou ${bichos[k][1]}!`);
+   if(++achou===bichos.length)depois(1100,()=>leao(i))}});
+}
+function leao(i){
+ let forca=NIVEL_TURMA.leao,vez_=false;const total=forca;
+ cenario(i,'Um leão! Mostre sua coragem: toque nos golpes.','O leão 🦁','selva',
+  `<div class="ator" id="eu">${crianca(i)}</div><div class="leao" id="leao">🦁</div><div class="vida"><i id="vida"></i></div>`,
+  `<div class="opcoes"><button data-g="🗣️ Grito de coragem!">🗣️ Gritar</button><button data-g="🛡️ Defendeu com o escudo!">🛡️ Escudo</button><button data-g="🤸 Deu uma cambalhota!">🤸 Pular</button><button data-g="🪶 Fez cosquinha no leão!">🪶 Cosquinha</button></div>`);
+ const eu=$('#eu'),l=$('#leao');posto(eu,8,40);posto(l,62,42);
+ tela.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+  if(vez_||forca<=0)return;vez_=true;forca--;eu.style.left='36%';l.classList.add('treme');tom([200,300,500]);diz(b.dataset.g);
+  $('#vida').style.width=forca/total*100+'%';
+  depois(600,()=>{eu.style.left='8%';l.classList.remove('treme');vez_=false;
+   if(forca)return;l.textContent='😺';diz('O leão cansou de brincar de luta e virou seu amigo!');depois(1800,()=>venceuT(i,'Que coragem! O leão virou amigo.'))});
+ });
+}
+// Davi: experiência química
+function quimica(i){
+ const C={r:['#e5484d','vermelho'],a:['#f4c52c','amarelo'],b:['#3f7fe0','azul'],w:['#ffffff','branco']};
+ const R=[['ra','laranja','#ff8c2f'],['ab','verde','#35a865'],['br','roxo','#8f5bd0'],['rw','rosa','#f79ac4'],['bw','azul claro','#8fc6f5'],['aw','amarelo claro','#fbe58a']];
+ const pedidos=[...R].sort(()=>Math.random()-.5).slice(0,NIVEL_TURMA.meta);let k=0,dentro='';
+ const monta=()=>{
+  dentro='';
+  cenario(i,`Experiência ${k+1}: misture duas cores e faça ${pedidos[k][1]}.`,'Laboratório 🧪','lab',
+   `<div class="ator" id="eu">${crianca(i)}</div><div class="frasco"><i id="liquido"></i></div><div class="bolhas" id="bolhas"></div>`,
+   `<div class="opcoes">${Object.entries(C).map(([id,[cor,n]])=>`<button data-q="${id}" class="tubo" style="--c:${cor}">🧪<br>${n}</button>`).join('')}</div><p class="p">Experiências de verdade, só com um adulto.</p>`);
+  posto($('#eu'),6,26);
+  tela.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+   const q=b.dataset.q;if(dentro.length>=2||dentro.includes(q))return;dentro+=q;tom([400+dentro.length*150]);
+   const l=$('#liquido');l.style.height=dentro.length*40+'%';l.style.background=C[q][0];
+   if(dentro.length<2)return;
+   const par=[...dentro].sort().join(''),res=R.find(x=>[...x[0]].sort().join('')===par);
+   l.style.background=res[2];$('#bolhas').textContent='🫧🫧🫧';tom([300,450,600,750]);
+   if(res===pedidos[k]){diz(`Isso! Saiu ${res[1]}!`);depois(1600,()=>++k<pedidos.length?monta():venceuT(i,'Você é um cientista de verdade!'))}
+   else{diz(`Saiu ${res[1]}. Vamos tentar de novo!`);depois(1700,monta)}
+  });
+ };
+ monta();
+}
+// Ana: cuidando da lojinha
+function lojinha(i){
+ const P=[['🍎','maçã',2],['🧸','ursinho',6],['📒','caderno',4],['🦉','coruja de pelúcia',9],['🎀','laço',3],['⚽','bola',5],['🍪','biscoito',1],['🖍️','giz de cera',7]];
+ let venda=0,caixa=0;
+ const cliente=()=>{
+  const lista=[...P].sort(()=>Math.random()-.5).slice(0,4),quer=lista[Math.floor(Math.random()*4)],gente=['👩','👨','👵','🧒','👴'][venda%5];
+  cenario(i,`Cliente: quero ${quer[1]}. Toque no produto certo.`,`Lojinha de ${nomeDa(i)} 🏪`,'loja',
+   `<div class="ator" id="eu">${crianca(i)}</div><div class="cliente">${gente}<span>${quer[0]}</span></div><div class="cofre">💰 R$ ${caixa}</div><div class="prateleira">${lista.map((p,k)=>`<button data-p="${k}">${p[0]}<small>R$ ${p[2]}</small></button>`).join('')}</div>`,'<div class="opcoes" id="troco"></div>');
+  posto($('#eu'),4,8);
+  tela.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+   if(lista[b.dataset.p]!==quer){tom([220,180]);return diz('Não é esse que o cliente pediu.')}
+   tom([660,880]);tela.querySelectorAll('[data-p]').forEach(y=>y.disabled=true);
+   const preco=quer[2],pago=NIVEL_TURMA.troco?10:preco,certo=NIVEL_TURMA.troco?pago-preco:preco;
+   diz(NIVEL_TURMA.troco?`Custa R$ ${preco}. O cliente deu R$ 10. Quanto é o troco?`:`Quanto custa? Olhe o preço.`);
+   const ops=[...new Set([certo,certo+1,certo>1?certo-1:certo+2])].sort((a,b)=>a-b);
+   $('#troco').innerHTML=ops.map(v=>`<button data-v="${v}">R$ ${v}</button>`).join('');
+   tela.querySelectorAll('[data-v]').forEach(o=>o.onclick=()=>{
+    if(+o.dataset.v!==certo){o.disabled=true;tom([220]);return diz('Conte de novo…')}
+    tela.querySelectorAll('[data-v]').forEach(y=>y.disabled=true);caixa+=preco;venda++;tom([523,659,784]);diz('Venda feita! Obrigado!');
+    depois(1300,()=>venda<NIVEL_TURMA.meta+1?cliente():venceuT(i,`Você vendeu tudo e juntou R$ ${caixa}!`));
+   });
+  });
+ };
+ cliente();
+}
+// Liz: engatinhando até a mamadeira
+function bebezinha(x){
+ return `<svg viewBox="0 0 160 120"><g fill="${x.pele}"><path class="perna" d="M30 70q-18 10-20 36h14q6-22 20-26Z"/><path class="braco-g" d="M92 72l-4 34h15l6-32Z"/><ellipse cx="62" cy="68" rx="42" ry="26"/><circle cx="112" cy="46" r="33"/></g>
+  <path d="M24 60q8 38 44 30q-2-26-44-30Z" fill="#fff"/><path d="M92 22q24-20 46 6q-22-8-46-6Z" fill="${x.fio}"/><circle cx="106" cy="46" r="4" fill="#2b1a12"/><circle cx="128" cy="46" r="4" fill="#2b1a12"/><path d="M108 60q9 9 18 0" stroke="#b8456b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="98" cy="58" r="6" fill="#ff7d9c" opacity=".5"/></svg>`;
+}
+function engatinhar(i){
+ const meta=NIVEL_TURMA.passos;let n=0,mao='e',fugas=1;
+ cenario(i,'Toque uma mão de cada vez para engatinhar até a mamadeira.','Engatinhando 🍼','tapete',`<div class="ator nene" id="eu">${bebezinha(JEITOS[i])}</div><div class="mamadeira" id="mama">🍼</div>`,
+  `<div class="opcoes maos"><button data-mao="e">🤚 esquerda</button><button data-mao="d">direita ✋</button></div>`);
+ const eu=$('#eu'),mama=$('#mama');posto(eu,2,48);posto(mama,74,60);
+ tela.querySelectorAll('[data-mao]').forEach(b=>b.onclick=()=>{
+  if(n>=meta)return;
+  if(b.dataset.mao!==mao){tom([220]);return diz('Agora a outra mão!')}
+  mao=mao==='e'?'d':'e';n++;posto(eu,2+n/meta*52,48+(n%2)*2);tom([400+n*40]);diz(n<meta?'Vai, vai!':'Chegou!');
+  if(n===Math.ceil(meta/2)&&fugas--){n-=2;posto(eu,2+n/meta*52,48);diz('Ops, escorregou! Continue.')}
+  if(n>=meta)depois(900,()=>venceuT(i,'Pegou a mamadeira!'));
+ });
+}
+const BRINCAS=[piscina,quimica,lojinha,ratinho,bagunca,selva,engatinhar];
+
+// Pausa a cada 30 minutos de tela (o tempo continua contando se o jogo for fechado e aberto em seguida)
+const PAUSA_CADA=30*60,PAUSA_DURA=3*60;
+function relogioDeTela(){
+ let t=dados.tela||{s:0,quando:Date.now()};
+ if(Date.now()-t.quando>5*60000)t.s=0;
+ // na hora de dormir não interrompe, para não despertar a criança
+ if(document.visibilityState==='visible'&&!document.body.classList.contains('noite')&&!document.getElementById('pausa-tela'))t.s+=5;
+ t.quando=Date.now();dados.tela=t;salvar();
+ if(t.s>=PAUSA_CADA)avisoDePausa();
+}
+function avisoDePausa(){
+ if(document.getElementById('pausa-tela'))return;
+ inicio();calar();pararSom();
+ const d=document.createElement('div');d.id='pausa-tela';d.setAttribute('role','alertdialog');
+ d.innerHTML=`<div class="g">🤸</div><h2>Hora da pausa!</h2><p>Já faz 30 minutos de tela.<br>Descanse os olhos: olhe pela janela, beba água e se estique.</p><p id="conta" style="font-size:2.4rem;font-weight:900"></p><button id="volto" disabled>Voltar a brincar</button><button id="adulto" style="opacity:.7;font-size:.85rem">Adulto: segure 3 segundos para pular</button>`;
+ document.body.append(d);tom([523,440,523]);
+ let resta=PAUSA_DURA;
+ const sai=()=>{clearInterval(c);d.remove();dados.tela={s:0,quando:Date.now()};salvar()};
+ const mostra=()=>d.querySelector('#conta').textContent=`${Math.floor(resta/60)}:${String(resta%60).padStart(2,'0')}`;
+ const c=setInterval(()=>{if(resta>0){resta--;mostra()}if(!resta)d.querySelector('#volto').disabled=false},1000);mostra();
+ d.querySelector('#volto').onclick=sai;
+ const a=d.querySelector('#adulto');let seg=0;
+ a.onpointerdown=()=>seg=setTimeout(sai,3000);a.onpointerup=a.onpointerleave=a.onpointercancel=()=>clearTimeout(seg);a.oncontextmenu=e=>e.preventDefault();
+}
+setInterval(relogioDeTela,5000);
+
 
 function escolherVoz(){
  const l=vozes();
