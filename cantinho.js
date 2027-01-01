@@ -60,12 +60,12 @@ function cantinho(){
  mostrar('Cantinho do Vovô João. Escolha uma brincadeira!',`<h1>🏡 Cantinho do Vovô João</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="O vovô João no quintal">${quintal()}${vovoPe(112,418,.25)}<g id="visita"></g></svg></div>
   ${NASVISITAS()}
-  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra'],['casa-arvore','🌳','Casinha na árvore'],['piq','🧺',faltamSabores(visitante)?`Piquenique: faltam ${faltamSabores(visitante)} mimos`:'Piquenique no quintal']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
+  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra'],['passado','📔','Quando a mamãe e o papai eram crianças'],['casa-arvore','🌳','Casinha na árvore'],['piq','🧺',faltamSabores(visitante)?`Piquenique: faltam ${faltamSabores(visitante)} mimos`:'Piquenique no quintal']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
  const poeVisita=()=>{$('#visita').innerHTML=`<g transform="translate(232 ${visitante===6?428:424})"><g>${crianca_em(visitante,visitante===6?160:190,'')}</g></g>`};
  poeVisita();falaDoVovo(FALAS_VOVO.chegada);
  tela.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visitante=+b.dataset.v;tela.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('marcado',x===b));poeVisita();tom([659,784]);falaDoVovo(visitante===6?FALAS_VOVO.paraLiz:FALAS_VOVO.chegada);const f=faltamSabores(visitante);$('#piq .p').textContent=f?`Piquenique: faltam ${f} mimos`:'Piquenique no quintal'});
  $('#abraco').onclick=abraco;
- $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro; $('#obra').onclick=obra;$('#casa-arvore').onclick=casaNaArvore;$('#piq').onclick=()=>faltamSabores(visitante)?cesta():piquenique();
+ $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro; $('#obra').onclick=obra;$('#passado').onclick=albumAntigo;$('#casa-arvore').onclick=casaNaArvore;$('#piq').onclick=()=>faltamSabores(visitante)?cesta():piquenique();
  enfeitaQuintal();
 }
 

@@ -211,6 +211,8 @@ body.noite .grade button{background:#2c2c5e;color:#fff}body.noite .grade button 
 <script src="cantinho.js"></script>
 <script src="brincadeiras.js"></script>
 <script src="casinha.js"></script>
+<script src="irmaos.js"></script>
+<script src="passado.js"></script>
 <script>
 const CHAVE='jogo-malu';
 let dados={nome:'',estrelas:0,bolos:0,mudo:false};
@@ -243,7 +245,7 @@ const el=(x,y,rx,ry=rx,at='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry
 const p=(d,at='')=>`<path d="${d}" ${at}/>`;
 const linha=(d,cor,l,op=1)=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
 function figura(i,o={}){
- const c=D[i],cor=o.colorida!==false;
+ const c=o.perfil||D[i],cor=o.colorida!==false;
  const g=(f,s)=>cor?`<g fill="${f}">${s}</g>`:`<g>${s}</g>`;
  const luz=s=>cor?s:'';
  const sombra=(d,op=.14)=>luz(p(d,`fill="#3a1500" opacity="${op}" stroke="none"`));
@@ -258,7 +260,8 @@ function figura(i,o={}){
  const presilhas=pts=>luz(pts.map(([x,y])=>el(x,y,4.2,4.2,`fill="${elast}" stroke="none"`)+el(x-1.3,y-1.3,1.4,1.4,'fill="#fff" stroke="none" opacity=".8"')).join(''));
  const penteado=o.penteado||0;
  let atras='',frente='';
- if(i===0){
+ if(c.cabelo){[atras,frente]=c.cabelo({L,R,g,el,p,linha,luz,fio})}
+ else if(i===0){
   // cacheado, solto e cheio, até os ombros
   const cachos=[[L-4,72,17],[L-14,96,17],[L-10,122,18],[L-18,146,16],[L-8,170,17],[L+4,192,12],[R+4,72,17],[R+14,96,17],[R+10,122,18],[R+18,146,16],[R+8,170,17],[R-4,192,12],[L+12,52,17],[R-12,52,17],[100,42,20],[L+2,146,18],[R-2,146,18]];
   atras=g(fio,cachos.map(([x,y,r])=>el(x,y,r)).join(''))+luz(cachos.map(([x,y])=>linha(`M${x-7} ${y+3}a8 8 0 1 1 11 6a4 4 0 1 1-4-7`,'#7d563c',2.4,.7)).join(''));
@@ -319,7 +322,7 @@ function figura(i,o={}){
   +linha(`M${x-8*k} ${y+9*k}Q${x} ${y+12*k} ${x+8*k} ${y+9*k}`,'#7a3b20',1.2,.35)};
  let face2=`<g class="pisca" style="transform-box:fill-box;transform-origin:center">${olho(100-22,-1)}${olho(100+22,1)}</g>`;
  if(c.palpebra)face2+=[78,122].map(x=>p(`M${x-13} 91H${x+13}V101Q${x} 95 ${x-13} 101Z`,`fill="${pele}" stroke="none"`)+linha(`M${x-12} 101Q${x} 95 ${x+12} 101`,'#2a130a',3)).join('');
- const sobr={dentes:[86,81,86],sapeca:[86,79,85],bico:[84,80,88],meigo:[87,82,85],charme:[85,81,85],janela:[85,81,85],leve:[86,83,86],nene:[88,84,88]}[c.boca];
+ const sobr=c.sobr||{dentes:[86,81,86],sapeca:[86,79,85],bico:[84,80,88],meigo:[87,82,85],charme:[85,81,85],janela:[85,81,85],leve:[86,83,86],nene:[88,84,88]}[c.boca];
  const cs=i===1?'#8a6234':i===2?'#9a7142':fio;
  face2+=linha(`M${100-35} ${sobr[0]}Q${100-23} ${sobr[1]} ${100-11} ${sobr[2]}`,cs,3.4,.85)+linha(`M${100+11} ${sobr[2]-(c.boca==='bico'?5:0)}Q${100+23} ${sobr[1]-(c.boca==='bico'?5:0)} ${100+35} ${sobr[0]-(c.boca==='bico'?3:0)}`,cs,3.4,.85);
  face2+=linha('M96 119Q100 124 105 119','#8a4a2a',2.4,.65)+el(98,115,2,3,'fill="#fff" opacity=".3" stroke="none"');
@@ -327,7 +330,7 @@ function figura(i,o={}){
  const labio=o.batom||'#b9525f';
  const dentes=(d)=>p(d,'fill="#fff" stroke="none"');
  const aberta=(d)=>p(d,`fill="#6d1f2a" stroke="${labio}" stroke-width="${o.batom?5:2.6}" stroke-linejoin="round"`);
- face2+={
+ face2+=c.bocaSvg?c.bocaSvg({p,linha,el}):{
   dentes:aberta('M78 130Q100 134 122 130Q118 150 100 150Q82 150 78 130Z')+dentes('M81 132Q100 136 119 132L116 139Q100 142 84 139Z')+linha('M91 135v6M100 136v6M109 135v6','#d9c9c0',.9)+el(100,146,9,3,'fill="#ef7d86" stroke="none"'),
   sapeca:aberta('M80 129Q101 136 122 127Q119 153 101 152Q84 151 80 129Z')+dentes('M83 132Q101 138 119 130L117 137Q101 142 86 138Z')+el(103,147,11,4,'fill="#f0737f" stroke="none"'),
   janela:aberta('M80 130Q100 135 120 130Q116 149 100 149Q84 149 80 130Z')+dentes('M83 132Q89 134 94 134.5L93 141L86 139Z')+dentes('M106 134.5Q112 134 117 132L114 139L107 141Z')+dentes('M90 145Q100 147 110 145L108 147Q100 149 92 147Z')+el(100,143,8,3,'fill="#ef7d86" stroke="none"'),
@@ -359,6 +362,8 @@ function figura(i,o={}){
  if(o.enfeite)topo+=o.enfeite==='🎧'?txt('🎧',100,94,w*2.5):o.enfeite==='🎀'||o.enfeite==='🌸'||o.enfeite==='🦋'?txt(o.enfeite,R-6,56,30):txt(o.enfeite,100,40,42);
  const cabeca=`<g transform="rotate(${c.tilt} 100 150)">${atras}${orelha(L,-1)}${orelha(R,1)}${rosto}${luz(face2)}${cor?'':face2}${frente}${i===0?luz(el(L-1,112,3,3,'fill="#ffd25a" stroke="none"')+el(R+1,112,3,3,'fill="#ffd25a" stroke="none"')):''}${topo}</g>`;
  if(o.soCabeca)return cabeca;
+
+ if(c.corpo)return c.corpo({g,el,p,linha,luz,sombra,membro,pele})+`<g class="cabeca-v">${cabeca}</g>`;
 
  // ---------- bebê sentada ----------
  if(i===6){
