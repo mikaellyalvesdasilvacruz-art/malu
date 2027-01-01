@@ -43,6 +43,10 @@ input{font:inherit;font-size:1.3rem;text-align:center;width:100%;border:3px soli
 #bolo{position:relative;width:280px;height:250px;margin:0 auto;cursor:pointer}
 #bolo svg{width:100%;height:100%}
 #bolo span{position:absolute;font-size:2rem;transform:translate(-50%,-50%);pointer-events:none}
+.camera canvas,.camera img{display:block;width:min(100%,39vh);margin:0 auto;border-radius:18px;touch-action:none}
+.camera [hidden],#aovivo[hidden],#depois[hidden]{display:none}
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 2px}
+.filtros button.marcado{outline:4px solid #ffb300}
 .boneca{display:block;width:170px;height:auto;margin:0 auto}
 .humorada{transform-origin:50% 100%;animation:mexe 2.4s ease-in-out infinite;cursor:pointer}
 .humorada[data-humor=feliz]{animation:salta .6s ease-in-out infinite alternate}
@@ -589,11 +593,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${viva()}<h1>Malu</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${JEITOS.map((_,i)=>crianca(i)).join('')}<span class="p">A turma</span></button>
-  <div class="grade menu">${[['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['📸','Fotos divertidas'],['🎬','Vídeos'],['🌙','Hora de dormir'],['👫','Brincar juntos'],['🐍','Cobrinha'],['❓','Quem é da família?'],['🤖','Robozinho'],['🔤','Sílabas'],['🛒','Mercadinho'],['👩‍👩‍👧','Minha família'],['🌈','Somos diferentes'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['🛹','Skate'],['⚽','Futebol'],['⭐','Super Malu'],['7️⃣','Camisa 7'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Palavras'],['🧪','Slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[videos,dormir,juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
+ const jogos=[camera,videos,dormir,juntos,cobrinha,parentes,()=>robo(0),silabas,()=>mercadinho(0),familia,diferentes,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,cozinha,corrida,bicicleta,skate,futebol,resgate,camisa7,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=telaVoz;
  $('#turma').onclick=verTurma;
@@ -1516,6 +1520,95 @@ function jogarFase(n){
  requestAnimationFrame(quadro);
 }
 
+// Fotos divertidas: a câmera e as fotos ficam só neste celular, nada é enviado
+const FILTROS=(()=>{
+ const oval=(g,x,y,rx,ry,cor,a=0)=>{g.fillStyle=cor;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()};
+ const forma=(g,d,cor,borda,l=6)=>{const p=new Path2D(d);g.fillStyle=cor;g.fill(p);if(borda){g.strokeStyle=borda;g.lineWidth=l;g.lineJoin='round';g.stroke(p)}};
+ const traco=(g,d,cor,l)=>{g.strokeStyle=cor;g.lineWidth=l;g.lineCap='round';g.stroke(new Path2D(d))};
+ const emo=(g,e,x,y,s)=>{g.font=`${s}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText(e,x,y)};
+ const moldura=(g,cor,lista)=>{g.strokeStyle=cor;g.lineWidth=28;g.strokeRect(14,14,572,772);
+  [[60,60],[540,64],[44,300],[556,340],[56,560],[548,590],[80,736],[250,752],[410,746],[530,730]].forEach(([x,y],i)=>emo(g,lista[i%lista.length],x,y,62))};
+ // face: desenhado em volta do rosto (centro 0,0; o rosto tem raio 150). quadro: na foto toda
+ return{
+  coroa:{n:'👑 Princesa',face:g=>{forma(g,'M-130 -150L-150 -280L-75 -215L0 -305L75 -215L150 -280L130 -150Z','#ffd23f','#c98a00');[[-150,-284],[0,-310],[150,-284]].forEach(([x,y])=>oval(g,x,y,14,14,'#ff5fa2'));[[-65,-180],[0,-185],[65,-180]].forEach(([x,y],i)=>oval(g,x,y,14,18,['#4cc3ff','#e8508f','#7cdc6a'][i]));emo(g,'✨',-215,-200,60);emo(g,'✨',215,-120,48)}},
+  coracao:{n:'💗 Óculos',face:g=>{for(const x of[-66,66]){forma(g,`M${x} 20C${x-90} -40 ${x-40} -100 ${x} -52C${x+40} -100 ${x+90} -40 ${x} 20Z`,'rgba(255,80,160,.38)','#e8308f',11)}traco(g,'M-22 -40Q0 -56 22 -40','#e8308f',10);emo(g,'💖',-170,-170,64);emo(g,'💕',170,-190,56)}},
+  cachorro:{n:'🐶 Cachorrinho',face:g=>{for(const s of[-1,1]){g.save();g.scale(s,1);forma(g,'M88 -150C190 -220 245 -110 205 -8C185 40 140 10 140 -50C135 -95 110 -110 88 -150Z','#8a5a35','#5d3a20');forma(g,'M135 -140C185 -165 205 -100 188 -40C170 -30 160 -70 135 -140Z','#c99168');g.restore()}oval(g,0,28,48,34,'#241611');oval(g,-14,16,12,8,'rgba(255,255,255,.7)');forma(g,'M-34 105Q0 118 34 105L30 165Q0 200 -30 165Z','#ff7f9b','#d9486c');traco(g,'M0 115V165','#d9486c',5)}},
+  gatinho:{n:'🐱 Gatinho',face:g=>{for(const s of[-1,1]){g.save();g.scale(s,1);forma(g,'M45 -170L150 -275L165 -125Z','#5b5b66','#3a3a44');forma(g,'M80 -172L138 -232L145 -150Z','#ff9fc0');for(const y of[25,50,75])traco(g,`M55 ${y}Q140 ${y-15} 215 ${y+(y-50)*.7}`,'#fff',5);g.restore()}forma(g,'M-24 18H24L0 44Z','#ff6f9d','#c94470');traco(g,'M0 44Q-4 70 -34 66M0 44Q4 70 34 66','#5a2a35',5)}},
+  coelho:{n:'🐰 Coelhinho',face:g=>{for(const s of[-1,1]){g.save();g.translate(s*75,-235);g.rotate(s*.18);oval(g,0,0,44,118,'#fff');oval(g,0,8,21,88,'#ffb3cf');g.restore()}oval(g,0,30,26,18,'#ff7fae');for(const x of[-14,14]){g.fillStyle='#fff';g.fillRect(x-13,92,26,38)}}},
+  coruja:{n:'🦉 Coruja',face:g=>{for(const s of[-1,1]){g.save();g.scale(s,1);forma(g,'M40 -150Q110 -275 185 -255Q170 -205 160 -130Z','#8b5e3c','#5d3a20');g.restore();g.strokeStyle='#f2a53a';g.lineWidth=20;g.beginPath();g.arc(s*66,-34,62,0,7);g.stroke()}forma(g,'M-28 18H28L0 70Z','#ffb02e','#b9720a');emo(g,'🦉',175,-215,90)}},
+  heroi:{n:'🦸 Herói',face:g=>{g.save();const p=new Path2D('M-160 -62Q-100 -110 0 -64Q100 -110 160 -62Q158 22 82 14Q35 10 0 -18Q-35 10 -82 14Q-158 22 -160 -62ZM-62 -58a34 24 0 1 0 .1 0ZM62 -58a34 24 0 1 0 .1 0Z');g.fillStyle='#1f5fd0';g.fill(p,'evenodd');g.strokeStyle='#ffd23f';g.lineWidth=7;g.stroke(p);g.restore();emo(g,'⚡',-185,-175,80);emo(g,'⭐',185,-180,70)},quadro:g=>{forma(g,'M0 600Q70 640 110 800H0ZM600 600Q530 640 490 800H600Z','#d6262f')}},
+  astronauta:{n:'🚀 Astronauta',quadro:g=>{g.fillStyle='rgba(14,20,60,.92)';const p=new Path2D('M0 0H600V800H0ZM300 100a235 265 0 1 0 .1 0Z');g.fill(p,'evenodd');[[50,60],[120,150],[530,90],[470,40],[40,420],[560,460],[300,45],[90,690],[520,700]].forEach(([x,y])=>emo(g,'✦',x,y,28));emo(g,'🚀',510,190,88);emo(g,'🪐',82,270,92);g.strokeStyle='#e9eef7';g.lineWidth=26;g.beginPath();g.ellipse(300,365,235,265,0,0,7);g.stroke();forma(g,'M130 640Q300 590 470 640L520 800H80Z','#e9eef7','#9aa6bd')}},
+  pirata:{n:'🏴‍☠️ Pirata',face:g=>{forma(g,'M-200 -140Q0 -190 200 -140Q150 -175 120 -245Q0 -330 -120 -245Q-150 -175 -200 -140Z','#1d1d22','#ffd23f');emo(g,'☠️',0,-220,62);traco(g,'M-150 -110Q0 -55 150 5','#111',8);oval(g,66,-32,48,40,'#111');traco(g,'M-60 82Q0 55 60 82','#2a170c',15);emo(g,'🦜',215,60,100)}},
+  disfarce:{n:'🥸 Disfarce',face:g=>{for(const x of[-66,66]){forma(g,`M${x-52} -62H${x+52}V-22Q${x} 14 ${x-52} -22Z`,'#16161d','#000');traco(g,`M${x-34} -48l20 -4`,'#fff',6)}traco(g,'M-16 -50H16','#16161d',10);forma(g,'M0 62C-40 30 -90 55 -128 40C-115 100 -50 108 0 80C50 108 115 100 128 40C90 55 40 30 0 62Z','#2a170c')}},
+  palhaco:{n:'🤡 Palhaço',face:g=>{['#e53950','#ff8a3d','#ffd633','#4cbb5f','#3fbfd8','#3d6fe0','#8e55c9'].forEach((c,i)=>{const a=Math.PI*(1.02+i*.16);oval(g,Math.cos(a)*175,Math.sin(a)*185-10,56,56,c)});oval(g,0,26,40,40,'#e5202f');oval(g,-13,13,11,11,'rgba(255,255,255,.7)');oval(g,-105,45,30,30,'rgba(229,32,47,.5)');oval(g,105,45,30,30,'rgba(229,32,47,.5)')}},
+  mar:{n:'🐠 Fundo do mar',quadro:g=>{g.fillStyle='rgba(30,150,220,.22)';g.fillRect(0,0,600,800);moldura(g,'#28b4d8',['🐠','🫧','🐙','🐚','🐬','⭐'])}},
+  festa:{n:'🎉 Festa',quadro:g=>{for(let i=0;i<70;i++){g.fillStyle=['#e53950','#ffd633','#4cbb5f','#3d6fe0','#ff8fbd'][i%5];g.fillRect((i*137)%600,(i*211+Date.now()/14)%800,10,16)}moldura(g,'#ff8fbd',['🎈','🎉','🎂','🎁'])}},
+  selva:{n:'🦁 Selva',quadro:g=>moldura(g,'#3f8f3a',['🌿','🦁','🌴','🐒','🦜','🐘'])},
+  pb:{n:'🎞️ Preto e branco',efeito:'grayscale(1) contrast(1.25)'},
+  gibi:{n:'💥 Gibi',efeito:'saturate(2.6) contrast(1.6)',quadro:g=>{g.strokeStyle='#111';g.lineWidth=22;g.strokeRect(11,11,578,778);emo(g,'💥',96,96,130);emo(g,'💬',502,700,120)}},
+  alien:{n:'👽 Alienígena',efeito:'hue-rotate(90deg) saturate(1.8)',face:g=>{for(const s of[-1,1]){traco(g,`M${s*60} -150Q${s*90} -240 ${s*130} -255`,'#3ddc6a',12);oval(g,s*130,-262,26,26,'#3ddc6a')}}},
+  gemeos:{n:'👯 Gêmeos',espelho:true},
+  normal:{n:'🙂 Sem filtro'}};
+})();
+const MEUS_FILTROS=['coroa', 'coracao', 'gatinho', 'coelho', 'cachorro', 'mar', 'festa', 'palhaco', 'alien', 'gemeos', 'gibi', 'pb', 'normal'];
+function camera(){
+ pedido=null;
+ mostrar('Escolha um filtro e tire uma foto bem divertida!',`<h1>📸 Fotos divertidas</h1>
+  <div class="cartao camera"><canvas id="visor" width="600" height="800" aria-label="câmera"></canvas><img id="pronta" alt="sua foto" hidden><p class="aviso" role="status">Abrindo a câmera…</p></div>
+  <div id="aovivo"><button class="principal" data-c="tirar">📸 Tirar foto</button><div class="filtros">${MEUS_FILTROS.map(k=>`<button data-f="${k}">${FILTROS[k].n}</button>`).join('')}</div>
+  <div class="grade3"><button data-c="menor" aria-label="enfeite menor">➖</button><button data-c="maior" aria-label="enfeite maior">➕</button><button data-c="virar">🔄 Virar</button></div></div>
+  <div id="depois" hidden><button class="principal" data-c="salvar">💾 Salvar no celular</button><div class="grade"><button data-c="guardar">🧩 Usar nos jogos</button><button data-c="outra">📸 Outra</button></div></div>`);
+ const v=vez,cv=$('#visor'),g=cv.getContext('2d'),video=document.createElement('video');video.muted=video.playsInline=true;
+ let som=null,frente=true,filtro=FILTROS[MEUS_FILTROS[0]],x=300,y=360,s=1,arrasta=null,foto='',ligando=false;
+ const aviso=t=>{const a=tela.querySelector('.aviso');if(a)a.textContent=t};
+ const parar=()=>{som?.getTracks().forEach(t=>t.stop());som=null};
+ async function ligar(){
+  if(ligando)return;ligando=true;parar();
+  try{
+   const novo=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:frente?'user':'environment',width:{ideal:1280},height:{ideal:960}}});
+   if(v!==vez){novo.getTracks().forEach(t=>t.stop());return}
+   som=novo;video.srcObject=novo;await video.play();aviso('Ponha o rosto no círculo. Arraste o enfeite com o dedo!');
+  }catch(e){if(v===vez)aviso('Não consegui abrir a câmera. Peça a um adulto para permitir a câmera para este jogo.')}
+  finally{ligando=false}
+ }
+ function pinta(guia){
+  g.save();g.clearRect(0,0,600,800);g.fillStyle='#223';g.fillRect(0,0,600,800);
+  const W=video.videoWidth,H=video.videoHeight;
+  if(W){
+   const e=Math.max(600/W,800/H),w=600/e,h=800/e;
+   const desenha=()=>{g.save();if(frente){g.translate(600,0);g.scale(-1,1)}g.drawImage(video,(W-w)/2,(H-h)/2,w,h,0,0,600,800);g.restore()};
+   g.filter=filtro.efeito||'none';desenha();
+   if(filtro.espelho){g.beginPath();g.rect(300,0,300,800);g.clip();g.translate(600,0);g.scale(-1,1);desenha()}
+  }
+  g.restore();
+  if(filtro.quadro){g.save();filtro.quadro(g);g.restore()}
+  if(filtro.face){g.save();g.translate(x,y);g.scale(s,s);filtro.face(g);g.restore()}
+  if(guia&&filtro.face){g.save();g.setLineDash([16,14]);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=4;g.beginPath();g.ellipse(x,y,140*s,175*s,0,0,7);g.stroke();g.restore()}
+ }
+ (function gira(){if(v!==vez){parar();document.removeEventListener('visibilitychange',some);return}if(!foto)pinta(true);requestAnimationFrame(gira)})();
+ function some(){if(v!==vez)return;if(document.hidden)parar();else ligar()}
+ document.addEventListener('visibilitychange',some);
+ const ponto=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*800/r.height]};
+ cv.onpointerdown=e=>{cv.setPointerCapture?.(e.pointerId);const[a,b]=ponto(e);arrasta=[a-x,b-y]};
+ cv.onpointermove=e=>{if(!arrasta)return;const[a,b]=ponto(e);x=Math.max(0,Math.min(600,a-arrasta[0]));y=Math.max(0,Math.min(800,b-arrasta[1]))};
+ cv.onpointerup=cv.onpointercancel=()=>arrasta=null;
+ const marca=()=>tela.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('marcado',FILTROS[b.dataset.f]===filtro));
+ tela.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=FILTROS[b.dataset.f];marca();tom([659])});marca();
+ const mostra=pronta=>{$('#visor').hidden=$('#aovivo').hidden=pronta;$('#pronta').hidden=$('#depois').hidden=!pronta};
+ const acoes={
+  menor:()=>s=Math.max(.4,s-.12),maior:()=>s=Math.min(2,s+.12),
+  virar:()=>{frente=!frente;ligar()},
+  tirar:()=>{if(!video.videoWidth)return aviso('A câmera ainda não abriu.');pinta(false);foto=cv.toDataURL('image/jpeg',.9);$('#pronta').src=foto;mostra(true);aviso('Que foto linda!');tom([1200,800]);window.scrollTo(0,0)},
+  outra:()=>{foto='';mostra(false);aviso('')},
+  salvar:()=>{const a=document.createElement('a');a.href=foto;a.download=`foto-divertida-${Date.now()}.jpg`;a.click();aviso('Foto salva! Procure nos downloads ou na galeria.')},
+  guardar:async()=>{
+   try{const im=$('#pronta'),c=document.createElement('canvas');c.width=c.height=600;c.getContext('2d').drawImage(im,0,60,600,600,0,0,600,600);
+    await banco('readwrite',st=>st.put({id:Date.now()+'-c',nome:'',img:c.toDataURL('image/jpeg',.85)}));aviso('Pronto! A foto está em "Minha família", para montar e pintar.')}
+   catch(e){aviso('Não consegui guardar neste celular.')}}
+ };
+ tela.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>acoes[b.dataset.c]());
+ ligar();
+}
 // Minha família: as fotos são escolhidas no celular e ficam só nele (nada é enviado)
 const semHtml=t=>String(t||'').replace(/[<>&"'`]/g,'').trim().slice(0,16);
 function banco(modo,acao){
