@@ -60,28 +60,13 @@ function cantinho(){
  mostrar('Cantinho do Vovô João. Escolha uma brincadeira!',`<h1>🏡 Cantinho do Vovô João</h1>
   <div class="cena-vovo"><div class="balao"></div><svg viewBox="0 0 360 440" role="img" aria-label="O vovô João no quintal">${quintal()}${vovoPe(112,418,.25)}<g id="visita"></g></svg></div>
   ${NASVISITAS()}
-  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra'],['passado','📔','Quando a mamãe e o papai eram crianças'],['casa-arvore','🌳','Casinha na árvore'],['piq','🧺',faltamSabores(visitante)?`Piquenique: faltam ${faltamSabores(visitante)} mimos`:'Piquenique no quintal']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>
-  <div class="grade"><button id="foto-arthur"><span class="g">📷</span><span class="p">${localStorage.getItem('foto-arthur')?'Tirar a foto do Arthur':'Foto do Arthur (fica só neste celular)'}</span></button></div>
-  <input type="file" id="foto-arthur-arq" accept="image/png,image/webp" hidden><p class="aviso"></p>`);
- $('#foto-arthur').onclick=()=>{if(localStorage.getItem('foto-arthur')){localStorage.removeItem('foto-arthur');cantinho()}else $('#foto-arthur-arq').click()};
- $('#foto-arthur-arq').onchange=e=>guardaFotoArthur(e.target.files[0]);
+  <div class="grade">${[['abraco','🤗','Abraço do Vovô'],['montanha','⛰️','Montanha do Vovô'],['colchao','🛏️','Pula no colchão'],['rolima','🛒','Carrinho de rolimã'],['lavacarro','🧽','Lava-carro'],['obra','👷','Ajudante de obra'],['passado','📔','Quando a mamãe e o papai eram crianças'],['casa-arvore','🌳','Casinha na árvore'],['piq','🧺',faltamSabores(visitante)?`Piquenique: faltam ${faltamSabores(visitante)} mimos`:'Piquenique no quintal']].map(([id,e,n])=>`<button id="${id}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}</div>`);
  const poeVisita=()=>{$('#visita').innerHTML=`<g transform="translate(232 ${visitante===6?428:424})"><g>${crianca_em(visitante,visitante===6?160:190,'')}</g></g>`};
  poeVisita();falaDoVovo(FALAS_VOVO.chegada);
  tela.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visitante=+b.dataset.v;tela.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('marcado',x===b));poeVisita();tom([659,784]);falaDoVovo(visitante===6?FALAS_VOVO.paraLiz:FALAS_VOVO.chegada);const f=faltamSabores(visitante);$('#piq .p').textContent=f?`Piquenique: faltam ${f} mimos`:'Piquenique no quintal'});
  $('#abraco').onclick=abraco;
  $('#montanha').onclick=montanha;$('#colchao').onclick=colchao;$('#rolima').onclick=rolima;$('#lavacarro').onclick=lavacarro; $('#obra').onclick=obra;$('#passado').onclick=albumAntigo;$('#casa-arvore').onclick=casaNaArvore;$('#piq').onclick=()=>faltamSabores(visitante)?cesta():piquenique();
  enfeitaQuintal();
-}
-
-// A foto recortada do Arthur: nunca vai para a internet, fica guardada neste celular (vale para os quatro jogos)
-function guardaFotoArthur(arq){
- if(!arq)return;const url=URL.createObjectURL(arq),img=new Image();
- img.onload=()=>{URL.revokeObjectURL(url);const k=Math.min(1,720/img.height),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-  const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);
-  if(g.getImageData(0,0,1,1).data[3]>20){aviso('Escolha o arquivo recortado, sem o fundo');return}
-  try{localStorage.setItem('foto-arthur',c.toDataURL('image/webp',.9))}catch(e){aviso('Não deu para guardar a foto');return}
-  visitante=5;cantinho()};
- img.onerror=()=>{URL.revokeObjectURL(url);aviso('Não consegui abrir essa imagem')};img.src=url;
 }
 
 // ---------- abraço ----------
@@ -110,7 +95,7 @@ function monta(i,h,jeito){
   return traco(`M${a}Q${b} ${d}`,longa?calca:pele,25)+(calca&&!longa?traco(`M${a}Q${[(a[0]+b[0])/2,(a[1]+b[1])/2]} ${meio}`,calca,25):'')+`<ellipse cx="${d[0]+s*2}" cy="${d[1]+6}" rx="13" ry="10" fill="${pe}"/>`};
  const g=s=>`<g transform="scale(${k}) translate(-100 -262)">${s}</g>`;
  const corte=saia?280:266;
- return{tronco:g(`<clipPath id="${id}"><rect x="-80" y="-120" width="360" height="${corte+120}"/></clipPath><g clip-path="url(#${id})">${FIG.figura(i,{colorida:true,humor:'feliz',semFoto:1})}</g>`),pernas:g(perna(-1)+perna(1))};
+ return{tronco:g(`<clipPath id="${id}"><rect x="-80" y="-120" width="360" height="${corte+120}"/></clipPath><g clip-path="url(#${id})">${FIG.figura(i,{colorida:true,humor:'feliz'})}</g>`),pernas:g(perna(-1)+perna(1))};
 }
 // cada criança tem o seu lugar no vovô em pé (índice em NOMES): x e y do quadril (ou dos pés), altura e jeito de se segurar
 const LUGARES={0:{n:'braço',x:280,y:214,h:120,j:'braco'},2:{n:'ombro',x:126,y:142,h:104,j:'braco'},5:{n:'ombro',x:234,y:142,h:104,j:'braco'},
