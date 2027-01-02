@@ -362,6 +362,9 @@ function figura(i,o={}){
  if(o.enfeite)topo+=o.enfeite==='🎧'?txt('🎧',100,94,w*2.5):o.enfeite==='🎀'||o.enfeite==='🌸'||o.enfeite==='🦋'?txt(o.enfeite,R-6,56,30):txt(o.enfeite,100,40,42);
  const cabeca=`<g transform="rotate(${c.tilt} 100 150)">${atras}${orelha(L,-1)}${orelha(R,1)}${rosto}${luz(face2)}${cor?'':face2}${frente}${i===0?luz(el(L-1,112,3,3,'fill="#ffd25a" stroke="none"')+el(R+1,112,3,3,'fill="#ffd25a" stroke="none"')):''}${topo}</g>`;
  if(o.soCabeca)return cabeca;
+ // Arthur com a foto que a família carregou no celular (a Montanha e os desenhos para pintar seguem desenhados)
+ const fa=i===5&&!o.perfil&&cor&&!o.semBracos&&!o.semFoto&&localStorage.getItem('foto-arthur');
+ if(fa)return luz(el(100,388,46,8,'fill="#000" opacity=".15" stroke="none"'))+`<image href="${fa}" x="0" y="28" width="200" height="364" preserveAspectRatio="xMidYMax meet"/>`;
 
  if(c.corpo)return c.corpo({g,el,p,linha,luz,sombra,membro,pele})+`<g class="cabeca-v">${cabeca}</g>`;
 
